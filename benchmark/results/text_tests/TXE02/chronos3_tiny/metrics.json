@@ -1,0 +1,4 @@
+{
+ "guard": "text was translated for freq='h', prediction_length=24, but the forecast has freq='h', prediction_le",
+ "detail": "mismatched horizon rejected"
+}

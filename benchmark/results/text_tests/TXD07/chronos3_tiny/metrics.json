@@ -1,0 +1,5 @@
+{
+ "attempts": 2,
+ "statements": 1,
+ "detail": "retry recovered: bad reply then good reply"
+}

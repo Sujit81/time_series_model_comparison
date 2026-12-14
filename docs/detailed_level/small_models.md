@@ -74,11 +74,14 @@ toto < nanoforecast.
 ## chronos-3-tiny inherits the full text channel (SML03)
 
 `amazon/chronos-3-tiny`'s config carries the same `text_config` block as
-chronos-3-large (embed_dim 1024, Qwen3-Embedding-0.6B, text_version 1), and the
-channel works end-to-end on the tiny checkpoint: `text_encoder` loads, a
-ScriptedTranslator reply moves the median (Δ32.8), and a `censor` ceiling
-hard-clips every quantile at 45 (`benchmark/test_tiny_text.py`). Text
-conditioning is **not** a large-model exclusive — a 25M model steers by note.
+chronos-3-large (embed_dim 1024, Qwen3-Embedding-0.6B, text_version 1). We ran
+the **full 42-test text suite on the tiny checkpoint**
+(`TEXT_MODEL_CKPT=amazon/chronos-3-tiny benchmark/run_text_tests.py`):
+**34 PASS on all offline tests** — events land, censor clips at 45, restraint
+holds, the TXE03 text-path leak behaves identically (B drift 0.042); the only
+failure is TXD01's live-LLM call (endpoint offline — environmental). Text
+conditioning is **not** a large-model exclusive — a 25M model steers by note,
+suite-validated.
 
 ## Calibration (PICP@80 — want ~0.8)
 

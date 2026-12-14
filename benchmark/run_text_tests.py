@@ -25,6 +25,7 @@ from tracker import ProgressTracker
 ROOT = Path(__file__).parent
 TRACKER = ProgressTracker(ROOT / "progress.json")
 PIPE = None  # lazy global pipeline
+MODEL_KEY = "chronos3_tiny" if "tiny" in os.environ.get("TEXT_MODEL_CKPT", "") else "chronos3_large"
 
 
 def pipe():
@@ -32,7 +33,9 @@ def pipe():
     if PIPE is None:
         from chronos import Chronos3Pipeline
 
-        PIPE = Chronos3Pipeline.from_pretrained("amazon/chronos-3-large", device_map="cpu")
+        PIPE = Chronos3Pipeline.from_pretrained(
+            os.environ.get("TEXT_MODEL_CKPT", "amazon/chronos-3-large"),
+            device_map="cpu")
     return PIPE
 
 
@@ -82,18 +85,18 @@ def syn_series(n=400, base=60.0, noise=1.5, seed=0, weekly_amp=0.0, daily_amp=0.
 
 
 def res(test_id, metrics, raw=None):
-    return save_metrics(f"text_tests/{test_id}", "chronos3_large", metrics, raw)
+    return save_metrics(f"text_tests/{test_id}", MODEL_KEY, metrics, raw)
 
 
 def run(test_id: str, fn):
     """Tracker wrapper: skip if already passed; record pass/fail."""
-    e = TRACKER.data["tests"].get(test_id, {}).get("chronos3_large", {})
+    e = TRACKER.data["tests"].get(test_id, {}).get(MODEL_KEY, {})
     if e.get("status") == "passed":
         print(f"--- {test_id}: already passed, skipping")
         return
     print(f"=== {test_id}")
     try:
-        with TRACKER.test(test_id, "chronos3_large") as entry:
+        with TRACKER.test(test_id, MODEL_KEY) as entry:
             metrics = fn()
             entry["metrics_file"] = res(test_id, metrics)
         print(f"    PASS {metrics.get('detail', '')}")

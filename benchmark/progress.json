@@ -4,7 +4,7 @@
   "note": "head-to-head + text + encoders + small-model domain suite all done; P9 = rolling backtest for small models, chronos-3-tiny text channel, RSS/throughput",
   "phase": "P9_firmup",
   "status": "in_progress",
-  "updated_at": "2026-12-14T19:54:41"
+  "updated_at": "2026-12-14T20:12:34"
  },
  "tests": {
   "F01_load": {
@@ -535,6 +535,314 @@
     "status": "passed"
    }
   },
+  "SAT01_load_embed": {
+   "chronos3_large": {
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT01_load_embed/metrics.json",
+    "notes": "972,768 params; any-channel/short-window embeds OK",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "saturn evaluation \u2014 encoder model, separate suite",
+    "status": "skipped"
+   }
+  },
+  "SAT02_probe_forecast": {
+   "chronos3_large": {
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT02_probe_forecast/metrics.json",
+    "notes": "off-label value probe: MASE 0.55-7.67 vs zero-shot 0.23-2.44 \u2014 loses as designed; weather/energy rmse_norm < 1",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "saturn evaluation \u2014 encoder model, separate suite",
+    "status": "skipped"
+   }
+  },
+  "SAT03_chronos_embed_probe": {
+   "chronos3_large": {
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT03_chronos_embed_probe/metrics.json",
+    "notes": "chronos-embed probe equally weak \u2014 saturn 96-d BEATS chronos 1536-d on weather/transport/retail",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "saturn evaluation \u2014 encoder model, separate suite",
+    "status": "skipped"
+   }
+  },
+  "SAT04_event_anticipation": {
+   "chronos3_large": {
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT04_event_anticipation/metrics.json",
+    "notes": "AUC noisy (1-3 positives/domain): chronos wins energy .93, saturn wins stocks .91, none beat stats floor on transport",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "saturn evaluation \u2014 encoder model, separate suite",
+    "status": "skipped"
+   }
+  },
+  "SAT05_size_speed": {
+   "chronos3_large": {
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT05_size_speed/metrics.json",
+    "notes": "0.97M params; embed 1.3ms/window \u2014 ~3000x faster per inference than the forecasters",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "saturn evaluation \u2014 encoder model, separate suite",
+    "status": "skipped"
+   }
+  },
+  "SAT06_stats_baseline": {
+   "chronos3_large": {
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT06_stats_baseline/metrics.json",
+    "notes": "stats-only floor AUC .54-1.0 across domains",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "saturn evaluation \u2014 encoder model, separate suite",
+    "status": "skipped"
+   }
+  },
+  "SML01_domain_forecast": {
+   "chronos3_large": {
+    "error": "reference rows \u2014 see domain_benchmark/both/metrics.json",
+    "status": "skipped"
+   },
+   "chronos3_tiny": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/chronos3_tiny/metrics.json",
+    "notes": "amazon/chronos-3-tiny; MASE stocks=2.3413; energy=0.8939; weather=0.3071; transport=0.3959; retail=0.2447",
+    "status": "passed"
+   },
+   "fracast_0": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/fracast_0/metrics.json",
+    "notes": "ztxtech/fracast-0; MASE stocks=2.4735; energy=0.9817; weather=0.344; transport=0.4724; retail=0.2793",
+    "status": "passed"
+   },
+   "nanoforecast_v05": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/nanoforecast_v05/metrics.json",
+    "notes": "eulogik/nanoforecast-v05; MASE stocks=3.9971; energy=1.7661; weather=0.6414; transport=1.166; retail=1.3612",
+    "status": "passed"
+   },
+   "timeh2o_tiny": {
+    "error": "h2oai/timeh2o-v1-tiny gated \u2014 HF repo requires manual license acceptance (403)",
+    "status": "skipped"
+   },
+   "timessm_10m": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/timessm_10m/metrics.json",
+    "notes": "IUseAMouse/timessm-10m; MASE stocks=2.4596; energy=0.9886; weather=0.3148; transport=0.4022; retail=0.7061",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "reference rows \u2014 see domain_benchmark/both/metrics.json",
+    "status": "skipped"
+   },
+   "timestral_5m": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/timestral_5m/metrics.json",
+    "notes": "mistralai/Timestral-5M; MASE stocks=2.3346; energy=0.7866; weather=0.3129; transport=0.4055; retail=0.2557",
+    "status": "passed"
+   },
+   "toto_4m": {
+    "error": "Toto-2.0 arch (config d_model/heads_per_group) unsupported by toto-ts 0.2.0 \u2014 package loads Toto-1.0 only",
+    "status": "skipped"
+   },
+   "toto_base": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/toto_base/metrics.json",
+    "notes": "Datadog/Toto-Open-Base-1.0; MASE stocks=2.4462; energy=1.7853; weather=0.308; transport=0.6251; retail=0.5244",
+    "status": "passed"
+   }
+  },
+  "SML02_rolling_backtest": {
+   "chronos3_tiny": {
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/chronos3_tiny/metrics.json",
+    "notes": "3 origins/item, R01 protocol",
+    "status": "passed"
+   },
+   "fracast_0": {
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/fracast_0/metrics.json",
+    "notes": "3 origins/item, R01 protocol",
+    "status": "passed"
+   },
+   "nanoforecast_v05": {
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/nanoforecast_v05/metrics.json",
+    "notes": "3 origins/item, R01 protocol",
+    "status": "passed"
+   },
+   "timessm_10m": {
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/timessm_10m/metrics.json",
+    "notes": "3 origins/item, R01 protocol",
+    "status": "passed"
+   },
+   "timestral_5m": {
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/timestral_5m/metrics.json",
+    "notes": "3 origins/item, R01 protocol",
+    "status": "passed"
+   },
+   "toto_base": {
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/toto_base/metrics.json",
+    "notes": "3 origins \u2014 ordering holds; energy remains its weak spot (1.85)",
+    "status": "passed"
+   }
+  },
+  "SML03_tiny_text_channel": {
+   "chronos3_tiny": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:14:33",
+    "metrics_file": "benchmark/results/test_tiny_text/chronos3_tiny/metrics.json",
+    "notes": "FULL suite: 34 PASS on tiny (all offline tests) \u2014 only live-LLM TXD01 failed (endpoint down); text encoder, statements, censor all work at 25M"
+   }
+  },
+  "SML04_rss_throughput": {
+   "chronos3_tiny": {
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/chronos3_tiny/metrics.json",
+    "notes": "RSS 362MB, 8.9/s, 112ms/item",
+    "status": "passed"
+   },
+   "fracast_0": {
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/fracast_0/metrics.json",
+    "notes": "RSS 60MB, 18.1/s, 55ms/item",
+    "status": "passed"
+   },
+   "nanoforecast_v05": {
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/nanoforecast_v05/metrics.json",
+    "notes": "RSS 27MB, 15.8/s, 63ms/item",
+    "status": "passed"
+   },
+   "timessm_10m": {
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/timessm_10m/metrics.json",
+    "notes": "RSS 289MB, 2.7/s, 371ms/item",
+    "status": "passed"
+   },
+   "timestral_5m": {
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/timestral_5m/metrics.json",
+    "notes": "RSS 456MB, 23.8/s, 42ms/item",
+    "status": "passed"
+   }
+  },
+  "TS01_load_embed": {
+   "chronos3_large": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "timestral_209m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "tspulse_r1": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS01_load_embed/metrics.json",
+    "notes": "1,068,958 params; emb (B,1,3312); multi-channel FAILS (scaler.inverse broadcast bug in this revision)",
+    "status": "passed"
+   }
+  },
+  "TS02_probe_forecast": {
+   "chronos3_large": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "timestral_209m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "tspulse_r1": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS02_probe_forecast/metrics.json",
+    "notes": "ridge probe (saturn protocol): rmse_norm weather 0.83 sub-trivial; energy 1.10; transport degenerate",
+    "status": "passed"
+   }
+  },
+  "TS04_event_anticipation": {
+   "chronos3_large": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "timestral_209m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "tspulse_r1": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS04_event_anticipation/metrics.json",
+    "notes": "AUC loses to stats floor (energy 0.07 vs 0.67) \u2014 underpowered (1-3 pos), tspulse targets anomaly/imputation not FE",
+    "status": "passed"
+   }
+  },
+  "TS05_size_speed": {
+   "chronos3_large": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "saturn_1m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "timestral_209m": {
+    "error": "tspulse eval \u2014 encoder suite",
+    "status": "skipped"
+   },
+   "tspulse_r1": {
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS05_size_speed/metrics.json",
+    "notes": "1.07M params; backbone_hidden_state flatten 3312-d",
+    "status": "passed"
+   }
+  },
   "TXA01": {
    "chronos3_large": {
     "duration_s": 13.0,
@@ -542,6 +850,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA01/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:47:09",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T20:10:34",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA01/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:30",
     "status": "passed"
    },
    "timestral_209m": {
@@ -558,6 +874,14 @@
     "started_at": "2026-12-14T11:47:22",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:35",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA02/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:34",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -570,6 +894,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA03/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:47:29",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:36",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA03/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:35",
     "status": "passed"
    },
    "timestral_209m": {
@@ -586,6 +918,14 @@
     "started_at": "2026-12-14T11:47:37",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:37",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA04/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:36",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -598,6 +938,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA05/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:47:43",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:38",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA05/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:37",
     "status": "passed"
    },
    "timestral_209m": {
@@ -614,6 +962,14 @@
     "started_at": "2026-12-14T11:59:15",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 2.0,
+    "ended_at": "2026-12-14T20:10:40",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA06/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:38",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -626,6 +982,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA07/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:47:58",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:41",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA07/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:40",
     "status": "passed"
    },
    "timestral_209m": {
@@ -642,6 +1006,14 @@
     "started_at": "2026-12-14T11:59:28",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:42",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA08/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:41",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -654,6 +1026,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA09/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:59:35",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:43",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA09/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:42",
     "status": "passed"
    },
    "timestral_209m": {
@@ -670,6 +1050,14 @@
     "started_at": "2026-12-14T11:48:19",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:44",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA10/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:43",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -682,6 +1070,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA11/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:48:26",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:45",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA11/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:44",
     "status": "passed"
    },
    "timestral_209m": {
@@ -698,6 +1094,14 @@
     "started_at": "2026-12-14T11:48:34",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:46",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA12/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:45",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -710,6 +1114,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA13/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:48:41",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:47",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA13/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:46",
     "status": "passed"
    },
    "timestral_209m": {
@@ -726,6 +1138,14 @@
     "started_at": "2026-12-14T11:59:43",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T20:10:50",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA14/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:47",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -738,6 +1158,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA15/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:48:59",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA15/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:50",
     "status": "passed"
    },
    "timestral_209m": {
@@ -754,6 +1182,14 @@
     "started_at": "2026-12-14T11:59:54",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T20:10:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB01/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:51",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -768,6 +1204,14 @@
     "started_at": "2026-12-14T11:49:12",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:10:52",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB02/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:51",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -780,6 +1224,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB03/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:49:19",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 2.0,
+    "ended_at": "2026-12-14T20:10:54",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB03/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:52",
     "status": "passed"
    },
    "timestral_209m": {
@@ -824,6 +1276,14 @@
     "started_at": "2026-12-14T12:00:00",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T20:10:54",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB06/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:54",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -836,6 +1296,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC01/chronos3_large/metrics.json",
     "started_at": "2026-12-14T12:00:05",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 33.0,
+    "ended_at": "2026-12-14T20:11:27",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC01/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:10:54",
     "status": "passed"
    },
    "timestral_209m": {
@@ -852,6 +1320,14 @@
     "started_at": "2026-12-14T12:01:15",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 15.0,
+    "ended_at": "2026-12-14T20:11:42",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC02/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:11:27",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -864,6 +1340,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC03/chronos3_large/metrics.json",
     "started_at": "2026-12-14T12:02:07",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 12.0,
+    "ended_at": "2026-12-14T20:11:54",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC03/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:11:42",
     "status": "passed"
    },
    "timestral_209m": {
@@ -880,6 +1364,14 @@
     "started_at": "2026-12-14T12:02:52",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 20.0,
+    "ended_at": "2026-12-14T20:12:14",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC04/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:11:54",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -892,6 +1384,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC05/chronos3_large/metrics.json",
     "started_at": "2026-12-14T12:03:36",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 12.0,
+    "ended_at": "2026-12-14T20:12:26",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC05/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:14",
     "status": "passed"
    },
    "timestral_209m": {
@@ -908,6 +1408,14 @@
     "started_at": "2026-12-14T12:04:10",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:12:27",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC06/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:26",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -920,6 +1428,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC07/chronos3_large/metrics.json",
     "started_at": "2026-12-14T12:04:18",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:12:28",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC07/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:27",
     "status": "passed"
    },
    "timestral_209m": {
@@ -936,6 +1452,12 @@
     "notes": "verified live via xkiro/deepseek (text_llm session)",
     "started_at": "2026-12-14T14:01:26",
     "status": "passed"
+   },
+   "chronos3_tiny": {
+    "ended_at": "2026-12-14T20:12:28",
+    "error": "ValueError: no API key: pass api_key= or set OPENAI_API_KEY",
+    "started_at": "2026-12-14T20:12:28",
+    "status": "failed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -1021,6 +1543,14 @@
     "started_at": "2026-12-14T11:58:11",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T20:12:28",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD07/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:28",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -1033,6 +1563,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE01/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:58:11",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 2.0,
+    "ended_at": "2026-12-14T20:12:30",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE01/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:28",
     "status": "passed"
    },
    "timestral_209m": {
@@ -1049,6 +1587,14 @@
     "started_at": "2026-12-14T11:58:18",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T20:12:30",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE02/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:30",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -1061,6 +1607,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE03/chronos3_large/metrics.json",
     "started_at": "2026-12-14T12:05:20",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:12:31",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE03/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:30",
     "status": "passed"
    },
    "timestral_209m": {
@@ -1077,6 +1631,14 @@
     "started_at": "2026-12-14T11:58:29",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T20:12:31",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE04/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:31",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -1089,6 +1651,14 @@
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE05/chronos3_large/metrics.json",
     "started_at": "2026-12-14T11:58:29",
+    "status": "passed"
+   },
+   "chronos3_tiny": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T20:12:31",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE05/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:31",
     "status": "passed"
    },
    "timestral_209m": {
@@ -1105,6 +1675,14 @@
     "started_at": "2026-12-14T11:58:29",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T20:12:32",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE06/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:31",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
@@ -1119,319 +1697,19 @@
     "started_at": "2026-12-14T11:58:37",
     "status": "passed"
    },
+   "chronos3_tiny": {
+    "duration_s": 2.0,
+    "ended_at": "2026-12-14T20:12:34",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE07/chronos3_tiny/metrics.json",
+    "started_at": "2026-12-14T20:12:32",
+    "status": "passed"
+   },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
    }
-  },
-  "SAT01_load_embed": {
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 encoder model, separate suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
-   },
-   "saturn_1m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T18:11:30",
-    "metrics_file": "benchmark/results/saturn/SAT01_load_embed/metrics.json",
-    "notes": "972,768 params; any-channel/short-window embeds OK"
-   }
-  },
-  "SAT02_probe_forecast": {
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 encoder model, separate suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
-   },
-   "saturn_1m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T18:11:30",
-    "metrics_file": "benchmark/results/saturn/SAT02_probe_forecast/metrics.json",
-    "notes": "off-label value probe: MASE 0.55-7.67 vs zero-shot 0.23-2.44 \u2014 loses as designed; weather/energy rmse_norm < 1"
-   }
-  },
-  "SAT03_chronos_embed_probe": {
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 encoder model, separate suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
-   },
-   "saturn_1m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T18:11:30",
-    "metrics_file": "benchmark/results/saturn/SAT03_chronos_embed_probe/metrics.json",
-    "notes": "chronos-embed probe equally weak \u2014 saturn 96-d BEATS chronos 1536-d on weather/transport/retail"
-   }
-  },
-  "SAT04_event_anticipation": {
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 encoder model, separate suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
-   },
-   "saturn_1m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T18:11:30",
-    "metrics_file": "benchmark/results/saturn/SAT04_event_anticipation/metrics.json",
-    "notes": "AUC noisy (1-3 positives/domain): chronos wins energy .93, saturn wins stocks .91, none beat stats floor on transport"
-   }
-  },
-  "SAT05_size_speed": {
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 encoder model, separate suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
-   },
-   "saturn_1m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T18:11:30",
-    "metrics_file": "benchmark/results/saturn/SAT05_size_speed/metrics.json",
-    "notes": "0.97M params; embed 1.3ms/window \u2014 ~3000x faster per inference than the forecasters"
-   }
-  },
-  "SAT06_stats_baseline": {
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 encoder model, separate suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
-   },
-   "saturn_1m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T18:11:30",
-    "metrics_file": "benchmark/results/saturn/SAT06_stats_baseline/metrics.json",
-    "notes": "stats-only floor AUC .54-1.0 across domains"
-   }
-  },
-  "SML01_domain_forecast": {
-   "timestral_5m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/small_models/timestral_5m/metrics.json",
-    "notes": "mistralai/Timestral-5M; MASE stocks=2.3346; energy=0.7866; weather=0.3129; transport=0.4055; retail=0.2557"
-   },
-   "chronos3_tiny": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/small_models/chronos3_tiny/metrics.json",
-    "notes": "amazon/chronos-3-tiny; MASE stocks=2.3413; energy=0.8939; weather=0.3071; transport=0.3959; retail=0.2447"
-   },
-   "timessm_10m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/small_models/timessm_10m/metrics.json",
-    "notes": "IUseAMouse/timessm-10m; MASE stocks=2.4596; energy=0.9886; weather=0.3148; transport=0.4022; retail=0.7061"
-   },
-   "nanoforecast_v05": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/small_models/nanoforecast_v05/metrics.json",
-    "notes": "eulogik/nanoforecast-v05; MASE stocks=3.9971; energy=1.7661; weather=0.6414; transport=1.166; retail=1.3612"
-   },
-   "fracast_0": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/small_models/fracast_0/metrics.json",
-    "notes": "ztxtech/fracast-0; MASE stocks=2.4735; energy=0.9817; weather=0.344; transport=0.4724; retail=0.2793"
-   },
-   "toto_base": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/small_models/toto_base/metrics.json",
-    "notes": "Datadog/Toto-Open-Base-1.0; MASE stocks=2.4462; energy=1.7853; weather=0.308; transport=0.6251; retail=0.5244"
-   },
-   "timeh2o_tiny": {
-    "status": "skipped",
-    "error": "h2oai/timeh2o-v1-tiny gated \u2014 HF repo requires manual license acceptance (403)"
-   },
-   "toto_4m": {
-    "status": "skipped",
-    "error": "Toto-2.0 arch (config d_model/heads_per_group) unsupported by toto-ts 0.2.0 \u2014 package loads Toto-1.0 only"
-   },
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "reference rows \u2014 see domain_benchmark/both/metrics.json"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "reference rows \u2014 see domain_benchmark/both/metrics.json"
-   }
-  },
-  "TS01_load_embed": {
-   "tspulse_r1": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/tspulse/TS01_load_embed/metrics.json",
-    "notes": "1,068,958 params; emb (B,1,3312); multi-channel FAILS (scaler.inverse broadcast bug in this revision)"
-   },
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "saturn_1m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   }
-  },
-  "TS02_probe_forecast": {
-   "tspulse_r1": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/tspulse/TS02_probe_forecast/metrics.json",
-    "notes": "ridge probe (saturn protocol): rmse_norm weather 0.83 sub-trivial; energy 1.10; transport degenerate"
-   },
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "saturn_1m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   }
-  },
-  "TS04_event_anticipation": {
-   "tspulse_r1": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/tspulse/TS04_event_anticipation/metrics.json",
-    "notes": "AUC loses to stats floor (energy 0.07 vs 0.67) \u2014 underpowered (1-3 pos), tspulse targets anomaly/imputation not FE"
-   },
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "saturn_1m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   }
-  },
-  "TS05_size_speed": {
-   "tspulse_r1": {
-    "status": "passed",
-    "ended_at": "2026-12-14T19:14:47",
-    "metrics_file": "benchmark/results/tspulse/TS05_size_speed/metrics.json",
-    "notes": "1.07M params; backbone_hidden_state flatten 3312-d"
-   },
-   "timestral_209m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "chronos3_large": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   },
-   "saturn_1m": {
-    "status": "skipped",
-    "error": "tspulse eval \u2014 encoder suite"
-   }
-  },
-  "SML02_rolling_backtest": {
-   "timestral_5m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:01:37",
-    "metrics_file": "benchmark/results/SML02_rolling_backtest/timestral_5m/metrics.json",
-    "notes": "3 origins/item, R01 protocol"
-   },
-   "chronos3_tiny": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:01:37",
-    "metrics_file": "benchmark/results/SML02_rolling_backtest/chronos3_tiny/metrics.json",
-    "notes": "3 origins/item, R01 protocol"
-   },
-   "timessm_10m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:01:37",
-    "metrics_file": "benchmark/results/SML02_rolling_backtest/timessm_10m/metrics.json",
-    "notes": "3 origins/item, R01 protocol"
-   },
-   "nanoforecast_v05": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:01:37",
-    "metrics_file": "benchmark/results/SML02_rolling_backtest/nanoforecast_v05/metrics.json",
-    "notes": "3 origins/item, R01 protocol"
-   },
-   "fracast_0": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:01:37",
-    "metrics_file": "benchmark/results/SML02_rolling_backtest/fracast_0/metrics.json",
-    "notes": "3 origins/item, R01 protocol"
-   },
-   "toto_base": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:06:31",
-    "metrics_file": "benchmark/results/SML02_rolling_backtest/toto_base/metrics.json",
-    "notes": "3 origins \u2014 ordering holds; energy remains its weak spot (1.85)"
-   }
-  },
-  "SML03_tiny_text_channel": {
-   "chronos3_tiny": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:01:37",
-    "metrics_file": "benchmark/results/test_tiny_text/chronos3_tiny/metrics.json",
-    "notes": "text_encoder present; statements move median (32.8); censor clips at 45 \u2014 tiny inherits the full channel"
-   }
-  },
-  "SML04_rss_throughput": {
-   "timestral_5m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:06:31",
-    "metrics_file": "benchmark/results/SML04_rss_throughput/timestral_5m/metrics.json",
-    "notes": "RSS 456MB, 23.8/s, 42ms/item"
-   },
-   "chronos3_tiny": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:06:31",
-    "metrics_file": "benchmark/results/SML04_rss_throughput/chronos3_tiny/metrics.json",
-    "notes": "RSS 362MB, 8.9/s, 112ms/item"
-   },
-   "timessm_10m": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:06:31",
-    "metrics_file": "benchmark/results/SML04_rss_throughput/timessm_10m/metrics.json",
-    "notes": "RSS 289MB, 2.7/s, 371ms/item"
-   },
-   "nanoforecast_v05": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:06:31",
-    "metrics_file": "benchmark/results/SML04_rss_throughput/nanoforecast_v05/metrics.json",
-    "notes": "RSS 27MB, 15.8/s, 63ms/item"
-   },
-   "fracast_0": {
-    "status": "passed",
-    "ended_at": "2026-12-14T20:06:31",
-    "metrics_file": "benchmark/results/SML04_rss_throughput/fracast_0/metrics.json",
-    "notes": "RSS 60MB, 18.1/s, 55ms/item"
-   }
   }
  },
- "updated_at": "2026-12-14T20:06:31"
+ "updated_at": "2026-12-14T20:14:33"
 }

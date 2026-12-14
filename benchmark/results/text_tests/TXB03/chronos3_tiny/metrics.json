@@ -1,0 +1,4 @@
+{
+ "max_abs_diff": 0.096,
+ "detail": "past-only statement: forecast shift 0.096 (small leak ok)"
+}
