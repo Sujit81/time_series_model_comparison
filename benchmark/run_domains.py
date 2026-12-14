@@ -69,7 +69,7 @@ def main():
         "energy": lambda: chronos_ds("monash_electricity_hourly", season=24),
         "weather": lambda: chronos_ds("monash_weather", season=7),
         "transport": lambda: chronos_ds("uber_tlc_hourly", season=24),
-        "retail": lambda: chronos_ds("monash_car_parts", ctx=120, h=12, season=12),
+        "retail": lambda: chronos_ds("dominick", ctx=200, h=12, season=52),
     }
 
     for domain, loader in DOMAINS.items():
@@ -79,7 +79,7 @@ def main():
         except Exception as e:
             res[domain] = {"error": f"{type(e).__name__}: {str(e)[:120]}"}; continue
         items, seas = d["items"], d["season"]
-        ctx = CTX if domain != "retail" else 120
+        ctx = CTX if domain != "retail" else 200
         h = H if domain != "retail" else 12
         trows, crows, trows_c, crows_c = [], [], [], []
         for sid, y, cov in items:
