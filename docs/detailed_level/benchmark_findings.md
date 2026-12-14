@@ -139,3 +139,25 @@ The earlier electricity:DE result favoring Chronos did not generalize across
 domains — averaged over broad real data, Timestral is the better default on
 CPU, Chronos the pick when interval calibration or its exclusive features
 (aggregation, embeddings, text) are needed.
+
+## 8. Rolling-origin backtests + feature deep-dives (R01–R05, 117 evals)
+
+**Robust stats (R05):** with 3 rolling origins × ~8 series per domain the
+models are **statistically tied on 4/5 domains** (win-rates 0.42–0.54,
+Wilcoxon p 0.41–0.83). Only retail (dominick) is significant: Timestral wins
+75% of evals (p=0.014). Single-window differences were noise — median MASE
+is near-identical (weather 0.229 vs 0.236, transport 0.379 vs 0.376,
+stocks 2.02 vs 1.71). On point accuracy alone they are equivalent;
+choice comes down to features, calibration, and cost.
+
+**Covariates, done right (R02):** 3-window rolling backtest on electricity:DE
+via chronos `predict_df`/`future_df` and timestral `known_covariates`:
+- Timestral: 0.88 → 0.35 MASE (**-60%**, consistent across all 3 windows)
+- Chronos: 0.72 → 0.26 MASE (**-64%**)
+Real published forecast covariates are worth ~2.5x accuracy — the largest
+single lever measured. Both APIs production-ready.
+
+**Cross-learning at short context (R04):** the feature pays off exactly where
+designed — 16 related series: ctx=48: 2.00→1.69 (-15%), ctx=96: 1.12→0.77
+(**-31%**). Neutral at long context (earlier test), strong when history is
+short. Chronos-only feature, genuinely useful for cold-start series.
