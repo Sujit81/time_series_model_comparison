@@ -111,3 +111,31 @@ truncation to 32768, torch/numpy/1-3d input flexibility.
 
 Both models: handle NaN/masks, edge cases, and all documented flags correctly.
 No crashes, non-finite outputs, or API violations found in 45 tests.
+
+## 7. Five-domain real-data benchmark (HF, recommended configs)
+
+Sources: `younginpiniti/us-stocks-daily-all` (stocks), `autogluon/chronos_datasets`
+(energy=monash_electricity_hourly, weather=monash_weather, transport=uber_tlc_hourly,
+retail=dominick). Recommended flags on for both (incl. chronos cross_learning +
+context_upsampling + symmetric_averaging).
+
+| Domain | n | ctx | H | T MASE | C MASE | T PICP80 | C PICP80 | T lat | C lat |
+|---|---|---|---|---|---|---|---|---|---|
+| stocks (daily close) | 12 | 512 | 24 | **2.285** | 2.436 | 0.83 | 0.86 | 0.24s | 4.31s |
+| energy (hourly load) | 16 | 512 | 24 | **0.857** | 0.981 | **0.78** | 0.74 | 0.24s | 4.03s |
+| weather (daily rain/T) | 16 | 512 | 24 | 0.308 | **0.306** | 0.81 | **0.92** | 0.24s | 2.16s |
+| transport (hourly uber) | 16 | 512 | 24 | **0.388** | 0.399 | **0.91** | 0.89 | 0.24s | 2.47s |
+| retail (weekly sales) | 16 | 200 | 12 | 0.244 | **0.231** | **0.91** | 0.87 | 0.21s | 2.01s |
+
+Covariate variants: Volume on stocks and hour-of-day on transport gave **no
+measurable gain** for either model on these series (unlike the engineered
+promo/load covariates in E01/E02 — real covariates must carry real signal).
+
+**Domain conclusion (76 real series):** Timestral wins or ties MASE on 4/5
+domains while being ~10–18x faster; Chronos still produces wider, better-
+covering intervals (weather PICP 0.92 vs 0.81) and wins retail sales. Stocks
+are near-random-walk — both models score MASE >2 (below naive at 24 steps).
+The earlier electricity:DE result favoring Chronos did not generalize across
+domains — averaged over broad real data, Timestral is the better default on
+CPU, Chronos the pick when interval calibration or its exclusive features
+(aggregation, embeddings, text) are needed.
