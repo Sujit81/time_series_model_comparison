@@ -62,7 +62,29 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
 .mono{font-family:var(--mono);font-size:12px}
 .footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .page{display:none}.page.active{display:block}
-@media print{nav{display:none}main{margin:0}}
+.menu-btn{display:none}
+.overlay{display:none}
+@media(max-width:900px){
+ .menu-btn{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;height:52px;z-index:20;background:#0f172a;color:#fff;border:none;padding:0 16px;font:600 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);text-align:left}
+ .menu-btn .hb{font-size:17px;line-height:1;width:20px}
+ .menu-btn .mb-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ nav{transform:translateX(-100%);transition:transform .2s ease;width:270px;z-index:30;padding-top:52px}
+ nav.open{transform:none;box-shadow:0 0 50px rgba(0,0,0,.45)}
+ .overlay{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:25}
+ main{margin-left:0;padding:64px 14px 28px;max-width:100%}
+ h2{font-size:21px}h3{font-size:15px;margin-top:20px}
+ .sub{font-size:13px;margin-bottom:16px}
+ .card{padding:15px}
+ .kpi .v{font-size:22px}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .gloss .lay{font-size:12.5px}
+ .footer{font-size:10px}
+}
+@media(max-width:480px){
+ h2{font-size:19px}
+ th,td{font-size:12px;padding:7px 8px}
+}
+@media print{nav{display:none}main{margin:0}.menu-btn,.overlay{display:none}}
 
 .page{display:none}.page.active{display:block}
 
@@ -723,10 +745,13 @@ const PAGES = {
 };
 function App() {
   const [page, setPage] = useState("Executive Summary");
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("nav", null, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("h1", null, "Time-Series Model Evaluation"), /* @__PURE__ */ React.createElement("p", null, "Timestral-209M vs Chronos-3-large", /* @__PURE__ */ React.createElement("br", null), "Business Report \xB7 Dec 2026")), /* @__PURE__ */ React.createElement("div", { className: "links" }, Object.keys(PAGES).map((k) => /* @__PURE__ */ React.createElement("a", { key: k, className: k === page ? "active" : "", onClick: () => {
+  const [menu, setMenu] = useState(false);
+  const go = (k) => {
     setPage(k);
+    setMenu(false);
     window.scrollTo(0, 0);
-  } }, k))), /* @__PURE__ */ React.createElement("div", { className: "foot" }, "Static React page \xB7 CPU-only benchmarks")), /* @__PURE__ */ React.createElement("main", null, PAGES[page], /* @__PURE__ */ React.createElement("div", { className: "footer" }, "Measured, not marketed.")));
+  };
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "menu-btn", onClick: () => setMenu(!menu) }, /* @__PURE__ */ React.createElement("span", { className: "hb" }, menu ? "\u2715" : "\u2630"), /* @__PURE__ */ React.createElement("span", { className: "mb-title" }, "Model Evaluation \xB7 ", page)), menu && /* @__PURE__ */ React.createElement("div", { className: "overlay", onClick: () => setMenu(false) }), /* @__PURE__ */ React.createElement("nav", { className: menu ? "open" : "" }, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("h1", null, "Time-Series Model Evaluation"), /* @__PURE__ */ React.createElement("p", null, "Timestral-209M vs Chronos-3-large", /* @__PURE__ */ React.createElement("br", null), "Business Report \xB7 Dec 2026")), /* @__PURE__ */ React.createElement("div", { className: "links" }, Object.keys(PAGES).map((k) => /* @__PURE__ */ React.createElement("a", { key: k, className: k === page ? "active" : "", onClick: () => go(k) }, k))), /* @__PURE__ */ React.createElement("div", { className: "foot" }, "Static React page \xB7 CPU-only benchmarks")), /* @__PURE__ */ React.createElement("main", null, PAGES[page], /* @__PURE__ */ React.createElement("div", { className: "footer" }, "Measured, not marketed.")));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
 </script>
