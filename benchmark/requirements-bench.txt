@@ -12,3 +12,5 @@ fev>=0.8.0
 # models:
 # pip install git+https://github.com/mistralai/timestral.git
 # pip install "chronos-forecasting>=3.0"
+# optional, for Chronos-3 text conditioning via an OpenAI chat model (text_llm.py):
+# pip install "openai>=1.40"
