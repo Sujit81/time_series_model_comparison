@@ -1,0 +1,9 @@
+{
+ "model": "timestral_5m",
+ "load_s": 2.1,
+ "rss_mb_loaded": 444,
+ "rss_mb_working": 456,
+ "forecast_s_per_item": 0.0421,
+ "series_per_s": 23.8,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}

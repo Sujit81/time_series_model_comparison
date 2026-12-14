@@ -1,0 +1,9 @@
+{
+ "model": "fracast_0",
+ "load_s": 1.5,
+ "rss_mb_loaded": 48,
+ "rss_mb_working": 60,
+ "forecast_s_per_item": 0.0552,
+ "series_per_s": 18.1,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}

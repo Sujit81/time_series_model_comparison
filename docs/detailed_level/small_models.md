@@ -45,6 +45,41 @@ leader) is gated behind manual license acceptance — can't automate. Toto-2.0
 cannot load — only Toto-Open-Base-1.0 (151M) runs, and it loses to Timestral-5M
 which is 29× smaller.
 
+## Rolling-origin confirmation (SML02 — 3 origins/item, R01 protocol)
+
+The last-window ordering **holds** under 3 consecutive origins per item
+(~48 evals/domain/model). Retail MASE rises for everyone (earlier origins are
+harder periods) — but ranking is unchanged: t5m ≈ c3tiny < timessm < fracast <
+toto < nanoforecast.
+
+| model | stocks | energy | weather | transport | retail |
+|---|---|---|---|---|---|
+| timestral-5m | 2.18 | 0.72 | 0.26 | 0.48 | 0.64 |
+| chronos-3-tiny | 2.20 | 0.74 | 0.26 | 0.46 | 0.68 |
+| timessm-10m | 2.29 | 0.78 | 0.27 | 0.47 | 0.70 |
+| fracast-0 | 2.35 | 0.84 | 0.30 | 0.58 | 0.79 |
+| toto-base-1.0 | 2.32 | 1.85 | 0.26 | 0.64 | 0.54 |
+| nanoforecast-v05 | 4.07 | 1.65 | 0.66 | 1.18 | 1.41 |
+
+## Footprint & throughput (SML04 — steady-state, CPU)
+
+| model | RSS resident | ms/item | series/s |
+|---|---|---|---|
+| timestral-5m | 456 MB | 42 | 23.8 |
+| chronos-3-tiny | 362 MB | 112 | 8.9 |
+| fracast-0 | **60 MB** | 55 | 18.1 |
+| nanoforecast-v05 | **27 MB** | 63 | 15.8 |
+| timessm-10m | 289 MB | 371 | 2.7 |
+
+## chronos-3-tiny inherits the full text channel (SML03)
+
+`amazon/chronos-3-tiny`'s config carries the same `text_config` block as
+chronos-3-large (embed_dim 1024, Qwen3-Embedding-0.6B, text_version 1), and the
+channel works end-to-end on the tiny checkpoint: `text_encoder` loads, a
+ScriptedTranslator reply moves the median (Δ32.8), and a `censor` ceiling
+hard-clips every quantile at 45 (`benchmark/test_tiny_text.py`). Text
+conditioning is **not** a large-model exclusive — a 25M model steers by note.
+
 ## Calibration (PICP@80 — want ~0.8)
 
 | model | stocks | energy | weather | transport | retail |

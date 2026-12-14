@@ -1,0 +1,42 @@
+{
+ "stocks": {
+  "n_eval": 36,
+  "n_fail": 0,
+  "mase": 2.1799,
+  "mase_med": 1.7792,
+  "p90": 3.6102
+ },
+ "energy": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.7242,
+  "mase_med": 0.6162,
+  "p90": 1.2903
+ },
+ "weather": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.2622,
+  "mase_med": 0.1997,
+  "p90": 0.485
+ },
+ "transport": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.482,
+  "mase_med": 0.5419,
+  "p90": 0.7183
+ },
+ "retail": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.642,
+  "mase_med": 0.0132,
+  "p90": 2.0192
+ },
+ "meta": {
+  "model": "timestral_5m",
+  "origins": 3,
+  "protocol": "R01-identical (3 consecutive h-windows/item)"
+ }
+}

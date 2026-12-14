@@ -1,0 +1,9 @@
+{
+ "checkpoint": "amazon/chronos-3-tiny",
+ "text_encoder_present": true,
+ "statements_parsed": 3,
+ "text_changes_forecast": true,
+ "max_median_move": 32.847,
+ "ceiling_clipped_45": true,
+ "load_s": 1.1
+}

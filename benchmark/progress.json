@@ -1,10 +1,10 @@
 {
  "run": {
   "created_at": "2026-12-14T00:00:00",
-  "note": "venv created, deps installed, imports verified; weights not yet downloaded",
-  "phase": "P3_perf",
-  "status": "env_ready",
-  "updated_at": "2026-12-14T14:05:03"
+  "note": "head-to-head + text + encoders + small-model domain suite all done; P9 = rolling backtest for small models, chronos-3-tiny text channel, RSS/throughput",
+  "phase": "P9_firmup",
+  "status": "in_progress",
+  "updated_at": "2026-12-14T19:54:41"
  },
  "tests": {
   "F01_load": {
@@ -1353,7 +1353,85 @@
     "status": "skipped",
     "error": "tspulse eval \u2014 encoder suite"
    }
+  },
+  "SML02_rolling_backtest": {
+   "timestral_5m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/timestral_5m/metrics.json",
+    "notes": "3 origins/item, R01 protocol"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/chronos3_tiny/metrics.json",
+    "notes": "3 origins/item, R01 protocol"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/timessm_10m/metrics.json",
+    "notes": "3 origins/item, R01 protocol"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/nanoforecast_v05/metrics.json",
+    "notes": "3 origins/item, R01 protocol"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/fracast_0/metrics.json",
+    "notes": "3 origins/item, R01 protocol"
+   },
+   "toto_base": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/toto_base/metrics.json",
+    "notes": "3 origins \u2014 ordering holds; energy remains its weak spot (1.85)"
+   }
+  },
+  "SML03_tiny_text_channel": {
+   "chronos3_tiny": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:01:37",
+    "metrics_file": "benchmark/results/test_tiny_text/chronos3_tiny/metrics.json",
+    "notes": "text_encoder present; statements move median (32.8); censor clips at 45 \u2014 tiny inherits the full channel"
+   }
+  },
+  "SML04_rss_throughput": {
+   "timestral_5m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/timestral_5m/metrics.json",
+    "notes": "RSS 456MB, 23.8/s, 42ms/item"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/chronos3_tiny/metrics.json",
+    "notes": "RSS 362MB, 8.9/s, 112ms/item"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/timessm_10m/metrics.json",
+    "notes": "RSS 289MB, 2.7/s, 371ms/item"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/nanoforecast_v05/metrics.json",
+    "notes": "RSS 27MB, 15.8/s, 63ms/item"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "ended_at": "2026-12-14T20:06:31",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/fracast_0/metrics.json",
+    "notes": "RSS 60MB, 18.1/s, 55ms/item"
+   }
   }
  },
- "updated_at": "2026-12-14T19:14:47"
+ "updated_at": "2026-12-14T20:06:31"
 }

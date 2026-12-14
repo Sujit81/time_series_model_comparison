@@ -1,0 +1,42 @@
+{
+ "stocks": {
+  "n_eval": 36,
+  "n_fail": 0,
+  "mase": 4.0672,
+  "mase_med": 2.4298,
+  "p90": 9.824
+ },
+ "energy": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 1.6547,
+  "mase_med": 1.4878,
+  "p90": 2.7573
+ },
+ "weather": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.6618,
+  "mase_med": 0.6385,
+  "p90": 1.02
+ },
+ "transport": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 1.1801,
+  "mase_med": 0.9487,
+  "p90": 1.8575
+ },
+ "retail": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 1.4108,
+  "mase_med": 1.1059,
+  "p90": 2.8887
+ },
+ "meta": {
+  "model": "nanoforecast_v05",
+  "origins": 3,
+  "protocol": "R01-identical (3 consecutive h-windows/item)"
+ }
+}

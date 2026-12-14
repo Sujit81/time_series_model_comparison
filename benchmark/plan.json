@@ -1,13 +1,13 @@
 {
  "meta": {
   "name": "timestral_vs_chronos3_benchmark",
-  "version": "1.0",
+  "version": "2.0",
   "created": "2026-12-14",
   "branch": "timestral_vs_chronos3",
-  "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos.",
+  "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos. Extended Dec 14: + text-conditioning LLM suite, + encoder category (Saturn-1M, TSPulse-r1), + 6-model small-forecaster suite.",
   "scope_out": [
-   "Fine-tuning (unsupported by both)",
-   "Other model sizes (209M and 1.5B only)"
+   "Fine-tuning (unsupported by all models here)",
+   "GPU measurements (CPU-only host)"
   ]
  },
  "environment": {
@@ -43,6 +43,17 @@
    "matplotlib": "3.11.2",
    "psutil": "7.2.2",
    "dep_warning": "datasets 4.8.5 declares huggingface-hub<2.0 but all imports verified working with hub 2.7.0; fev used for metric protocol only, not HF dataset loading"
+  },
+  "satellite_venvs": {
+   ".venv-small": {
+    "torch": "2.11.0+cpu",
+    "for": "timessm, nanoforecast, fracast, tspulse (granite-tsfm), h2ofm \u2014 incompatible pins (transformers<5, numpy<2.5)"
+   },
+   ".venv-toto": {
+    "torch": "2.7.0+cpu",
+    "for": "toto-ts 0.2.0 only \u2014 exact pins transformers 4.52.1 / hub 0.36.2"
+   },
+   "data_bridge": "benchmark/dump_domain_cache.py writes results/domains_cache.npz \u2014 satellite venvs read it (no datasets dep needed)"
   }
  },
  "models": [
@@ -103,6 +114,81 @@
     "symmetric_averaging": "2x cost",
     "nan_context_fallback": "all-NaN -> 0"
    }
+  },
+  {
+   "key": "saturn_1m",
+   "family": "Saturn (encoder)",
+   "hub_id": "pip git+forgis/saturn",
+   "params": "0.97M",
+   "venv": ".venv",
+   "note": "state encoder \u2014 no forecast head; eval = embed probe + event AUC"
+  },
+  {
+   "key": "tspulse_r1",
+   "family": "TSPulse (encoder)",
+   "hub_id": "ibm-granite/granite-timeseries-tspulse-r1",
+   "params": "1.07M",
+   "venv": ".venv-small",
+   "note": "Apache-2.0; univariate only (multi-channel bug this revision)"
+  },
+  {
+   "key": "timestral_5m",
+   "family": "Timestral",
+   "hub_id": "mistralai/Timestral-5M",
+   "params": "5.2M",
+   "venv": ".venv"
+  },
+  {
+   "key": "chronos3_tiny",
+   "family": "Chronos",
+   "hub_id": "amazon/chronos-3-tiny",
+   "params": "25M",
+   "venv": ".venv"
+  },
+  {
+   "key": "timessm_10m",
+   "family": "TimeSSM (SSM)",
+   "hub_id": "IUseAMouse/timessm-10m",
+   "params": "10M",
+   "venv": ".venv-small"
+  },
+  {
+   "key": "nanoforecast_v05",
+   "family": "NanoForecast",
+   "hub_id": "eulogik/nanoforecast-v05",
+   "params": "6.5M",
+   "venv": ".venv-small"
+  },
+  {
+   "key": "fracast_0",
+   "family": "Fracast",
+   "hub_id": "ztxtech/fracast-0",
+   "params": "85K",
+   "venv": ".venv-small"
+  },
+  {
+   "key": "toto_base",
+   "family": "Toto",
+   "hub_id": "Datadog/Toto-Open-Base-1.0",
+   "params": "151M",
+   "venv": ".venv-toto",
+   "note": "toto-ts 0.2.0 = Toto-1.0 arch only; 2.0 checkpoints don't load"
+  },
+  {
+   "key": "timeh2o_tiny",
+   "family": "TimeH2O",
+   "hub_id": "h2oai/timeh2o-v1-tiny",
+   "params": "5.8M",
+   "venv": ".venv-small",
+   "note": "SKIPPED \u2014 gated repo, license acceptance required"
+  },
+  {
+   "key": "toto_4m",
+   "family": "Toto",
+   "hub_id": "Datadog/Toto-2.0-4m",
+   "params": "4M",
+   "venv": ".venv-toto",
+   "note": "SKIPPED \u2014 Toto-2.0 arch unsupported by toto-ts 0.2.0"
   }
  ],
  "datasets": [
@@ -571,6 +657,62 @@
    "phase": "P4_backtest",
    "models": "both",
    "desc": "Robust stats over R01 per-series results: median MASE, win-rate, Wilcoxon p"
+  },
+  {
+   "id": "TXA01..TXE07",
+   "models": "chronos3_large",
+   "category": "text",
+   "feature": "text-conditioning suite (42 tests, 6 translator LLMs)",
+   "status": "done"
+  },
+  {
+   "id": "SAT01..SAT06",
+   "models": "saturn_1m",
+   "category": "encoder",
+   "feature": "embed probe + event AUC + size/speed + stats floor",
+   "status": "done"
+  },
+  {
+   "id": "TS01..TS05",
+   "models": "tspulse_r1",
+   "category": "encoder",
+   "feature": "same protocol as Saturn",
+   "status": "done"
+  },
+  {
+   "id": "SML01_domain_forecast",
+   "models": "6 small forecasters",
+   "category": "small",
+   "feature": "last-window domain benchmark (MASE/PICP/latency)",
+   "status": "done"
+  },
+  {
+   "id": "SML02_rolling_backtest",
+   "models": "6 small forecasters",
+   "category": "small",
+   "feature": "3 origins/domain \u2014 confirm last-window ordering",
+   "status": "next"
+  },
+  {
+   "id": "SML03_tiny_text_channel",
+   "models": "chronos3_tiny",
+   "category": "text",
+   "feature": "does chronos-3-tiny inherit translate_df/predict_df(text=)?",
+   "status": "next"
+  },
+  {
+   "id": "SML04_rss_throughput",
+   "models": "6 small forecasters",
+   "category": "perf",
+   "feature": "memory footprint + series/s for edge story",
+   "status": "next"
+  },
+  {
+   "id": "SML05_timeh2o",
+   "models": "timeh2o_tiny",
+   "category": "small",
+   "feature": "blocked on manual HF license acceptance",
+   "status": "blocked"
   }
  ],
  "execution": {
@@ -580,9 +722,13 @@
    "P2_features": "F03-F07, F11-F21, F23, F25-F27 \u2014 functional feature matrix",
    "P3_accuracy": "WQL/MASE/CRPS/PICP on datasets x horizons x windows",
    "P4_perf": "F08, F09, F10, F22 \u2014 latency/throughput/memory sweeps",
-   "P5_report": "aggregate results/*.jsonl -> report.md via report_format.md"
+   "P5_report": "aggregate results/*.jsonl -> report.md via report_format.md",
+   "P6_text_llm": "TXA-TXE suites + 6 translator-LLM captures (done)",
+   "P7_encoders": "SAT01-06 + TS01-05 (done)",
+   "P8_small_models": "SML01 domain suite, 3 venvs (done)",
+   "P9_firmup": "SML02 rolling backtest, SML03 tiny text channel, SML04 RSS/throughput (in progress)"
   },
-  "run_order": "P1 -> P2 -> P3 -> P4 -> P5",
+  "run_order": "P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9",
   "results_layout": "benchmark/results/{test_id}/{model_key}/metrics.json + raw.jsonl",
   "artifacts": "benchmark/data/ (generated+cached series), benchmark/report/report.md"
  },
