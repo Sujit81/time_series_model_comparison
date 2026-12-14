@@ -1,10 +1,372 @@
 {
  "run": {
-  "phase": "P0_setup",
-  "status": "env_ready",
   "created_at": "2026-12-14T00:00:00",
-  "updated_at": "2026-12-14T06:43:41",
-  "note": "venv created, deps installed, imports verified; weights not yet downloaded"
+  "note": "venv created, deps installed, imports verified; weights not yet downloaded",
+  "phase": "P2_features",
+  "status": "env_ready",
+  "updated_at": "2026-12-14T06:54:30"
  },
- "tests": {}
+ "tests": {
+  "F01_load": {
+   "chronos3_large": {
+    "duration_s": 5.0,
+    "ended_at": "2026-12-14T06:47:52",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F01_load/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:47:47",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T06:47:46",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F01_load/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:47:42",
+    "status": "passed"
+   }
+  },
+  "F02_univariate": {
+   "chronos3_large": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T06:47:56",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F02_univariate/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:47:52",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:47:47",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F02_univariate/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:47:46",
+    "status": "passed"
+   }
+  },
+  "F03_multivariate": {
+   "chronos3_large": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T06:51:01",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F03_multivariate/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:50:57",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T06:50:47",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F03_multivariate/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:47",
+    "status": "passed"
+   }
+  },
+  "F04_past_cov": {
+   "chronos3_large": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:51:04",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F04_past_cov/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:01",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:50:48",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F04_past_cov/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:47",
+    "status": "passed"
+   }
+  },
+  "F05_known_cov": {
+   "chronos3_large": {
+    "duration_s": 2.0,
+    "ended_at": "2026-12-14T06:51:06",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F05_known_cov/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:04",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T06:50:48",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F05_known_cov/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:48",
+    "status": "passed"
+   }
+  },
+  "F06_categorical_cov": {
+   "chronos3_large": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:51:09",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F06_categorical_cov/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:06",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:50:49",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F06_categorical_cov/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:48",
+    "status": "passed"
+   }
+  },
+  "F07_missing": {
+   "chronos3_large": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:51:10",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F07_missing/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:09",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:50:50",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F07_missing/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:49",
+    "status": "passed"
+   }
+  },
+  "F11_quantiles": {
+   "chronos3_large": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:51:13",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F11_quantiles/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:10",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T06:50:50",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F11_quantiles/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:50",
+    "status": "passed"
+   }
+  },
+  "F12_agg": {
+   "chronos3_large": {
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T06:51:19",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F12_agg/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:13",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F13_cross_learning": {
+   "chronos3_large": {
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T06:51:26",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F13_cross_learning/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:19",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F14_sym_avg": {
+   "chronos3_large": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T06:51:30",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F14_sym_avg/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:26",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T06:50:50",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F14_sym_avg/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:50",
+    "status": "passed"
+   }
+  },
+  "F15_clip_nonneg": {
+   "chronos3_large": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:51:33",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F15_clip_nonneg/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:30",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:50:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F15_clip_nonneg/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:50",
+    "status": "passed"
+   }
+  },
+  "F16_snap_int": {
+   "chronos3_large": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:51:36",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F16_snap_int/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:33",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F17_trend_diff": {
+   "chronos3_large": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:51:39",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F17_trend_diff/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:36",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F18_upsampling": {
+   "chronos3_large": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T06:51:43",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F18_upsampling/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:39",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F19_nan_fallback": {
+   "chronos3_large": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:51:44",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F19_nan_fallback/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:43",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F20_df_api": {
+   "chronos3_large": {
+    "duration_s": 121.0,
+    "ended_at": "2026-12-14T06:53:45",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F20_df_api/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:51:44",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F21_embed": {
+   "chronos3_large": {
+    "duration_s": 2.0,
+    "ended_at": "2026-12-14T06:53:47",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F21_embed/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:53:45",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   }
+  },
+  "F23_edge_cases": {
+   "chronos3_large": {
+    "duration_s": 4.0,
+    "ended_at": "2026-12-14T06:53:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F23_edge_cases/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:53:47",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T06:50:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F23_edge_cases/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:51",
+    "status": "passed"
+   }
+  },
+  "F25_cat_target_enc": {
+   "chronos3_large": {
+    "status": "skipped",
+    "note": "model-specific feature, N/A"
+   },
+   "timestral_209m": {
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T06:50:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F25_cat_target_enc/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:51",
+    "status": "passed"
+   }
+  },
+  "F26_max_context_trunc": {
+   "chronos3_large": {
+    "duration_s": 34.0,
+    "ended_at": "2026-12-14T06:54:25",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F26_max_context_trunc/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:53:51",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 3.0,
+    "ended_at": "2026-12-14T06:50:54",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F26_max_context_trunc/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:51",
+    "status": "passed"
+   }
+  },
+  "F27_dtype_flex": {
+   "chronos3_large": {
+    "duration_s": 5.0,
+    "ended_at": "2026-12-14T06:54:30",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F27_dtype_flex/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T06:54:25",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "duration_s": 1.0,
+    "ended_at": "2026-12-14T06:50:55",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F27_dtype_flex/timestral_209m/metrics.json",
+    "started_at": "2026-12-14T06:50:54",
+    "status": "passed"
+   }
+  }
+ },
+ "updated_at": "2026-12-14T06:54:50"
 }
