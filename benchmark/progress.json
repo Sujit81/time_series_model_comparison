@@ -4,7 +4,7 @@
   "note": "venv created, deps installed, imports verified; weights not yet downloaded",
   "phase": "P3_perf",
   "status": "env_ready",
-  "updated_at": "2026-12-14T11:42:18"
+  "updated_at": "2026-12-14T12:05:37"
  },
  "tests": {
   "F01_load": {
@@ -537,7 +537,12 @@
   },
   "TXA01": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 13.0,
+    "ended_at": "2026-12-14T11:47:22",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA01/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:47:09",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -546,7 +551,12 @@
   },
   "TXA02": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:47:29",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA02/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:47:22",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -555,7 +565,12 @@
   },
   "TXA03": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:47:37",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA03/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:47:29",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -564,7 +579,12 @@
   },
   "TXA04": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T11:47:43",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA04/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:47:37",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -573,7 +593,12 @@
   },
   "TXA05": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:47:51",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA05/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:47:43",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -582,7 +607,12 @@
   },
   "TXA06": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 13.0,
+    "ended_at": "2026-12-14T11:59:28",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA06/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:59:15",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -591,7 +621,12 @@
   },
   "TXA07": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:48:05",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA07/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:47:58",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -600,7 +635,12 @@
   },
   "TXA08": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:59:35",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA08/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:59:28",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -609,7 +649,12 @@
   },
   "TXA09": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:59:43",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA09/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:59:35",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -618,7 +663,12 @@
   },
   "TXA10": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:48:26",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA10/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:48:19",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -627,7 +677,12 @@
   },
   "TXA11": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:48:34",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA11/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:48:26",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -636,7 +691,12 @@
   },
   "TXA12": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:48:41",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA12/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:48:34",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -645,7 +705,12 @@
   },
   "TXA13": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:48:48",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA13/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:48:41",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -654,7 +719,12 @@
   },
   "TXA14": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 11.0,
+    "ended_at": "2026-12-14T11:59:54",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA14/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:59:43",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -663,7 +733,12 @@
   },
   "TXA15": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:49:07",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXA15/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:48:59",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -672,7 +747,12 @@
   },
   "TXB01": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T12:00:00",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB01/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:59:54",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -681,7 +761,12 @@
   },
   "TXB02": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:49:19",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB02/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:49:12",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -690,7 +775,12 @@
   },
   "TXB03": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:49:27",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB03/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:49:19",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -699,7 +789,12 @@
   },
   "TXB04": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 21.0,
+    "ended_at": "2026-12-14T11:49:48",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB04/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:49:27",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -708,7 +803,12 @@
   },
   "TXB05": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T11:49:54",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB05/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:49:48",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -717,7 +817,12 @@
   },
   "TXB06": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 5.0,
+    "ended_at": "2026-12-14T12:00:05",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB06/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:00:00",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -726,7 +831,12 @@
   },
   "TXC01": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 70.0,
+    "ended_at": "2026-12-14T12:01:15",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC01/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:00:05",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -735,7 +845,12 @@
   },
   "TXC02": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 52.0,
+    "ended_at": "2026-12-14T12:02:07",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC02/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:01:15",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -744,7 +859,12 @@
   },
   "TXC03": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 45.0,
+    "ended_at": "2026-12-14T12:02:52",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC03/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:02:07",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -753,7 +873,12 @@
   },
   "TXC04": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 44.0,
+    "ended_at": "2026-12-14T12:03:36",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC04/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:02:52",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -762,7 +887,12 @@
   },
   "TXC05": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 34.0,
+    "ended_at": "2026-12-14T12:04:10",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC05/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:03:36",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -771,7 +901,12 @@
   },
   "TXC06": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T12:04:18",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC06/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:04:10",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -780,7 +915,12 @@
   },
   "TXC07": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T12:04:24",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXC07/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:04:18",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -799,7 +939,12 @@
   },
   "TXD02": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 86.0,
+    "ended_at": "2026-12-14T11:54:35",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD02/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:53:09",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -808,7 +953,12 @@
   },
   "TXD03": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 41.0,
+    "ended_at": "2026-12-14T11:55:16",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD03/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:54:35",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -817,7 +967,12 @@
   },
   "TXD04": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 76.0,
+    "ended_at": "2026-12-14T11:56:32",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD04/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:55:16",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -826,7 +981,12 @@
   },
   "TXD05": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 59.0,
+    "ended_at": "2026-12-14T11:57:31",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD05/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:56:32",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -835,7 +995,12 @@
   },
   "TXD06": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 40.0,
+    "ended_at": "2026-12-14T11:58:11",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD06/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:57:31",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -844,7 +1009,12 @@
   },
   "TXD07": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T11:58:11",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD07/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:11",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -853,7 +1023,12 @@
   },
   "TXE01": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 7.0,
+    "ended_at": "2026-12-14T11:58:18",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE01/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:11",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -862,7 +1037,12 @@
   },
   "TXE02": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T11:58:18",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE02/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:18",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -871,7 +1051,12 @@
   },
   "TXE03": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 17.0,
+    "ended_at": "2026-12-14T12:05:37",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE03/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T12:05:20",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -880,7 +1065,12 @@
   },
   "TXE04": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T11:58:29",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE04/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:29",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -889,7 +1079,12 @@
   },
   "TXE05": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 0.0,
+    "ended_at": "2026-12-14T11:58:29",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE05/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:29",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -898,7 +1093,12 @@
   },
   "TXE06": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 8.0,
+    "ended_at": "2026-12-14T11:58:37",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE06/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:29",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
@@ -907,7 +1107,12 @@
   },
   "TXE07": {
    "chronos3_large": {
-    "status": "pending"
+    "duration_s": 20.0,
+    "ended_at": "2026-12-14T11:58:57",
+    "error": null,
+    "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXE07/chronos3_large/metrics.json",
+    "started_at": "2026-12-14T11:58:37",
+    "status": "passed"
    },
    "timestral_209m": {
     "error": "chronos-3-only feature (text conditioning)",
