@@ -88,3 +88,16 @@
   (trained prefix tokens + position covariates + scale hints + bounds), gated by an
   external LLM translation step and incompatible with several of its own inference
   features when active.
+
+## Measured benchmark results (this repo, CPU-only)
+
+Head-to-head quality and feature tests live in `benchmark/results/`; the full
+evidence write-up is `docs/detailed_level/benchmark_findings.md`. Headline:
+
+- Timestral ~10–25x faster per call, ~10 series/s CPU throughput, 1/6 memory.
+- Chronos-3-large ~35–40% lower MASE on real data and far better calibrated
+  (PICP@80 ~0.9–1.0 vs 0.4–0.5); near-parity on clean synthetic data.
+- Covariates are the biggest accuracy lever on both (-25 to -60% MASE).
+- Chronos aggregation head gives calibrated aggregate intervals; embeddings
+  are semantically meaningful; cross-learning was accuracy-neutral in our test.
+- Timestral wins clearly past 1024-step horizons (0.72 vs 2.47 MASE at 2048).

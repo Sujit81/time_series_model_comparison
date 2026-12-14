@@ -48,5 +48,19 @@ until evaluated on your own data.**
 | pandas-native workflow, batch pipelines | Chronos-3 |
 | Cross-series learning within a batch | Chronos-3 |
 
+## Measured results (CPU-only, `benchmark/`)
+
+| | Timestral-209M | Chronos-3-large |
+|---|---|---|
+| Forecast latency, ctx=512, H=96 | **0.27 s** | 2.4 s |
+| Throughput (batch 16) | **~10 series/s** | ~1 series/s |
+| MASE on real data (avg of 2 cells) | 1.32 | **0.88** |
+| Interval calibration PICP@80, real data | 0.4–0.5 (overconfident) | **0.5–1.0** |
+| MASE on synthetic data | slightly better | slightly worse |
+| With known-future covariates | -25 to -61% MASE | -23 to -62% MASE |
+| Horizon >1024 steps | MASE 0.72 @2048 | degraded (2.47) |
+
+Full evidence: `docs/detailed_level/benchmark_findings.md`.
+
 Detailed analysis: `docs/detailed_level/timestral.md`, `docs/detailed_level/chronos3.md`,
 `docs/detailed_level/chronos3_text_integration.md`.
