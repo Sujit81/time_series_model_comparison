@@ -1123,7 +1123,103 @@
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
    }
+  },
+  "SAT01_load_embed": {
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 encoder model, separate suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
+   },
+   "saturn_1m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT01_load_embed/metrics.json",
+    "notes": "972,768 params; any-channel/short-window embeds OK"
+   }
+  },
+  "SAT02_probe_forecast": {
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 encoder model, separate suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
+   },
+   "saturn_1m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT02_probe_forecast/metrics.json",
+    "notes": "off-label value probe: MASE 0.55-7.67 vs zero-shot 0.23-2.44 \u2014 loses as designed; weather/energy rmse_norm < 1"
+   }
+  },
+  "SAT03_chronos_embed_probe": {
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 encoder model, separate suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
+   },
+   "saturn_1m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT03_chronos_embed_probe/metrics.json",
+    "notes": "chronos-embed probe equally weak \u2014 saturn 96-d BEATS chronos 1536-d on weather/transport/retail"
+   }
+  },
+  "SAT04_event_anticipation": {
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 encoder model, separate suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
+   },
+   "saturn_1m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT04_event_anticipation/metrics.json",
+    "notes": "AUC noisy (1-3 positives/domain): chronos wins energy .93, saturn wins stocks .91, none beat stats floor on transport"
+   }
+  },
+  "SAT05_size_speed": {
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 encoder model, separate suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
+   },
+   "saturn_1m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT05_size_speed/metrics.json",
+    "notes": "0.97M params; embed 1.3ms/window \u2014 ~3000x faster per inference than the forecasters"
+   }
+  },
+  "SAT06_stats_baseline": {
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 encoder model, separate suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "saturn evaluation \u2014 comparison rows reported in metrics"
+   },
+   "saturn_1m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T18:11:30",
+    "metrics_file": "benchmark/results/saturn/SAT06_stats_baseline/metrics.json",
+    "notes": "stats-only floor AUC .54-1.0 across domains"
+   }
   }
  },
- "updated_at": "2026-12-14T07:50:23"
+ "updated_at": "2026-12-14T18:11:30"
 }

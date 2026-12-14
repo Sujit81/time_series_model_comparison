@@ -1,0 +1,14 @@
+{
+ "energy": {
+  "stats_auc": 0.6667,
+  "pos_rate": 0.062
+ },
+ "transport": {
+  "stats_auc": 0.5385,
+  "pos_rate": 0.188
+ },
+ "stocks": {
+  "stats_auc": 1.0,
+  "pos_rate": 0.083
+ }
+}

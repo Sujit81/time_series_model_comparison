@@ -1,0 +1,16 @@
+{
+ "params": 972768,
+ "uni_embed_shape": [
+  4,
+  96
+ ],
+ "multi_embed_shape": [
+  4,
+  96
+ ],
+ "short_window_shape": [
+  2,
+  96
+ ],
+ "under_1m": true
+}

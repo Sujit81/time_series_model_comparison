@@ -1,0 +1,20 @@
+{
+ "energy": {
+  "saturn_middle": 0.0667,
+  "saturn_attn": 0.8,
+  "chronos": 0.9333,
+  "pos_rate": 0.062
+ },
+ "transport": {
+  "saturn_middle": 0.4359,
+  "saturn_attn": 0.4615,
+  "chronos": 0.4872,
+  "pos_rate": 0.188
+ },
+ "stocks": {
+  "saturn_middle": 0.9091,
+  "saturn_attn": 0.8182,
+  "chronos": 0.5455,
+  "pos_rate": 0.083
+ }
+}

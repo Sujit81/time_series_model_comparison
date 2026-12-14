@@ -1,0 +1,13 @@
+{
+ "saturn-1m": {
+  "params": 972768,
+  "embed_s_per_window": 0.0013,
+  "peak_alloc_mb": 0.0
+ },
+ "timestral-209m": {
+  "params": 209312256
+ },
+ "chronos-3-large": {
+  "params": 1507479406
+ }
+}
