@@ -92,12 +92,61 @@
 ## Measured benchmark results (this repo, CPU-only)
 
 Head-to-head quality and feature tests live in `benchmark/results/`; the full
-evidence write-up is `docs/detailed_level/benchmark_findings.md`. Headline:
+evidence write-up is `docs/detailed_level/benchmark_findings.md`.
 
-- Timestral ~10–25x faster per call, ~10 series/s CPU throughput, 1/6 memory.
-- Chronos-3-large ~35–40% lower MASE on real data and far better calibrated
-  (PICP@80 ~0.9–1.0 vs 0.4–0.5); near-parity on clean synthetic data.
-- Covariates are the biggest accuracy lever on both (-25 to -60% MASE).
-- Chronos aggregation head gives calibrated aggregate intervals; embeddings
-  are semantically meaningful; cross-learning was accuracy-neutral in our test.
-- Timestral wins clearly past 1024-step horizons (0.72 vs 2.47 MASE at 2048).
+### Accuracy — what the data actually showed
+
+Across **76 real series from 5 domains** (stocks, energy, weather, transport,
+retail), Timestral-209M won or tied MASE on 4/5 domains despite being 7x
+smaller. Chronos-3-large only clearly beat it on our earlier small cells
+(electricity:DE, AirPassengers) — an effect that did **not** generalize.
+Takeaway: per-parameter efficiency claims hold; "bigger = better on real
+data" does not. Stocks were near-random-walk for both (MASE >2 — neither
+beats naive).
+
+### Calibration — the real differentiator
+
+Chronos' 103-quantile head produces consistently better-covering intervals on
+noisy real data (weather PICP@80 = 0.92 vs Timestral 0.81; AirPassengers 1.00
+vs 0.46 where Timestral was badly overconfident). On well-behaved data both
+are fine. If decisions consume the interval (capacity, risk), Chronos is the
+safer choice.
+
+### Latency economics (CPU)
+
+Timestral is ~10–25x faster per call (0.24s vs 2–4.3s per series across
+domains) and saturates ~10 series/s CPU throughput vs ~1 series/s, on 1/6 the
+memory (1.1 GB vs 7.4 GB RSS). Chronos' default flags cost 2–4x extra latency
+for marginal point-accuracy gain (they mainly widen coverage). On GPU this
+ratio shrinks but the gap remains material.
+
+### Feature value — measured, not marketing
+
+- **Covariates = the single biggest accuracy lever on both.** Engineered
+  real signal (promo indicator, Ampirion load/PV+Wind forecasts): -25 to
+  -62% MASE on both models. But weak covariates (stock Volume, raw
+  hour-of-day on uber) gave ~0% — the API works, the signal must be real.
+- **Chronos aggregation head**: sum-of-horizon median ≈ summing stepwise
+  medians for point accuracy, but it returns a *calibrated aggregate
+  interval* unobtainable otherwise. Unique and useful.
+- **Chronos cross_learning**: verified batch-dependent, but accuracy-neutral
+  on 8 related series (0.3447 vs 0.3440 MASE) — real mechanism, narrow payoff.
+- **Chronos embeddings**: cosine 0.94 similar / 0.33 dissimilar — semantically
+  meaningful, enables retrieval/clustering.
+- **Timestral joint multivariate**: -6% MASE vs univariate on correlated
+  variates. Modest, real.
+- **Horizon >1024**: Timestral 0.72 vs Chronos 2.47 MASE at H=2048 — only
+  Timestral is trustworthy for long horizons.
+- **Edge cases**: both handled constant/zero/single-obs/outlier(1e15)/
+  negative inputs with finite outputs; both handle NaN + masks natively.
+
+### Final call (evidence-based)
+
+| Need | Pick | Evidence |
+|---|---|---|
+| Default choice on CPU / throughput | **Timestral** | won 4/5 domains, 10–25x faster, 6x lighter |
+| Interval-driven decisions | **Chronos** | PICP@80 ~0.9–1.0 where Timestral drops to 0.4–0.5 |
+| Totals/peaks, calibrated bounds | **Chronos** | aggregation head, unique |
+| Real covariates available | **either — use them** | -25 to -60% MASE both models |
+| Horizon >1024 | **Timestral** | 0.72 vs 2.47 MASE @2048 |
+| GPU available, noisy data, features | **Chronos** | latency gap shrinks; features unlock |

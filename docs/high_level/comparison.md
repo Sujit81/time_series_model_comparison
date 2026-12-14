@@ -52,13 +52,16 @@ until evaluated on your own data.**
 
 | | Timestral-209M | Chronos-3-large |
 |---|---|---|
-| Forecast latency, ctx=512, H=96 | **0.27 s** | 2.4 s |
+| Forecast latency / series (5 domains) | **~0.24 s** | 2.0–4.3 s |
 | Throughput (batch 16) | **~10 series/s** | ~1 series/s |
-| MASE on real data (avg of 2 cells) | 1.32 | **0.88** |
-| Interval calibration PICP@80, real data | 0.4–0.5 (overconfident) | **0.5–1.0** |
-| MASE on synthetic data | slightly better | slightly worse |
+| MASE across 76 real series (5 domains) | **won/tied 4/5 domains** | won retail only |
+| Interval calibration PICP@80, noisy data | 0.4–0.8 | **0.9–1.0** |
 | With known-future covariates | -25 to -61% MASE | -23 to -62% MASE |
 | Horizon >1024 steps | MASE 0.72 @2048 | degraded (2.47) |
+
+On broad real data **Timestral is the better CPU default** (comparable or
+better accuracy at ~10–25x speed); **Chronos** pays off for calibrated
+intervals, aggregates, embeddings, and text conditioning.
 
 Full evidence: `docs/detailed_level/benchmark_findings.md`.
 
