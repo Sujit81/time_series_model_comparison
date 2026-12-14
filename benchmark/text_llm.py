@@ -37,7 +37,7 @@ from chronos.chronos3.text import TranslationError, Translator
 __all__ = ["OpenAITranslator", "ScriptedTranslator"]
 
 # HTTP statuses where retrying can succeed -> TranslationError (item is re-asked)
-_TRANSIENT_STATUS = {408, 409, 429, 500, 502, 503, 504}
+_TRANSIENT_STATUS = {408, 409, 429, 500, 502, 503, 504, 520, 521, 522, 524}
 
 
 class OpenAITranslator(Translator):

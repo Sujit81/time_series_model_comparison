@@ -434,7 +434,10 @@ def _live_translator():
     from text_llm import OpenAITranslator
 
     model = os.environ.get("OPENAI_MODEL", "deepseek/deepseek-v4.1-flash-free")
-    return OpenAITranslator(model, context_length=512, max_workers=1, timeout=300)
+    effort = os.environ.get("OPENAI_REASONING_EFFORT")
+    return OpenAITranslator(
+        model, context_length=512, max_workers=1, timeout=600,
+        extra_body={"reasoning_effort": effort} if effort else None)
 
 
 # =================================================================== TXC
