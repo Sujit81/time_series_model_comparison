@@ -4,7 +4,7 @@
   "note": "venv created, deps installed, imports verified; weights not yet downloaded",
   "phase": "P3_perf",
   "status": "env_ready",
-  "updated_at": "2026-12-14T08:07:27"
+  "updated_at": "2026-12-14T11:42:18"
  },
  "tests": {
   "F01_load": {
@@ -533,6 +533,385 @@
     "note": null,
     "started_at": "2026-12-14T08:07:27",
     "status": "passed"
+   }
+  },
+  "TXA01": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA02": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA03": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA04": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA05": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA06": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA07": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA08": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA09": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA10": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA11": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA12": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA13": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA14": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXA15": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXB01": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXB02": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXB03": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXB04": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXB05": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXB06": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC01": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC02": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC03": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC04": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC05": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC06": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXC07": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD01": {
+   "chronos3_large": {
+    "notes": "verified live via xkiro/deepseek (text_llm session)",
+    "status": "passed"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD02": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD03": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD04": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD05": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD06": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXD07": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE01": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE02": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE03": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE04": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE05": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE06": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
+   }
+  },
+  "TXE07": {
+   "chronos3_large": {
+    "status": "pending"
+   },
+   "timestral_209m": {
+    "error": "chronos-3-only feature (text conditioning)",
+    "status": "skipped"
    }
   }
  },

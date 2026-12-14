@@ -6,10 +6,8 @@
   "branch": "timestral_vs_chronos3",
   "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos.",
   "scope_out": [
-   "Chronos-3 text/NL steering (deferred per user request)",
    "Fine-tuning (unsupported by both)",
-   "Other model sizes (209M and 1.5B only)",
-   "Non-Bedrock translators"
+   "Other model sizes (209M and 1.5B only)"
   ]
  },
  "environment": {
