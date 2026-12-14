@@ -13,30 +13,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 BENCH = ROOT / "benchmark"
-CAP = json.load(open(BENCH / "results" / "text_tests" / "capture_z-ai_glm-5.4.json"))
+_cap = sys.argv[1] if len(sys.argv) > 1 else "capture_z-ai_glm-5.4.json"
+CAP = json.load(open(BENCH / "results" / "text_tests" / _cap))
 OUT = ROOT / "docs" / "detailed_level" / "chronos3_text_llm_analysis.md"
 
-# all four models' TXD results, from their metrics files / recorded runs
+# all five models' TXD results, from their metrics files / recorded runs
 COMPARISON = {
-    "deepseek/deepseek-v4.1-flash-free": {
-        "TXD01": ("2 level_shift", "cap read as level-to-45"),
-        "TXD02": ("0", "abstained"), "TXD03": ("1 level_shift", "move 1.1"),
-        "TXD04": ("0", "abstained"), "TXD05": ("1 volatility_burst", "correct type"),
-        "TXD06": ("1 -> sales", "correct routing"), "restraint": "0/0"},
-    "xiaomi/mimo-v2.6-pro": {
-        "TXD01": ("jump + censor", "correct types"), "TXD02": ("0", "abstained"),
-        "TXD03": ("1 level_shift", "move 1.1"), "TXD04": ("1 level_shift", "move 0"),
-        "TXD05": ("0", "abstained"), "TXD06": ("0", "missed"), "restraint": "0/0"},
+    "deepseek-flash": {
+        "TXD01": "2 level_shift", "TXD02": "0", "TXD03": "1 level_shift",
+        "TXD04": "0", "TXD05": "1 vol_burst", "TXD06": "1->sales"},
+    "mimo-2.6-pro": {
+        "TXD01": "jump+censor", "TXD02": "0", "TXD03": "1 level_shift",
+        "TXD04": "1 level_shift", "TXD05": "0", "TXD06": "0"},
     "tencent/hy4": {
-        "TXD01": ("jump + censor", "correct types"), "TXD02": ("520 x3", "endpoint fail"),
-        "TXD03": ("1 level_shift", "move 1.1"), "TXD04": ("1 seasonality", "novel read"),
-        "TXD05": ("1 volatility_burst", "correct"), "TXD06": ("1 -> sales", "correct"),
-        "restraint": "0/0"},
-    "qwen/qwen3.8-max:free": {
-        "TXD01": ("level_shift + censor", "best move 5.0"), "TXD02": ("1 level_shift", "commits"),
-        "TXD03": ("1 level_shift", "move 34.7"), "TXD04": ("1 level_shift", "move 0"),
-        "TXD05": ("1 volatility_burst", "correct"), "TXD06": ("1 -> sales", "correct"),
-        "restraint": "0/0"},
+        "TXD01": "jump+censor", "TXD02": "520 x3", "TXD03": "1 level_shift",
+        "TXD04": "1 seasonality", "TXD05": "1 vol_burst", "TXD06": "1->sales"},
+    "glm-5.4": {
+        "TXD01": "jump+censor", "TXD02": "0", "TXD03": "1 level_shift",
+        "TXD04": "1 level_shift", "TXD05": "1 vol_burst", "TXD06": "1->sales"},
+    "gemini-4-hydrogen": {
+        "TXD01": "jump+censor (11.4)", "TXD02": "0", "TXD03": "1 level_shift",
+        "TXD04": "0", "TXD05": "1 vol_burst", "TXD06": "1->sales"},
+    "qwen3.8-max": {
+        "TXD01": "ls+censor (5.0)", "TXD02": "1 level_shift", "TXD03": "1 ls (34.7)",
+        "TXD04": "1 level_shift", "TXD05": "1 vol_burst", "TXD06": "1->sales"},
 }
 
 def metrics(tid):
@@ -137,21 +137,15 @@ def main() -> int:
         a("")
 
     a("## Cross-model comparison (same endpoint, same texts)\n")
-    a("| Case | deepseek-flash | mimo-2.6-pro | tencent/hy4 | **glm-5.4 (this)** | qwen3.8-max |")
-    a("|---|---|---|---|---|---|")
+    a("| Case | " + " | ".join(COMPARISON) + " |")
+    a("|---|" + "---|" * len(COMPARISON))
     glm_row = {c["id"]: f"{len(c['statements'])} {[s['type'] for s in c['statements']]}"
                for c in cases}
     for tid in ["TXD01", "TXD02", "TXD03", "TXD04", "TXD05", "TXD06"]:
         row = f"| {tid} |"
-        for model_k, res in COMPARISON.items():
-            row += f" {res[tid][0]} |"
-        row += f" {glm_row.get(tid, '—')} |"
-        # reorder: put glm before qwen to match header
-        parts = row.split("|")
-        a(f"| {tid} | {COMPARISON['deepseek/deepseek-v4.1-flash-free'][tid][0]} | "
-          f"{COMPARISON['xiaomi/mimo-v2.6-pro'][tid][0]} | "
-          f"{COMPARISON['tencent/hy4'][tid][0]} | {glm_row.get(tid, '—')} | "
-          f"{COMPARISON['qwen/qwen3.8-max:free'][tid][0]} |")
+        for m in COMPARISON:
+            row += f" {COMPARISON[m][tid]} |"
+        a(row)
     a("")
     a("Restraint (vague/distractor text -> statements): all models 0/0 — GLM reached "
       "0 on TXB05 via a missed tool call (content reply, graceful fallback) rather "

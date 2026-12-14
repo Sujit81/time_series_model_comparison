@@ -4,7 +4,7 @@
   "note": "venv created, deps installed, imports verified; weights not yet downloaded",
   "phase": "P3_perf",
   "status": "env_ready",
-  "updated_at": "2026-12-14T13:34:20"
+  "updated_at": "2026-12-14T14:05:03"
  },
  "tests": {
   "F01_load": {
@@ -789,11 +789,11 @@
   },
   "TXB04": {
    "chronos3_large": {
-    "duration_s": 145.0,
-    "ended_at": "2026-12-14T12:59:20",
+    "duration_s": 12.0,
+    "ended_at": "2026-12-14T14:01:07",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB04/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T12:56:55",
+    "started_at": "2026-12-14T14:00:55",
     "status": "passed"
    },
    "timestral_209m": {
@@ -803,11 +803,11 @@
   },
   "TXB05": {
    "chronos3_large": {
-    "duration_s": 31.0,
-    "ended_at": "2026-12-14T12:59:51",
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T14:01:13",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXB05/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T12:59:20",
+    "started_at": "2026-12-14T14:01:07",
     "status": "passed"
    },
    "timestral_209m": {
@@ -929,12 +929,12 @@
   },
   "TXD01": {
    "chronos3_large": {
-    "duration_s": 122.0,
-    "ended_at": "2026-12-14T13:28:16",
+    "duration_s": 74.0,
+    "ended_at": "2026-12-14T14:02:40",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD01/chronos3_large/metrics.json",
     "notes": "verified live via xkiro/deepseek (text_llm session)",
-    "started_at": "2026-12-14T13:26:14",
+    "started_at": "2026-12-14T14:01:26",
     "status": "passed"
    },
    "timestral_209m": {
@@ -944,11 +944,11 @@
   },
   "TXD02": {
    "chronos3_large": {
-    "duration_s": 133.0,
-    "ended_at": "2026-12-14T13:03:35",
+    "duration_s": 25.0,
+    "ended_at": "2026-12-14T14:03:05",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD02/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T13:01:22",
+    "started_at": "2026-12-14T14:02:40",
     "status": "passed"
    },
    "timestral_209m": {
@@ -958,11 +958,11 @@
   },
   "TXD03": {
    "chronos3_large": {
-    "duration_s": 152.0,
-    "ended_at": "2026-12-14T13:06:07",
+    "duration_s": 32.0,
+    "ended_at": "2026-12-14T14:03:37",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD03/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T13:03:35",
+    "started_at": "2026-12-14T14:03:05",
     "status": "passed"
    },
    "timestral_209m": {
@@ -972,11 +972,11 @@
   },
   "TXD04": {
    "chronos3_large": {
-    "duration_s": 855.0,
-    "ended_at": "2026-12-14T13:20:22",
+    "duration_s": 17.0,
+    "ended_at": "2026-12-14T14:03:54",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD04/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T13:06:07",
+    "started_at": "2026-12-14T14:03:37",
     "status": "passed"
    },
    "timestral_209m": {
@@ -986,11 +986,11 @@
   },
   "TXD05": {
    "chronos3_large": {
-    "duration_s": 364.0,
-    "ended_at": "2026-12-14T13:34:20",
+    "duration_s": 47.0,
+    "ended_at": "2026-12-14T14:04:41",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD05/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T13:28:16",
+    "started_at": "2026-12-14T14:03:54",
     "status": "passed"
    },
    "timestral_209m": {
@@ -1000,11 +1000,11 @@
   },
   "TXD06": {
    "chronos3_large": {
-    "duration_s": 187.0,
-    "ended_at": "2026-12-14T13:24:31",
+    "duration_s": 22.0,
+    "ended_at": "2026-12-14T14:05:03",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/text_tests/TXD06/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T13:21:24",
+    "started_at": "2026-12-14T14:04:41",
     "status": "passed"
    },
    "timestral_209m": {
