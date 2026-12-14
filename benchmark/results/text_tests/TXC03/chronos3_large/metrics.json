@@ -1,0 +1,68 @@
+{
+ "items": 6,
+ "mae_gain": -0.0069,
+ "wql_gain": 0.0046,
+ "rows": [
+  {
+   "series": "location_001",
+   "step": 0,
+   "base_mae": 0.0,
+   "base_wql": 0.0,
+   "base_mase": 0.0,
+   "text_mae": 0.0,
+   "text_wql": 0.0,
+   "text_mase": 0.0
+  },
+  {
+   "series": "location_002",
+   "step": 0,
+   "base_mae": 0.0,
+   "base_wql": 0.0,
+   "base_mase": 0.0,
+   "text_mae": 0.0,
+   "text_wql": 0.0,
+   "text_mase": 0.0
+  },
+  {
+   "series": "location_003",
+   "step": 0,
+   "base_mae": 0.5416666666666666,
+   "base_wql": 0.406349206348742,
+   "base_mase": 0.42091295116740113,
+   "text_mae": 0.5,
+   "text_wql": 0.37777777777734606,
+   "text_mase": 0.3885350318468318
+  },
+  {
+   "series": "location_004",
+   "step": 2,
+   "base_mae": 4.541666666666667,
+   "base_wql": 0.1335968379446577,
+   "base_mase": 0.440710545502708,
+   "text_mae": 4.625,
+   "text_wql": 0.1345191040843151,
+   "text_mase": 0.4487969775302806
+  },
+  {
+   "series": "location_005",
+   "step": 0,
+   "base_mae": 0.0,
+   "base_wql": 0.0,
+   "base_mase": 0.0,
+   "text_mae": 0.0,
+   "text_wql": 0.0,
+   "text_mase": 0.0
+  },
+  {
+   "series": "location_006",
+   "step": 0,
+   "base_mae": 0.16666666666666666,
+   "base_wql": 0.7333333333289334,
+   "base_mase": 0.42807017543749704,
+   "text_mae": 0.16666666666666666,
+   "text_wql": 0.7333333333289334,
+   "text_mase": 0.42807017543749704
+  }
+ ],
+ "detail": "6 items: MAE gain -0.007, WQL gain 0.0046"
+}

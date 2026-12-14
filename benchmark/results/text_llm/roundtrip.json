@@ -1,0 +1,31 @@
+{
+ "freq": "h",
+ "prediction_length": 24,
+ "text_version": 1,
+ "items": {
+  "A": {
+   "cutoff": "2025-01-17T15:00:00",
+   "statements": [
+    {
+     "sentence": "a spike 5 steps into the forecast window, reaching about 90",
+     "type": "spike",
+     "variate": null,
+     "episodes": [
+      [
+       5,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      90.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ]
+  }
+ },
+ "failures": {}
+}

@@ -1,0 +1,7 @@
+{
+ "constant": "ok",
+ "zeros": "ok",
+ "single_obs": "ok",
+ "outliers": "ok",
+ "negatives": "ok"
+}

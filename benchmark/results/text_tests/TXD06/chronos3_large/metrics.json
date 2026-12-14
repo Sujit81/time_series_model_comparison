@@ -1,0 +1,10 @@
+{
+ "n_statements": 1,
+ "variate_targets": [
+  "sales"
+ ],
+ "types": [
+  "level_shift"
+ ],
+ "detail": "1 statements on variates ['sales']"
+}

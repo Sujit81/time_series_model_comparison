@@ -1,0 +1,6 @@
+{
+ "enc_past_len": 1024,
+ "enc_fut_len": 96,
+ "distinct_vals": 5,
+ "unseen_maps_to_mean": true
+}

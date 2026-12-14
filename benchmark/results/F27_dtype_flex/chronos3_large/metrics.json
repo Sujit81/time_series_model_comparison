@@ -1,0 +1,6 @@
+{
+ "list_1d": true,
+ "np_3d": true,
+ "torch_3d": true,
+ "list_dicts": true
+}

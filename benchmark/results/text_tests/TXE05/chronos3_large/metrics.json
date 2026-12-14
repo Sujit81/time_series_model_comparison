@@ -1,0 +1,4 @@
+{
+ "text_config": true,
+ "detail": "checkpoint carries text_config; guard exists for others"
+}

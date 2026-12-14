@@ -1,0 +1,6 @@
+{
+ "t_on_s": 3.72,
+ "t_off_s": 2.92,
+ "forecast_diff_mean": 2.47475004196167,
+ "batch_dependent": true
+}

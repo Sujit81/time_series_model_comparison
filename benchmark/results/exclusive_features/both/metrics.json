@@ -1,0 +1,37 @@
+{
+ "E01_covariate_synthetic": {
+  "timestral_no_cov": 0.5234557412222742,
+  "timestral_with_cov": 0.3886237791015391,
+  "chronos_no_cov": 0.5120534475067497,
+  "chronos_with_cov": 0.3915683417155482
+ },
+ "E02_covariate_real": {
+  "timestral_no_cov": 0.42407608367676086,
+  "timestral_with_cov": 0.16623412951677344,
+  "chronos_no_cov": 0.39810231986130146,
+  "chronos_with_cov": 0.15129894263957738
+ },
+ "E03_cross_learning": {
+  "mase_off": 0.34402550192370995,
+  "mase_on": 0.3446944504077294
+ },
+ "E04_aggregation": {
+  "true_daily_sum": 824.3600463867188,
+  "sum_of_step_medians": 904.2489013671875,
+  "agg_median_direct": 901.7069091796875,
+  "agg_q10": 667.8488159179688,
+  "agg_q90": 1201.42919921875
+ },
+ "E05_joint_multivariate": {
+  "mase_univariate": 0.33565246403537485,
+  "mase_joint": 0.3171199782125325
+ },
+ "E06_categorical_driver": {
+  "mase_no_cat": 0.10041333512676566,
+  "mase_with_cat": 0.10233011198698536
+ },
+ "E07_embed": {
+  "cos_similar_pair": 0.9444984793663025,
+  "cos_dissimilar": 0.33105018734931946
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "torch_1d": true,
+ "np_2d": true,
+ "np_3d": true
+}

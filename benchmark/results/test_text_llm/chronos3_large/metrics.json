@@ -1,0 +1,12 @@
+{
+ "statements_parsed": 3,
+ "ceiling": 45.0,
+ "ceiling_clipped": true,
+ "text_changes_forecast": true,
+ "failures_degrade_gracefully": true,
+ "load_s": 2.2,
+ "predict_s_baseline": 4.5,
+ "predict_s_text": 37.0,
+ "system_prompt_chars": 63451,
+ "user_prompt_chars": 1478
+}

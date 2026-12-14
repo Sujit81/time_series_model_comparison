@@ -1,0 +1,20 @@
+{
+ "levels": 103,
+ "monotone": true,
+ "q_head": [
+  0.001,
+  0.005,
+  0.01
+ ],
+ "q_tail": [
+  0.99,
+  0.995,
+  0.999
+ ],
+ "custom_shape": [
+  1,
+  96,
+  4
+ ],
+ "interp_ok": true
+}

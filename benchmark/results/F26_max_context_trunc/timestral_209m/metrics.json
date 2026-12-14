@@ -1,0 +1,5 @@
+{
+ "ctx_in": 33000,
+ "shape_ok": true,
+ "latency_s": 3.01
+}

@@ -1,0 +1,10 @@
+{
+ "series": "T000000",
+ "n_statements": 1,
+ "types": [
+  "level_shift"
+ ],
+ "max_move": 1.07,
+ "failures": {},
+ "detail": "1 statements ['level_shift'], max move 1.1"
+}

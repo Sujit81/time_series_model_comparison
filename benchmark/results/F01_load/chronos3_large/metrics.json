@@ -1,0 +1,8 @@
+{
+ "load_s": 2.19,
+ "download_mb_delta": 0.0,
+ "rss_after_load_mb": 7367.5,
+ "rss_load_delta_mb": 6043.6,
+ "device": "cpu",
+ "dtype": "torch.float32"
+}

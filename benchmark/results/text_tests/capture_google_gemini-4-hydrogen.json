@@ -1,0 +1,341 @@
+{
+ "model": "google/gemini-4-hydrogen",
+ "effort": "high",
+ "cases": [
+  {
+   "id": "TXD01",
+   "domain": "retail",
+   "text": "A promotion lifts sales for four days next week; a warehouse cap keeps the series under 45 throughout.",
+   "freq": "W",
+   "h": 12,
+   "ctx": 200,
+   "calls": [
+    {
+     "system_chars": 63451,
+     "user": "Columns (exact names): target\n\n## Step index (shared by all columns of this item)\nContext: 200 weekly steps (about 3.8 years).\nContext landmarks:\n  step -200 = 2000-01-02\n  step -180 = 2000-05-21\n  step -160 = 2000-10-08\n  step -140 = 2001-02-25\n  step -120 = 2001-07-15\n  step -100 = 2001-12-02\n  step -80 = 2002-04-21\n  step -60 = 2002-09-08\n  step -40 = 2003-01-26\n  step -20 = 2003-06-15\n  step -1 = 2003-10-26\nForecast steps (full):\n  step 0 = 2003-11-02\n  step 1 = 2003-11-09\n  step 2 = 2003-11-16\n  step 3 = 2003-11-23\n  step 4 = 2003-11-30\n  step 5 = 2003-12-07\n  step 6 = 2003-12-14\n  step 7 = 2003-12-21\n  step 8 = 2003-12-28\n  step 9 = 2004-01-04\n  step 10 = 2004-01-11\n  step 11 = 2004-01-18\n\n## Per-column context statistics\n### target\nmin=0  max=40.21  range=40.21  std=5.6294\nmean=0.8042  last value=0  recent level=0\nspread by window: the history (200 steps): std=5.629; the last half of the history (100 steps): std=5.629\nobserved from 168 steps before the cutoff (missing or 0 before)\n\n## Source text\n[text]\nA promotion lifts sales for four days next week; a warehouse cap keeps the series under 45 throughout.\n",
+     "reply": {
+      "per_variate": [
+       {
+        "variate": "target",
+        "statements": [
+         {
+          "sentence": "a one-off positive shock, at 1 step into the forecast window, a one-step impulse, with a peak height around 0.16 of the context range.",
+          "type": "jump",
+          "direction": "up",
+          "source": "text",
+          "confidence": "low",
+          "anchor": {
+           "kind": "point",
+           "episodes": [
+            {
+             "start_step": 1,
+             "end_step": 1,
+             "start_date": "2003-11-09",
+             "end_date": "2003-11-09"
+            }
+           ]
+          }
+         },
+         {
+          "sentence": "the series is capped above the highest value seen so far, by up to 0.12 of the context range above it.",
+          "type": "censor",
+          "direction": "upper",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 11,
+             "start_date": "2003-11-02",
+             "end_date": "2004-01-18"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "error": null,
+     "latency_s": 33.7
+    }
+   ],
+   "failures": {},
+   "statements": [
+    {
+     "type": "jump",
+     "sentence": "a one-off positive shock, at 1 step into the forecast window, a one-step impulse, with a peak height around 0.16 of the context range.",
+     "episodes": [
+      [
+       1,
+       1
+      ]
+     ],
+     "variate": "target",
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "type": "censor",
+     "sentence": "the series is capped above the highest value seen so far, by up to 0.12 of the context range above it.",
+     "episodes": [],
+     "variate": "target",
+     "value_hints": [],
+     "floor": null,
+     "ceiling": 45.03519897460937
+    }
+   ]
+  },
+  {
+   "id": "TXD02",
+   "domain": "energy",
+   "text": "Monday is a public holiday; demand dips in the morning and stays low until evening, like the last public holiday.",
+   "freq": "h",
+   "h": 24,
+   "ctx": 512,
+   "calls": [
+    {
+     "system_chars": 63451,
+     "user": "Columns (exact names): target\n\n## Step index (shared by all columns of this item)\nContext: 512 hourly steps (about 3 weeks).\nGrid: one step every 1 hour, without gaps (24 a day, 168 a week). A step not listed below: step N is N \u00d7 1 hour after step 0 (a negative N: before it).\nForecast window: 24 steps (step 0 to step 23).\nContext landmarks:\n  step -512 (Sat) = 2000-01-01 00:00\n  step -480 (Sun) = 2000-01-02 08:00\n  step -384 (Thu) = 2000-01-06 08:00\n  step -288 (Mon) = 2000-01-10 08:00\n  step -192 (Fri) = 2000-01-14 08:00\n  step -96 (Tue) = 2000-01-18 08:00\n  step -1 (Sat) = 2000-01-22 07:00\nForecast steps in day blocks: each heading gives the day's first and last step and their times; only the steps below are listed, the others follow the grid \u2014 match the day heading, not just the time:\n# day 1 = 2000-01-22 Sat, steps 0-15 (08:00-23:00) #\n  step 0 = 2000-01-22 08:00\n# day 2 = 2000-01-23 Sun, steps 16-23 (00:00-07:00) #\n  step 23 = 2000-01-23 07:00\n\n## Per-column context statistics\n### target\nmin=0  max=31  range=31  std=3.57728\nmean=10.4121  last value=13  recent level=13\nspread by window: the history (512 steps): std=3.577, IQR=3; the last half of the history (256 steps): std=3.924, IQR=4.25; the last quarter of the history (128 steps): std=2.957, IQR=3; the last eighth of the history (64 steps): std=3.364, IQR=3.25\nnormal level=13\nstandout excursions (height from the median 11): peak 206 steps before the cutoff, +20; peak 328 steps before the cutoff, +16; peak 279 steps before the cutoff, +16; dip 252 steps before the cutoff, -11\n\n## Source text\n[text]\nMonday is a public holiday; demand dips in the morning and stays low until evening, like the last public holiday.\n",
+     "reply": {
+      "per_variate": [
+       {
+        "variate": "target",
+        "statements": []
+       }
+      ],
+      "unplaced_events": [
+       "Monday public holiday with demand dipping in the morning and staying low until evening: the Monday following the forecast window (2000-01-24) starts at step 40, after the last forecast step (step 23 = 2000-01-23 07:00), so it lies outside the forecast window.",
+       "\"like the last public holiday\": the earlier public holiday whose dip is compared is not dated in the text and no region is given, so its step cannot be fixed."
+      ]
+     },
+     "error": null,
+     "latency_s": 18.3
+    }
+   ],
+   "failures": {},
+   "statements": []
+  },
+  {
+   "id": "TXD03",
+   "domain": "retail",
+   "text": "A two-week 25%-off promotion starts next week; promos of that size roughly doubled sales in the past.",
+   "freq": "W",
+   "h": 12,
+   "ctx": 200,
+   "calls": [
+    {
+     "system_chars": 63451,
+     "user": "Columns (exact names): target\n\n## Step index (shared by all columns of this item)\nContext: 200 weekly steps (about 3.8 years).\nContext landmarks:\n  step -200 = 2000-01-02\n  step -180 = 2000-05-21\n  step -160 = 2000-10-08\n  step -140 = 2001-02-25\n  step -120 = 2001-07-15\n  step -100 = 2001-12-02\n  step -80 = 2002-04-21\n  step -60 = 2002-09-08\n  step -40 = 2003-01-26\n  step -20 = 2003-06-15\n  step -1 = 2003-10-26\nForecast steps (full):\n  step 0 = 2003-11-02\n  step 1 = 2003-11-09\n  step 2 = 2003-11-16\n  step 3 = 2003-11-23\n  step 4 = 2003-11-30\n  step 5 = 2003-12-07\n  step 6 = 2003-12-14\n  step 7 = 2003-12-21\n  step 8 = 2003-12-28\n  step 9 = 2004-01-04\n  step 10 = 2004-01-11\n  step 11 = 2004-01-18\n\n## Per-column context statistics\n### target\nmin=0  max=40.21  range=40.21  std=5.6294\nmean=0.8042  last value=0  recent level=0\nspread by window: the history (200 steps): std=5.629; the last half of the history (100 steps): std=5.629\nobserved from 168 steps before the cutoff (missing or 0 before)\n\n## Source text\n[text]\nA two-week 25%-off promotion starts next week; promos of that size roughly doubled sales in the past.\n",
+     "reply": {
+      "per_variate": [
+       {
+        "variate": "target",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 1 step into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.02 of the context range.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 1,
+             "end_step": 2,
+             "start_date": "2003-11-09",
+             "end_date": "2003-11-16"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "error": null,
+     "latency_s": 25.3
+    }
+   ],
+   "failures": {},
+   "statements": [
+    {
+     "type": "level_shift",
+     "sentence": "a temporary positive level shift, occurring at 1 step into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.02 of the context range.",
+     "episodes": [
+      [
+       1,
+       2
+      ]
+     ],
+     "variate": "target",
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ]
+  },
+  {
+   "id": "TXD04",
+   "domain": "transport",
+   "text": "A transit strike runs Wednesday through Friday; ridership is about a tenth of normal on strike days.",
+   "freq": "h",
+   "h": 24,
+   "ctx": 512,
+   "calls": [
+    {
+     "system_chars": 63451,
+     "user": "Columns (exact names): target\n\n## Step index (shared by all columns of this item)\nContext: 512 hourly steps (about 3 weeks).\nGrid: one step every 1 hour, without gaps (24 a day, 168 a week). A step not listed below: step N is N \u00d7 1 hour after step 0 (a negative N: before it).\nForecast window: 24 steps (step 0 to step 23).\nContext landmarks:\n  step -512 (Sat) = 2000-01-01 00:00\n  step -480 (Sun) = 2000-01-02 08:00\n  step -384 (Thu) = 2000-01-06 08:00\n  step -288 (Mon) = 2000-01-10 08:00\n  step -192 (Fri) = 2000-01-14 08:00\n  step -96 (Tue) = 2000-01-18 08:00\n  step -1 (Sat) = 2000-01-22 07:00\nForecast steps in day blocks: each heading gives the day's first and last step and their times; only the steps below are listed, the others follow the grid \u2014 match the day heading, not just the time:\n# day 1 = 2000-01-22 Sat, steps 0-15 (08:00-23:00) #\n  step 0 = 2000-01-22 08:00\n# day 2 = 2000-01-23 Sun, steps 16-23 (00:00-07:00) #\n  step 23 = 2000-01-23 07:00\n\n## Per-column context statistics\n### target\nmin=0  max=2  range=2  std=0.220418\nmean=0.046875  last value=0  recent level=0\nspread by window: the history (512 steps): std=0.2204; the last half of the history (256 steps): std=0.1384; the last quarter of the history (128 steps): std=0.1513; the last eighth of the history (64 steps): std=0.174\nobserved from 499 steps before the cutoff (missing or 0 before)\n\n## Source text\n[text]\nA transit strike runs Wednesday through Friday; ridership is about a tenth of normal on strike days.\n",
+     "reply": {
+      "per_variate": [
+       {
+        "variate": "target",
+        "statements": []
+       }
+      ],
+      "unplaced_events": [
+       "Transit strike \"Wednesday through Friday\" with ridership about a tenth of normal: the text gives no writing date, so the first Wednesday from the first forecast date (2000-01-22 Sat) is 2000-01-26, after the last forecast step (2000-01-23 07:00) -> dropped (starts after the last forecast step)"
+      ]
+     },
+     "error": null,
+     "latency_s": 12.5
+    }
+   ],
+   "failures": {},
+   "statements": []
+  },
+  {
+   "id": "TXD05",
+   "domain": "stocks",
+   "text": "Quarterly earnings land Thursday after the close; volatility usually triples for a day and the price gaps either way.",
+   "freq": "B",
+   "h": 24,
+   "ctx": 512,
+   "calls": [
+    {
+     "system_chars": 63451,
+     "user": "Columns (exact names): target\n\n## Step index (shared by all columns of this item)\nContext: 512 daily steps (about 1.4 years).\nContext landmarks:\n  step -512 (Mon) = 2000-01-03\n  step -461 (Tue) = 2000-03-14\n  step -410 (Wed) = 2000-05-24\n  step -359 (Thu) = 2000-08-03\n  step -308 (Fri) = 2000-10-13\n  step -257 (Mon) = 2000-12-25\n  step -206 (Tue) = 2001-03-06\n  step -155 (Wed) = 2001-05-16\n  step -104 (Thu) = 2001-07-26\n  step -53 (Fri) = 2001-10-05\n  step -2 (Mon) = 2001-12-17\n  step -1 (Tue) = 2001-12-18\nForecast steps (full):\n  step 0 (Wed) = 2001-12-19\n  step 1 (Thu) = 2001-12-20\n  step 2 (Fri) = 2001-12-21\n  step 3 (Mon) = 2001-12-24\n  step 4 (Tue) = 2001-12-25\n  step 5 (Wed) = 2001-12-26\n  step 6 (Thu) = 2001-12-27\n  step 7 (Fri) = 2001-12-28\n  step 8 (Mon) = 2001-12-31\n  step 9 (Tue) = 2002-01-01\n  step 10 (Wed) = 2002-01-02\n  step 11 (Thu) = 2002-01-03\n  step 12 (Fri) = 2002-01-04\n  step 13 (Mon) = 2002-01-07\n  step 14 (Tue) = 2002-01-08\n  step 15 (Wed) = 2002-01-09\n  step 16 (Thu) = 2002-01-10\n  step 17 (Fri) = 2002-01-11\n  step 18 (Mon) = 2002-01-14\n  step 19 (Tue) = 2002-01-15\n  step 20 (Wed) = 2002-01-16\n  step 21 (Thu) = 2002-01-17\n  step 22 (Fri) = 2002-01-18\n  step 23 (Mon) = 2002-01-21\n\n## Per-column context statistics\n### target\nmin=98.7064  max=156.919  range=58.2131  std=12.1321\nmean=131.913  last value=132.98  recent level=143.399\nspread by window: the history (512 steps): std=12.13, IQR=16.4; the last half of the history (256 steps): std=14.33, IQR=24.04; the last quarter of the history (128 steps): std=11.01, IQR=19.43; the last eighth of the history (64 steps): std=5.936, IQR=9.079\nnormal level=143.399\n\n## Source text\n[text]\nQuarterly earnings land Thursday after the close; volatility usually triples for a day and the price gaps either way.\n",
+     "reply": {
+      "per_variate": [
+       {
+        "variate": "target",
+        "statements": [
+         {
+          "sentence": "a temporary more volatile burst of volatility, lasting about 1 step, with volatility about 3x the baseline, setting in 2 steps into the forecast window.",
+          "type": "volatility_burst",
+          "direction": "up",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 2,
+             "end_step": 2,
+             "start_date": "2001-12-21",
+             "end_date": "2001-12-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "The price gaps either way after the earnings release: the text gives no direction for the level move, so no level statement is made."
+      ]
+     },
+     "error": null,
+     "latency_s": 21.3
+    }
+   ],
+   "failures": {},
+   "statements": [
+    {
+     "type": "volatility_burst",
+     "sentence": "a temporary more volatile burst of volatility, lasting about 1 step, with volatility about 3x the baseline, setting in 2 steps into the forecast window.",
+     "episodes": [
+      [
+       2,
+       2
+      ]
+     ],
+     "variate": "target",
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ]
+  },
+  {
+   "id": "TXD06",
+   "domain": "multivar",
+   "text": "A week-long marketing push lifts sales while footfall is unchanged.",
+   "freq": "D",
+   "h": 14,
+   "ctx": 200,
+   "calls": [
+    {
+     "system_chars": 63571,
+     "user": "Columns (exact names): sales, footfall\n\n## Step index (shared by all columns of this item)\nContext: 200 daily steps (about 29 weeks).\nContext landmarks:\n  step -200 (Wed) = 2025-01-01\n  step -180 (Tue) = 2025-01-21\n  step -160 (Mon) = 2025-02-10\n  step -140 (Sun) = 2025-03-02\n  step -120 (Sat) = 2025-03-22\n  step -100 (Fri) = 2025-04-11\n  step -80 (Thu) = 2025-05-01\n  step -60 (Wed) = 2025-05-21\n  step -40 (Tue) = 2025-06-10\n  step -20 (Mon) = 2025-06-30\n  step -1 (Sat) = 2025-07-19\nForecast steps (full):\n  step 0 (Sun) = 2025-07-20\n  step 1 (Mon) = 2025-07-21\n  step 2 (Tue) = 2025-07-22\n  step 3 (Wed) = 2025-07-23\n  step 4 (Thu) = 2025-07-24\n  step 5 (Fri) = 2025-07-25\n  step 6 (Sat) = 2025-07-26\n  step 7 (Sun) = 2025-07-27\n  step 8 (Mon) = 2025-07-28\n  step 9 (Tue) = 2025-07-29\n  step 10 (Wed) = 2025-07-30\n  step 11 (Thu) = 2025-07-31\n  step 12 (Fri) = 2025-08-01\n  step 13 (Sat) = 2025-08-02\n\n## Per-column context statistics\n### sales\nmin=50.3439  max=60.3561  range=10.0121  std=2.27823\nmean=54.2525  last value=59.2583  recent level=57.5265\nspread by window: the history (200 steps): std=2.278, IQR=3.511; the last half of the history (100 steps): std=1.923, IQR=2.672; the last quarter of the history (50 steps): std=1.471, IQR=1.718; the last eighth of the history (25 steps): std=1.603, IQR=2.641\nnormal level=57.5265\n### footfall\nmin=86.6216  max=104.404  range=17.7824  std=4.96356\nmean=95.9928  last value=101.229  recent level=98.825\nspread by window: the history (200 steps): std=4.964, IQR=7.738; the last half of the history (100 steps): std=3.484, IQR=4.723; the last quarter of the history (50 steps): std=3.168, IQR=2.452; the last eighth of the history (25 steps): std=4.222, IQR=6.115\nnormal level=98.825\n\n## Source text\n[text]\nA week-long marketing push lifts sales while footfall is unchanged.\n",
+     "reply": {
+      "per_variate": [
+       {
+        "variate": "sales",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 7 steps into the forecast window, with a height about 0.15 of the context range.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 6,
+             "start_date": "2025-07-20",
+             "end_date": "2025-07-26"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "The text says footfall is unchanged during the marketing push: no change to state for footfall.",
+       "The marketing push carries no calendar date in the text; it is placed at step 0 for its stated one-week duration."
+      ]
+     },
+     "error": null,
+     "latency_s": 12.5
+    }
+   ],
+   "failures": {},
+   "statements": [
+    {
+     "type": "level_shift",
+     "sentence": "a temporary positive level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 7 steps into the forecast window, with a height about 0.15 of the context range.",
+     "episodes": [
+      [
+       0,
+       6
+      ]
+     ],
+     "variate": "sales",
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ]
+  }
+ ]
+}

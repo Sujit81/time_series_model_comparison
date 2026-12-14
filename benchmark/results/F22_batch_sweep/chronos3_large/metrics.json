@@ -1,0 +1,21 @@
+{
+ "1": {
+  "lat_s": 1.32,
+  "series_per_s": 0.76
+ },
+ "4": {
+  "lat_s": 3.61,
+  "series_per_s": 1.11
+ },
+ "16": {
+  "lat_s": 16.25,
+  "series_per_s": 0.98
+ },
+ "32": {
+  "lat_s": 32.18,
+  "series_per_s": 0.99
+ },
+ "64": {
+  "skipped": "fp32 CPU memory"
+ }
+}

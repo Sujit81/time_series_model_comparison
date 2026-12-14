@@ -1,0 +1,6 @@
+{
+ "rows": 24,
+ "cols_ok": true,
+ "latency_s": 118.14,
+ "future_df_mismatch": "raised ValueError"
+}

@@ -1,0 +1,32 @@
+{
+ "stocks": {
+  "n": 21,
+  "win_rate_timestral": 0.5238095238095238,
+  "median_diff_T_minus_C": -0.01962236345204671,
+  "wilcoxon_p": 0.8272593465627114
+ },
+ "energy": {
+  "n": 24,
+  "win_rate_timestral": 0.4583333333333333,
+  "median_diff_T_minus_C": 0.010495837182475432,
+  "wilcoxon_p": 0.6830913983096086
+ },
+ "weather": {
+  "n": 24,
+  "win_rate_timestral": 0.4166666666666667,
+  "median_diff_T_minus_C": 0.00027657554415450036,
+  "wilcoxon_p": 0.41421617824252505
+ },
+ "transport": {
+  "n": 24,
+  "win_rate_timestral": 0.5416666666666666,
+  "median_diff_T_minus_C": -8.913190328549593e-05,
+  "wilcoxon_p": 0.6830913983096086
+ },
+ "retail": {
+  "n": 24,
+  "win_rate_timestral": 0.75,
+  "median_diff_T_minus_C": -0.00048225719282058116,
+  "wilcoxon_p": 0.014305878435429633
+ }
+}

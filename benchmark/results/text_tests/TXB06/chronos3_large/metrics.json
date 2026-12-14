@@ -1,0 +1,4 @@
+{
+ "max_abs_diff": 0.09685134887695312,
+ "detail": "empty statements -> forecast drift <0.1"
+}

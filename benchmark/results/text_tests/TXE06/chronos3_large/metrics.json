@@ -1,0 +1,6 @@
+{
+ "translate_s": 0.006,
+ "predict_base_s": 4.0,
+ "predict_text_s": 3.9,
+ "detail": "predict 4s vs 4s baseline (scripted translate 0.01s)"
+}

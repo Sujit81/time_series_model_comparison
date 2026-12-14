@@ -1,0 +1,103 @@
+{
+ "stocks": {
+  "n_series": 12,
+  "ctx": 512,
+  "h": 24,
+  "timestral": {
+   "mase": 2.2847,
+   "wql": 0.0632,
+   "picp80": 0.8333,
+   "lat_s": 0.241
+  },
+  "chronos": {
+   "mase": 2.4359,
+   "wql": 0.0681,
+   "picp80": 0.8611,
+   "lat_s": 4.3069
+  },
+  "timestral_cov": {
+   "mase": 2.2806,
+   "lat_s": 0.48
+  },
+  "chronos_cov": {
+   "mase": 2.4634,
+   "lat_s": 8.97
+  }
+ },
+ "energy": {
+  "n_series": 16,
+  "ctx": 512,
+  "h": 24,
+  "timestral": {
+   "mase": 0.857,
+   "wql": 0.0852,
+   "picp80": 0.7812,
+   "lat_s": 0.2415
+  },
+  "chronos": {
+   "mase": 0.9807,
+   "wql": 0.101,
+   "picp80": 0.737,
+   "lat_s": 4.0296
+  }
+ },
+ "weather": {
+  "n_series": 16,
+  "ctx": 512,
+  "h": 24,
+  "timestral": {
+   "mase": 0.3077,
+   "wql": 1.1899,
+   "picp80": 0.8099,
+   "lat_s": 0.2411
+  },
+  "chronos": {
+   "mase": 0.3055,
+   "wql": 1.2097,
+   "picp80": 0.9245,
+   "lat_s": 2.1605
+  }
+ },
+ "transport": {
+  "n_series": 16,
+  "ctx": 512,
+  "h": 24,
+  "timestral": {
+   "mase": 0.3875,
+   "wql": 142710719.6613,
+   "picp80": 0.9115,
+   "lat_s": 0.2398
+  },
+  "chronos": {
+   "mase": 0.3989,
+   "wql": 209288458.1532,
+   "picp80": 0.888,
+   "lat_s": 2.4729
+  },
+  "timestral_cov": {
+   "mase": 0.3882,
+   "lat_s": 0.47
+  },
+  "chronos_cov": {
+   "mase": 0.3989,
+   "lat_s": 5.09
+  }
+ },
+ "retail": {
+  "n_series": 16,
+  "ctx": 200,
+  "h": 12,
+  "timestral": {
+   "mase": 0.2444,
+   "wql": 258997114260.146,
+   "picp80": 0.9115,
+   "lat_s": 0.2091
+  },
+  "chronos": {
+   "mase": 0.2314,
+   "wql": 255128487988.5347,
+   "picp80": 0.8698,
+   "lat_s": 2.0083
+  }
+ }
+}

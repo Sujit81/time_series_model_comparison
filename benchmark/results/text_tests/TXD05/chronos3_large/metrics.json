@@ -1,0 +1,10 @@
+{
+ "series": "A",
+ "n_statements": 1,
+ "types": [
+  "volatility_burst"
+ ],
+ "max_move": 0.79,
+ "failures": {},
+ "detail": "1 statements ['volatility_burst'], max move 0.8"
+}
