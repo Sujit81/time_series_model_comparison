@@ -64,6 +64,16 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
 .page{display:none}.page.active{display:block}
 .menu-btn{display:none}
 .overlay{display:none}
+details.why{margin-top:12px;border:1px solid #dbeafe;border-radius:8px;background:#f8faff}
+details.why summary{cursor:pointer;padding:9px 14px;font-size:12.5px;font-weight:600;color:#3730a3;list-style:none;user-select:none}
+details.why summary::before{content:"▶";display:inline-block;margin-right:8px;font-size:9px;transition:transform .15s}
+details.why[open] summary::before{transform:rotate(90deg)}
+details.why summary:hover{background:#eef2ff;border-radius:8px}
+details.why .why-body{padding:4px 14px 12px;border-top:1px solid #dbeafe}
+details.why .why-body p{font-size:13px;line-height:1.6;color:#374151;margin:8px 0}
+.exp-btn{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:8px;padding:7px 14px;font:600 12.5px 'Inter',sans-serif;cursor:pointer}
+.exp-btn:hover{background:#e0e7ff}
+.gal-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#0f172a;color:#fff;font-size:12px;margin-right:8px;vertical-align:2px}
 @media(max-width:900px){
  .menu-btn{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;height:52px;z-index:20;background:#0f172a;color:#fff;border:none;padding:0 16px;font:600 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);text-align:left}
  .menu-btn .hb{font-size:17px;line-height:1;width:20px}
@@ -84,7 +94,7 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
  h2{font-size:19px}
  th,td{font-size:12px;padding:7px 8px}
 }
-@media print{nav{display:none}main{margin:0}.menu-btn,.overlay{display:none}}
+@media print{nav{display:none}main{margin:0}.menu-btn,.overlay,.exp-btn{display:none}details.why:not([open])>*:not(summary){display:block !important}}
 
 .page{display:none}.page.active{display:block}
 
@@ -787,11 +797,386 @@ const Interplay = () => /* @__PURE__ */ React.createElement("div", null, /* @__P
     }
   ]
 } }), /* @__PURE__ */ React.createElement("p", { className: "fig-cap" }, 'Ideal = top-left. Stocks sits right of the "beats naive" line for both \u2014 no point-forecast value, intervals are the only usable output. Dots at the same height pair (e.g., Weather) show accuracy ties hiding real calibration differences.')), /* @__PURE__ */ React.createElement("div", { className: "card" }, /* @__PURE__ */ React.createElement("h3", { style: { marginTop: 0 } }, "The scenario map: which metric decides"), /* @__PURE__ */ React.createElement("p", { style: { fontSize: 13.5, lineHeight: 1.6, color: "#374151" } }, "In time-series work the ", /* @__PURE__ */ React.createElement("b", null, "data scenario picks the decisive metric"), " \u2014 before you compare models, find your scenario and look at its column first."), /* @__PURE__ */ React.createElement("table", null, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "Data scenario"), /* @__PURE__ */ React.createElement("th", null, "Looks like"), /* @__PURE__ */ React.createElement("th", null, "What the metrics do"), /* @__PURE__ */ React.createElement("th", null, "Decisive metric"), /* @__PURE__ */ React.createElement("th", null, "Winner"), /* @__PURE__ */ React.createElement("th", null, "Evidence"))), /* @__PURE__ */ React.createElement("tbody", null, SCENARIOS.map((r, i) => /* @__PURE__ */ React.createElement("tr", { key: i }, /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("b", null, r[0]), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 11.5, color: "#6b7280" } }, r[1])), /* @__PURE__ */ React.createElement("td", { style: { fontSize: 12.5 } }, r[2]), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("span", { className: "mono", style: { fontSize: 11.5 } }, r[3])), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(Badge, { w: r[4] })), /* @__PURE__ */ React.createElement("td", { style: { fontSize: 12.5, color: "#6b7280" } }, r[5])))))), /* @__PURE__ */ React.createElement("div", { className: "callout warn" }, /* @__PURE__ */ React.createElement("b", null, "Reading rules that prevent bad decisions:")), /* @__PURE__ */ React.createElement("ul", { style: { fontSize: 13.5, lineHeight: 1.8, paddingLeft: 22, margin: "4px 0 0" } }, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Never quote PICP alone."), " Any model hits 100% coverage by making bands absurdly wide \u2014 pair coverage with width (MPIW) or a tail score (WQL)."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Never compare mean WQL on sparse data."), " A few near-zero series produced losses of 10\u2078\u201310\xB9\xB9 \u2014 means become meaningless. Medians and win-rates resist the skew."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "A MASE tie is not a tie."), " When point accuracy matches, the metric your decision consumes takes over: bands \u2192 PICP, cost \u2192 throughput, cold-start \u2192 feature availability."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Flags trade money for honesty."), " Accuracy modes that raise coverage cost ~2\xD7 latency and barely move MASE \u2014 budget for them only if decisions consume intervals."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Covariates are the only win-win found."), " Real known-future signals improved every family simultaneously (\u221260% error) \u2014 before debating models, invest there.")));
+const GB = (names, t, c, extra = {}) => ({
+  tooltip: { ...TIP, trigger: "axis" },
+  legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+  grid: { left: 60, right: 30, top: 30, bottom: 55 },
+  xAxis: ax(""),
+  yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+  series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: t }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: c }],
+  ...extra
+});
+const gax = (data, extra = {}) => ({ type: "category", data, axisLabel: { color: "#6b7280", fontSize: 11 }, axisLine: { lineStyle: { color: "#e5e7eb" } }, ...extra });
+const GALLERY = [
+  {
+    t: "Domain MASE \u2014 the accuracy tie",
+    cat: "Accuracy & honesty",
+    o: GB(
+      ["Stocks", "Energy", "Weather", "Transport", "Retail"],
+      [2.28, 0.86, 0.31, 0.39, 0.24],
+      [2.44, 0.98, 0.31, 0.4, 0.23],
+      { xAxis: gax(["Stocks", "Energy", "Weather", "Transport", "Retail"]), series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [2.28, 0.86, 0.31, 0.39, 0.24], markLine: { silent: true, symbol: "none", lineStyle: { color: "#059669", type: "dashed" }, data: [{ yAxis: 1, label: { formatter: "beats naive (1.0)", fontSize: 10, color: "#059669" } }] } }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [2.44, 0.98, 0.31, 0.4, 0.23] }] }
+    ),
+    why: [
+      "Mean MASE per domain \u2014 how wrong the best-guess forecast is, scaled so 1.0 = seasonal-naive baseline.",
+      "MASE (Mean Absolute Scaled Error): average miss \xF7 the miss a naive repeat-last-season forecast makes; below 1 beats the baseline.",
+      "Bars sit together on 4/5 domains \u2014 point accuracy is statistically tied. Both fail stocks (~2.0): near-random-walk prices resist all forecasting. Read this as: accuracy alone cannot pick a winner."
+    ]
+  },
+  {
+    t: "Mean vs median \u2014 averages can lie",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Stocks", "Energy", "Weather", "Transport", "Retail"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "T mean", type: "bar", itemStyle: { color: "#8b5cf6" }, data: [2.14, 0.72, 0.26, 0.36, 0.22] }, { name: "T median", type: "bar", itemStyle: { color: "#4c1d95" }, data: [2.02, 0.63, 0.23, 0.38, 2e-3] }, { name: "C mean", type: "bar", itemStyle: { color: "#fb923c" }, data: [2.06, 0.76, 0.26, 0.36, 0.2] }, { name: "C median", type: "bar", itemStyle: { color: "#9a3412" }, data: [1.71, 0.69, 0.24, 0.38, 3e-3] }]
+    },
+    why: [
+      "Backtest errors per domain, shown two ways: arithmetic mean vs the middle (median) evaluation.",
+      "Mean: sum \xF7 count \u2014 dragged by extreme series. Median: the middle value \u2014 half of evals did better, half worse.",
+      "Retail is the lesson: Timestral's mean 0.22 vs median 0.002 \u2014 a few terrible series inflate the average 100\xD7. On skewed demand data, medians and win-rates are the honest aggregates; means flatter no one."
+    ]
+  },
+  {
+    t: "Win-rate \u2014 how often Timestral is better",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Stocks", "Energy", "Weather", "Transport", "Retail"]),
+      yAxis: { type: "value", max: 1, axisLabel: { color: "#6b7280", formatter: "{value}" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ type: "bar", data: [{ value: 0.52, itemStyle: { color: "#94a3b8" } }, { value: 0.46, itemStyle: { color: "#94a3b8" } }, { value: 0.42, itemStyle: { color: "#94a3b8" } }, { value: 0.54, itemStyle: { color: "#94a3b8" } }, { value: 0.75, itemStyle: { color: TC } }], markLine: { silent: true, symbol: "none", lineStyle: { color: "#111827" }, data: [{ yAxis: 0.5, label: { formatter: "coin flip", fontSize: 10 } }] } }]
+    },
+    why: [
+      "Share of rolling evaluations where Timestral's MASE beat Chronos's on the same series, same window.",
+      "Win-rate: fraction of head-to-head comparisons won; 0.50 = coin flip, i.e. indistinguishable.",
+      "Four domains hover at the coin-flip line \u2014 differences there are luck, not skill. Retail (75%) is the lone real edge. This is why the verdict is 'tie' rather than trusting average bars."
+    ]
+  },
+  {
+    t: "Statistical significance \u2014 luck vs skill",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "item", formatter: (p) => `<b>${p.data[2]}</b><br/>win-rate ${p.data[0]} \xB7 p = ${p.data[1]}` },
+      grid: { left: 70, right: 40, top: 30, bottom: 55 },
+      xAxis: { type: "value", name: "Timestral win-rate", nameLocation: "middle", nameGap: 28, min: 0.3, max: 0.85, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } },
+      yAxis: { type: "log", name: "p-value (lower = more real)", nameLocation: "middle", nameGap: 45, logBase: 10, min: 5e-3, max: 1, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } },
+      series: [{
+        type: "scatter",
+        symbolSize: 18,
+        itemStyle: { color: TC },
+        data: [[0.52, 0.83, "Stocks"], [0.46, 0.68, "Energy"], [0.42, 0.41, "Weather"], [0.54, 0.68, "Transport"], [0.75, 0.014, "Retail"]],
+        label: { show: true, formatter: (p) => p.data[2], position: "top", fontSize: 10, color: "#374151" },
+        markLine: { silent: true, symbol: "none", lineStyle: { color: "#dc2626", type: "dashed" }, data: [{ yAxis: 0.05, label: { formatter: "p=0.05 significance line", fontSize: 10, color: "#dc2626" } }] }
+      }]
+    },
+    why: [
+      "Each dot = one domain: Timestral's win-rate vs the Wilcoxon p-value of the paired differences.",
+      "p-value: probability you'd see this difference by chance if the models were truly equal. p<0.05 = 'statistically significant' \u2014 below the red line.",
+      "Only Retail lands under the line (p=0.014). Everything else is a coin-flip zone \u2014 sample differences, not real edges. This single chart is the statistical case for the 'tie' verdict."
+    ]
+  },
+  {
+    t: "PICP@80 \u2014 are the promise bands honest?",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Stocks", "Energy", "Weather", "Transport", "Retail"]),
+      yAxis: { type: "value", max: 1, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [0.83, 0.78, 0.81, 0.91, 0.91], markLine: { silent: true, symbol: "none", lineStyle: { color: "#dc2626", type: "dashed" }, data: [{ yAxis: 0.8, label: { formatter: "promised 0.80", fontSize: 10, color: "#dc2626" } }] } }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [0.86, 0.74, 0.92, 0.89, 0.87] }]
+    },
+    why: [
+      "PICP@80 = Prediction Interval Coverage Probability: how often truth landed inside each model's claimed 80% band.",
+      "Honest = ~0.80. Below = overconfident bands (dangerous for buffers/risk decisions); above = safe but vague.",
+      "Chronos is over-confident in Energy (0.74) and Timestral in Energy/Weather (0.78/0.81) \u2014 neither is universally honest, but Chronos covers notably better where it counts (Weather 0.92, the noisy domain)."
+    ]
+  },
+  {
+    t: "Accuracy \xD7 honesty quadrant",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "item", formatter: (p) => `<b>${p.data[2]}</b> \xB7 ${p.seriesName}<br/>MASE ${p.data[0]} \xB7 PICP ${p.data[1]}` },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 80, right: 50, top: 35, bottom: 60 },
+      xAxis: { type: "value", name: "MASE (lower=better)", nameLocation: "middle", nameGap: 28, max: 2.6, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } },
+      yAxis: { type: "value", name: "PICP@80", nameLocation: "middle", nameGap: 42, min: 0.5, max: 1, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } },
+      series: [
+        { name: "Timestral-209M", type: "scatter", symbolSize: 16, itemStyle: { color: TC }, data: [[2.28, 0.83, "Stocks"], [0.86, 0.78, "Energy"], [0.31, 0.81, "Weather"], [0.39, 0.91, "Transport"], [0.24, 0.91, "Retail"]], label: { show: true, formatter: (p) => p.data[2], position: "top", fontSize: 10, color: "#6d28d9" } },
+        { name: "Chronos-3-large", type: "scatter", symbol: "diamond", symbolSize: 17, itemStyle: { color: CC }, data: [[2.44, 0.86, "Stocks"], [0.98, 0.74, "Energy"], [0.31, 0.92, "Weather"], [0.4, 0.89, "Transport"], [0.23, 0.87, "Retail"]], label: { show: true, formatter: (p) => p.data[2], position: "bottom", fontSize: 10, color: "#ea580c" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed" }, data: [{ xAxis: 1, lineStyle: { color: "#059669" } }, { yAxis: 0.8, lineStyle: { color: "#94a3b8" } }] } }
+      ]
+    },
+    why: [
+      "Two metrics at once: accuracy right/left, band honesty up/down. Each pair of dots = one domain.",
+      "Same x-position, different height = identical point accuracy but different calibration \u2014 the hidden variable point metrics can't see.",
+      "Weather pair: identical 0.31 MASE, Chronos clearly higher on honesty. Energy: Timestral wins BOTH. There is no dominance \u2014 only per-scenario strengths."
+    ]
+  },
+  {
+    t: "WQL on log axis \u2014 when averages explode",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "axis", formatter: (p) => p.map((s) => `${s.seriesName}: ${Number(s.value).toExponential(2)}`).join("<br/>") },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 80, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Stocks", "Energy", "Weather", "Transport", "Retail"]),
+      yAxis: { type: "log", logBase: 10, axisLabel: { color: "#6b7280", formatter: (v) => v >= 1e6 ? v.toExponential(0) : v }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [0.063, 0.085, 1.19, 142710720, 259e9] }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [0.068, 0.101, 1.21, 209288458, 255128e6] }]
+    },
+    why: [
+      "Mean WQL (Weighted Quantile Loss) per domain \u2014 a tail-aware interval score; log scale because the numbers span 13 orders of magnitude.",
+      "WQL: pinball loss averaged over quantile levels \u2014 penalizes both wrong medians and wrong tails. Log axis: each grid step = 10\xD7.",
+      "Transport/Retail hit 10\u2078\u201310\xB9\xB9 \u2014 a handful of near-zero series make any miss astronomically large relative to scale. Mean WQL here measures the dataset's outliers, not the model. Another reason medians/win-rates are the safe aggregates."
+    ]
+  },
+  {
+    t: "Head-to-head cells \u2014 synthetic vs real",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 75 },
+      xAxis: gax(["Trend+season", "Level shift", "Intermittent", "Missing data", "Air travel", "Electricity"], { axisLabel: { color: "#6b7280", fontSize: 10, interval: 0, rotate: 18 } }),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [0.37, 0.92, 0.58, 0.4, 1.13, 1.51] }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [0.39, 0.97, 0.57, 0.38, 0.7, 1.07] }]
+    },
+    why: [
+      "MASE on six matched cells \u2014 four synthetic generators plus two real series (air travel, electricity price), identical settings.",
+      "Synthetic = generated data with known patterns; real = production-like series. Both models beat the naive baseline except on air travel.",
+      "Synthetic: split results (~5\u20138% apart). Real: Chronos wins both (0.70 vs 1.13; 1.07 vs 1.51). Small-sample real-data edge for Chronos \u2014 though the 5-domain backtest later showed this doesn't generalize."
+    ]
+  },
+  {
+    t: "More history \u2014 who benefits?",
+    cat: "Accuracy & honesty",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["256", "1,024", "4,096", "16,384", "32,768"]),
+      yAxis: { type: "value", min: 0.2, max: 0.45, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "line", smooth: true, symbolSize: 8, lineStyle: { width: 3, color: TC }, itemStyle: { color: TC }, data: [0.394, 0.372, 0.353, 0.361, 0.351] }, { name: "Chronos-3-large", type: "line", smooth: true, symbol: "diamond", symbolSize: 9, lineStyle: { width: 3, color: CC }, itemStyle: { color: CC }, data: [0.386, 0.371, 0.362, 0.286, null] }]
+    },
+    why: [
+      "MASE vs context length \u2014 how much history the model is shown before forecasting (256 to 32K points).",
+      "Context: the lookback window. Null = model couldn't run it on this hardware (Chronos fp32 CPU, too slow).",
+      "Chronos keeps improving to \u221226% at 16K context \u2014 it exploits very long history better. Timestral plateaus early. But note the cost chart next: that accuracy costs 16.6s per call vs 1.5s."
+    ]
+  },
+  {
+    t: "Latency per domain \u2014 the constant gap",
+    cat: "Speed & economics",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Stocks", "Energy", "Weather", "Transport", "Retail"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [0.24, 0.24, 0.24, 0.24, 0.21] }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [4.31, 4.03, 2.16, 2.47, 2.01] }]
+    },
+    why: [
+      "Seconds per forecast call at recommended settings, real domain data, CPU.",
+      "Latency: wall-clock time for one predict call. Recommended mode = each library's accuracy flags ON.",
+      "The gap is uniform (~10\u201318\xD7) across all data \u2014 it's architectural (738M transformer vs 209M + flags), not dataset-dependent. Timestral answers in the time Chronos spends thinking."
+    ]
+  },
+  {
+    t: "Cost of context \u2014 log latency",
+    cat: "Speed & economics",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 70, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["256", "1,024", "4,096", "16,384", "32,768"]),
+      yAxis: { type: "log", logBase: 10, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "line", smooth: true, symbolSize: 8, lineStyle: { width: 3, color: TC }, itemStyle: { color: TC }, areaStyle: { color: TC, opacity: 0.08 }, data: [0.11, 0.16, 0.44, 1.46, 2.99] }, { name: "Chronos-3-large", type: "line", smooth: true, symbol: "diamond", symbolSize: 9, lineStyle: { width: 3, color: CC }, itemStyle: { color: CC }, areaStyle: { color: CC, opacity: 0.08 }, data: [0.9, 1.32, 3.75, 16.55, null] }]
+    },
+    why: [
+      "Seconds per forecast vs context length \u2014 log scale so both curves fit (they differ by ~10\xD7).",
+      "Log axis: equal vertical steps = equal ratios. A straight line = exponential cost growth in context.",
+      "Both grow super-linearly, but Chronos 4\xD7 steeper \u2014 its long-context advantage (previous chart) is paid for quadratically. At 32K ctx Chronos didn't finish on CPU."
+    ]
+  },
+  {
+    t: "Throughput vs batch \u2014 factory capacity",
+    cat: "Speed & economics",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["1", "4", "16", "32", "64"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "line", smooth: true, symbolSize: 8, lineStyle: { width: 3, color: TC }, itemStyle: { color: TC }, areaStyle: { color: TC, opacity: 0.08 }, data: [6.69, 9.54, 10.42, null, 10.2] }, { name: "Chronos-3-large", type: "line", smooth: true, symbol: "diamond", symbolSize: 9, lineStyle: { width: 3, color: CC }, itemStyle: { color: CC }, data: [0.76, 1.11, 0.98, 0.99, null] }]
+    },
+    why: [
+      "Complete series forecasted per second as batch size grows \u2014 the 'factory capacity' number.",
+      "Throughput = 1/latency at scale; batch = series processed per call. Null = out of memory / didn't finish.",
+      "Timestral saturates ~10 series/s on one CPU socket; Chronos is pinned at ~1 regardless of batch \u2014 it doesn't benefit from batching on CPU. Volume economics differ by 10\xD7, flat."
+    ]
+  },
+  {
+    t: "Memory footprint \u2014 resident RAM",
+    cat: "Speed & economics",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      grid: { left: 70, right: 40, top: 30, bottom: 55 },
+      xAxis: gax(["Weights (RAM)", "Load time (s)"], { axisLabel: { fontSize: 11, color: "#6b7280" } }),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [1094, 2.06], label: { show: true, position: "top", formatter: (p) => p.dataIndex ? p.value + "s" : (p.value / 1024).toFixed(1) + " GB", fontSize: 11, color: "#6d28d9" } }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [7368, 2.19], label: { show: true, position: "top", formatter: (p) => p.dataIndex ? p.value + "s" : (p.value / 1024).toFixed(1) + " GB", fontSize: 11, color: "#ea580c" } }]
+    },
+    why: [
+      "Resident RAM after model load, and cached load time \u2014 the deployment footprint.",
+      "RSS = resident set size, real RAM held. Load = time to get weights ready (both already cached locally).",
+      "Chronos holds 7.4 GB in fp32 \u2014 6.7\xD7 Timestral's 1.1 GB. On GPU with bf16 this roughly halves; still ~3.4\xD7 heavier. Identical load times \u2014 cold-start isn't the differentiator, steady-state is."
+    ]
+  },
+  {
+    t: "Cost projection \u2014 hours per forecast volume",
+    cat: "Speed & economics",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 70, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["1K / day", "10K / day", "100K / day"]),
+      yAxis: { type: "log", logBase: 10, name: "compute-hours", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [0.067, 0.67, 6.7], label: { show: true, position: "top", formatter: (p) => p.value < 1 ? Math.round(p.value * 60) + " min" : p.value.toFixed(1) + " h", fontSize: 11, color: "#6d28d9" } }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [0.83, 8.3, 83], label: { show: true, position: "top", formatter: (p) => p.value < 1 ? Math.round(p.value * 60) + " min" : p.value.toFixed(1) + " h", fontSize: 11, color: "#ea580c" } }]
+    },
+    why: [
+      "Single-core compute-hours to serve N forecasts at measured per-call latency (T 0.24s, C ~3.0s avg).",
+      "Compute-hour = one CPU-second of work \xD7 3600; directly convertible to cloud cost (~$0.02\u20130.05/hr).",
+      "At 100K forecasts/day: ~7 vs ~83 compute-hours \u2014 a server vs a small cluster. This is the chart your infrastructure budget cares about, not the accuracy tie."
+    ]
+  },
+  {
+    t: "Horizon scaling \u2014 accuracy and cost",
+    cat: "Horizons",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 60, top: 30, bottom: 55 },
+      xAxis: gax(["24", "96", "192", "512", "1,024"]),
+      yAxis: [{ type: "value", name: "MASE", max: 1, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } }, { type: "value", name: "latency (s)", axisLabel: { color: "#94a3b8" }, splitLine: { show: false }, nameTextStyle: { color: "#94a3b8" } }],
+      series: [{ name: "T MASE", type: "line", smooth: true, symbolSize: 7, lineStyle: { width: 3, color: TC }, itemStyle: { color: TC }, data: [0.46, 0.37, 0.4, 0.38, 0.61] }, { name: "C MASE", type: "line", smooth: true, symbol: "diamond", symbolSize: 8, lineStyle: { width: 3, color: CC }, itemStyle: { color: CC }, data: [0.47, 0.37, 0.39, 0.43, 0.85] }, { name: "T latency", type: "line", yAxisIndex: 1, lineStyle: { width: 2, type: "dashed", color: TC }, itemStyle: { color: TC }, data: [0.15, 0.15, 0.16, 0.18, 0.25] }, { name: "C latency", type: "line", yAxisIndex: 1, lineStyle: { width: 2, type: "dashed", color: CC }, itemStyle: { color: CC }, data: [1.46, 1.57, 1.69, 1.85, 2.47] }]
+    },
+    why: [
+      "MASE (solid) and seconds (dashed, right axis) as the forecast horizon stretches from 1 day to ~3 years of hourly steps.",
+      "Horizon = how far ahead the forecast reaches. Dual axis = two different units on one chart.",
+      "Both degrade at H=1024 \u2014 Chronos harder (0.85 vs 0.61) and at 10\xD7 the latency. Long-range accuracy is Timestral's quieter edge."
+    ]
+  },
+  {
+    t: "The 2048-step test \u2014 beyond the limit",
+    cat: "Horizons",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["MASE at H=2048", "Latency at H=2048 (s)"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Timestral-209M", type: "bar", itemStyle: { color: TC }, data: [0.72, 0.74] }, { name: "Chronos-3-large", type: "bar", itemStyle: { color: CC }, data: [2.47, 35.37] }]
+    },
+    why: [
+      "One forecast reaching 2,048 steps ahead \u2014 past Chronos's documented 1,024-step single-call design limit.",
+      "Chronos can *emit* 2048 steps but quality degrades past its patch window; Timestral decodes in blocks with no cap.",
+      "Timestral stays useful (0.72); Chronos drifts to 2.47 \u2014 worse than the naive baseline \u2014 while taking 35s. Ultra-long horizons are Timestral-only territory."
+    ]
+  },
+  {
+    t: "Covariates \u2014 the biggest lever",
+    cat: "Features",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Window 1", "Window 2", "Window 3"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "T no covariates", type: "bar", itemStyle: { color: "#c4b5fd" }, data: [0.51, 1.51, 0.62] }, { name: "T + covariates", type: "bar", itemStyle: { color: TC }, data: [0.19, 0.57, 0.29] }, { name: "C no covariates", type: "bar", itemStyle: { color: "#fdba74" }, data: [0.43, 1.07, 0.67] }, { name: "C + covariates", type: "bar", itemStyle: { color: CC }, data: [0.17, 0.27, 0.33] }]
+    },
+    why: [
+      "MASE on real electricity data across 3 rolling origins \u2014 without vs with known-future covariates (published load + PV/wind forecasts).",
+      "Covariates = external known-future signals (holidays, weather forecasts, published plans). Rolling window = re-evaluated at 3 different dates.",
+      "Both models halve their error \u2014 in every window, not just on average. This is the single biggest accuracy lever measured; it works equally for both models, so the model choice stays a features/cost decision."
+    ]
+  },
+  {
+    t: "Cross-learning \u2014 cold-start rescue",
+    cat: "Features",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["48 points", "96 points", "512 points"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "Chronos solo", type: "line", smooth: true, symbol: "diamond", symbolSize: 9, lineStyle: { width: 3, color: "#94a3b8" }, itemStyle: { color: "#94a3b8" }, data: [2, 1.12, 0.344] }, { name: "Chronos + cross_learning", type: "line", smooth: true, symbol: "diamond", symbolSize: 9, lineStyle: { width: 3, color: CC }, itemStyle: { color: CC }, areaStyle: { color: CC, opacity: 0.08 }, data: [1.69, 0.77, 0.345] }]
+    },
+    why: [
+      "Chronos MASE on 16 related series at three history lengths \u2014 alone vs with cross_learning (sharing signal across the batch).",
+      "Cross-learning = Chronos-only flag that treats the batch as a related panel and shares structure across series. Timestral has no equivalent.",
+      "The feature's real purpose: cold start. \u221231% at 96 points, \u221215% at 48 \u2014 but neutral (0.345 vs 0.344) at 512. New products/stores with thin history are exactly where it pays."
+    ]
+  },
+  {
+    t: "Symmetric averaging \u2014 paying for honesty",
+    cat: "Features",
+    o: {
+      tooltip: { ...TIP, trigger: "axis" },
+      legend: { bottom: 0, textStyle: { color: "#6b7280" } },
+      grid: { left: 60, right: 30, top: 30, bottom: 55 },
+      xAxis: gax(["Latency (s)", "WQL \xD7100"]),
+      yAxis: { type: "value", axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } } },
+      series: [{ name: "flag OFF", type: "bar", itemStyle: { color: "#94a3b8" }, data: [0.148, 1.02], label: { show: true, position: "top", fontSize: 10 } }, { name: "T flag ON", type: "bar", itemStyle: { color: TC }, data: [0.313, 1.01], label: { show: true, position: "top", fontSize: 10 } }, { name: "C flag OFF", type: "bar", itemStyle: { color: "#cbd5e1" }, data: [1.47, 1.07], label: { show: true, position: "top", fontSize: 10 } }, { name: "C flag ON", type: "bar", itemStyle: { color: CC }, data: [2.83, 1.08], label: { show: true, position: "top", fontSize: 10 } }]
+    },
+    why: [
+      "One flag's cost vs benefit: symmetric_averaging runs the series forward+flipped and merges \u2014 ~2\xD7 latency on both models.",
+      "WQL \xD7100 shown so bars share an axis. symmetric_averaging = predict on time-reversed series too, then average \u2014 a robustness flag.",
+      "Cost doubles; WQL moves in the third decimal \u2014 on this data it buys calibration robustness, not accuracy. Keep flags on only when interval honesty is a product requirement."
+    ]
+  },
+  {
+    t: "Aggregate band \u2014 forecasting the total",
+    cat: "Features",
+    o: {
+      tooltip: { ...TIP, trigger: "item" },
+      grid: { left: 70, right: 40, top: 35, bottom: 40 },
+      xAxis: { type: "value", name: "daily total (units)", nameLocation: "middle", nameGap: 26, axisLabel: { color: "#6b7280" }, splitLine: { lineStyle: { color: "#f1f5f9" } }, nameTextStyle: { color: "#6b7280" } },
+      yAxis: { type: "category", data: ["Chronos aggregate", "Truth"], axisLabel: { color: "#6b7280" } },
+      series: [
+        { type: "bar", stack: "band", itemStyle: { color: "transparent" }, data: [667.8, null], tooltip: { show: false } },
+        { name: "P10\u2013P90 band", type: "bar", stack: "band", barWidth: 36, itemStyle: { color: "#fed7aa" }, data: [533.6, null], tooltip: { formatter: () => "80% band: 668 \u2192 1,201" } },
+        { name: "median", type: "scatter", symbol: "diamond", symbolSize: 16, itemStyle: { color: CC }, data: [[901.7, 0]] },
+        { name: "truth", type: "scatter", symbol: "rect", symbolSize: [10, 26], itemStyle: { color: "#059669" }, data: [[824.4, 1], [824.4, 0]] }
+      ]
+    },
+    why: [
+      "Chronos's aggregation head forecasting the daily SUM with a calibrated band \u2014 versus the actual total (824.4).",
+      "Aggregation head = Chronos-only feature that forecasts horizon-level sums/max/min directly, with its own uncertainty band. Summing stepwise medians can't give a correct band.",
+      "Median lands ~9% high (901.7), but the 80% band [668\u20131201] contains the truth \u2014 for capacity planning, the honest range matters more than the point. Timestral has no equivalent."
+    ]
+  }
+];
+const GALLERY_CATS = ["Accuracy & honesty", "Speed & economics", "Horizons", "Features"];
+const Gallery = () => {
+  const [allOpen, setAllOpen] = useState(false);
+  const toggle = (v) => {
+    setAllOpen(v);
+    document.querySelectorAll("main details.why").forEach((d) => d.open = v);
+  };
+  let n = 0;
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "Evidence Gallery"), /* @__PURE__ */ React.createElement("p", { className: "sub" }, "Twenty charts, decoded. Expand ", /* @__PURE__ */ React.createElement("b", null, "Why this matters"), " under any chart for the reasoning and term definitions \u2014 or expand all at once."), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ React.createElement("button", { className: "exp-btn", onClick: () => toggle(!allOpen) }, allOpen ? "Collapse all reasoning \u25B2" : "Expand all reasoning \u25BC")), GALLERY_CATS.map((cat) => /* @__PURE__ */ React.createElement("div", { key: cat }, /* @__PURE__ */ React.createElement("h3", null, cat), GALLERY.filter((g) => g.cat === cat).map((g, i) => {
+    n++;
+    return /* @__PURE__ */ React.createElement("div", { className: "card", key: i }, /* @__PURE__ */ React.createElement("h3", { style: { marginTop: 0 } }, /* @__PURE__ */ React.createElement("span", { className: "gal-num" }, n), g.t), /* @__PURE__ */ React.createElement(Chart, { h: g.h || 300, option: g.o }), /* @__PURE__ */ React.createElement("details", { className: "why" }, /* @__PURE__ */ React.createElement("summary", null, "Why this matters \u2014 terms & reasoning"), /* @__PURE__ */ React.createElement("div", { className: "why-body" }, /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "What it shows:"), " ", g.why[0]), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Terms:"), " ", g.why[1]), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Reading:"), " ", g.why[2]))));
+  }))));
+};
 const PAGES = {
   "Executive Summary": /* @__PURE__ */ React.createElement(Exec, null),
   "The Two Models": /* @__PURE__ */ React.createElement(Models, null),
   "How to Read This": /* @__PURE__ */ React.createElement(Glossary, null),
   "Metrics in the Wild": /* @__PURE__ */ React.createElement(Interplay, null),
+  "Evidence Gallery": /* @__PURE__ */ React.createElement(Gallery, null),
   "Accuracy Head-to-Head": /* @__PURE__ */ React.createElement(Accuracy, null),
   "Speed, Cost & Scale": /* @__PURE__ */ React.createElement(Speed, null),
   "Feature Deep-Dive": /* @__PURE__ */ React.createElement(Features, null),
