@@ -86,11 +86,13 @@ def main() -> int:
       "zero statements from a real LLM (TXB04, TXB05). At the model layer, an "
       "empty-statement item drifts ≤0.1 units — the text code path adds a small leak "
       "(TXB01, TXB06, TXE03).")
-    a("- **Live translator**: `qwen/qwen3.8-max:free` via an OpenAI-compatible endpoint "
-      "handles the 63 KB grammar well — correct `censor` type for caps (DeepSeek "
-      "called it level_shift), commits on dips DeepSeek abstained on, promo "
-      "level_shift moved the median 34.7 units vs DeepSeek's 1.1, same multivariate "
-      "routing and same 0-statement restraint on fluff (TXB04/05, TXD02–06).")
+    a("- **Live translator — 3 free-tier models compared** on one OpenAI-compatible "
+      "endpoint: **Qwen3.8-max** best (correct `censor` for caps, strongest commits — "
+      "promo moved the median 34.7, commits on dips/earnings/multivariate); "
+      "**MiMo-v2.6-pro** middle (correct jump+censor types on promo+cap, but abstains "
+      "on energy/earnings/multivariate); **DeepSeek-v4.1-flash** weakest (conservative, "
+      "called a cap a level_shift). All three: 0 statements on fluff — restraint "
+      "holds (TXB04/05, TXD02–06).")
     a("- **Domain accuracy is mixed — this is the honest number**: a single "
       "statement describing a real event helped where its shape matched (airtravel "
       "MASE −32%, stocks −5%, live retail items MAE −1.0) but was neutral-to-harmful "
@@ -108,8 +110,9 @@ def main() -> int:
       "deterministic, no LLM. Two `predict_df` calls (with/without `text=`) per check "
       "on `amazon/chronos-3-large`, CPU fp32.")
     a("- **Live tests** use `benchmark/text_llm.py`'s `OpenAITranslator` against an "
-      "OpenAI-compatible endpoint (model `qwen/qwen3.8-max:free`; earlier "
-      "`deepseek/deepseek-v4.1-flash-free` — comparison in findings).")
+      "OpenAI-compatible endpoint. Recorded results: `xiaomi/mimo-v2.6-pro`; "
+      "`qwen/qwen3.8-max:free` and `deepseek/deepseek-v4.1-flash-free` also run — "
+      "comparison in findings.")
     a("- **Domain tests** stream the same datasets as the main benchmark, scout the "
       "event window (strongest dip/spike) in the last steps, describe it in the "
       "statement, and compare MAE/WQL/MASE vs ground truth.")
@@ -151,10 +154,9 @@ def main() -> int:
     a("2. Text-path leak: an item with empty statements drifts ≤0.1 units, and an "
       "untranslated item batched with a steered one drifts ~0.2 — small vs signal "
       "but nonzero (TXB01, TXB06, TXE03).")
-    a("3. Free-tier translators emit 0–2 statements per item (Qwen3.8-max better "
-      "than DeepSeek-v4.1-flash: correct types incl. `censor`, stronger commits) — "
-      "production use still wants reference-class models (Claude Opus/Haiku per "
-      "vendor testing).")
+    a("3. Free-tier translators emit 0–2 statements per item — best tested: "
+      "Qwen3.8-max > MiMo-v2.6-pro > DeepSeek-v4.1-flash. Production use still "
+      "wants reference-class models (Claude Opus/Haiku per vendor testing).")
     a("4. ~63 KB system prompt per item-call — endpoint prompt caching matters at scale.")
     a("5. Text disables per item: cross_learning, symmetric averaging, trend "
       "differencing, context upsampling; horizon ≤1024.\n")

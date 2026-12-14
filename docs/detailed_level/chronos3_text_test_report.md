@@ -16,14 +16,14 @@ Use-case coverage (a UC is *covered* when all its tests pass): **100/100 fully v
 - **Hard constraints are exact**: floor/ceiling censor clips every quantile to the stated bound (TXA11, TXA12 — verified to 1e-6).
 - **Volatility shaping works only in trained forms**: generic wording does nothing; the documented grammar (`Fx the baseline`, F in 1.1–4.0) widens bands 2.3–3.3× at the stated episodes (TXA07–09). `periodic_volatility` responds (2.1–2.5× band variation) despite being absent from the shipped system prompt.
 - **Restraint holds at the translator layer**: vague and distractor texts produce zero statements from a real LLM (TXB04, TXB05). At the model layer, an empty-statement item drifts ≤0.1 units — the text code path adds a small leak (TXB01, TXB06, TXE03).
-- **Live translator**: `qwen/qwen3.8-max:free` via an OpenAI-compatible endpoint handles the 63 KB grammar well — correct `censor` type for caps (DeepSeek called it level_shift), commits on dips DeepSeek abstained on, promo level_shift moved the median 34.7 units vs DeepSeek's 1.1, same multivariate routing and same 0-statement restraint on fluff (TXB04/05, TXD02–06).
+- **Live translator — 3 free-tier models compared** on one OpenAI-compatible endpoint: **Qwen3.8-max** best (correct `censor` for caps, strongest commits — promo moved the median 34.7, commits on dips/earnings/multivariate); **MiMo-v2.6-pro** middle (correct jump+censor types on promo+cap, but abstains on energy/earnings/multivariate); **DeepSeek-v4.1-flash** weakest (conservative, called a cap a level_shift). All three: 0 statements on fluff — restraint holds (TXB04/05, TXD02–06).
 - **Domain accuracy is mixed — this is the honest number**: a single statement describing a real event helped where its shape matched (airtravel MASE −32%, stocks −5%, live retail items MAE −1.0) but was neutral-to-harmful where it didn't (energy −2.1 MAE, weather, powerprice MASE 0.65→1.16). Type + episodes alone is a weak prior — richer multi-statement translations (what a good LLM emits) are needed for consistent gains, consistent with fev-text's ~30% headline coming from full translations.
 - **Ops**: save/load roundtrip identical (TXE01), stale windows rejected (TXE02), horizon >1024 rejected with text (TXE04), text predict ≈ baseline predict speed on this CPU (TXE06).
 
 ## Method
 
 - **Scripted tests** build `ForecastTexts`/`Statement` objects directly (the notebook's hand-edit pattern) or via `ScriptedTranslator` replies — deterministic, no LLM. Two `predict_df` calls (with/without `text=`) per check on `amazon/chronos-3-large`, CPU fp32.
-- **Live tests** use `benchmark/text_llm.py`'s `OpenAITranslator` against an OpenAI-compatible endpoint (model `qwen/qwen3.8-max:free`; earlier `deepseek/deepseek-v4.1-flash-free` — comparison in findings).
+- **Live tests** use `benchmark/text_llm.py`'s `OpenAITranslator` against an OpenAI-compatible endpoint. Recorded results: `xiaomi/mimo-v2.6-pro`; `qwen/qwen3.8-max:free` and `deepseek/deepseek-v4.1-flash-free` also run — comparison in findings.
 - **Domain tests** stream the same datasets as the main benchmark, scout the event window (strongest dip/spike) in the last steps, describe it in the statement, and compare MAE/WQL/MASE vs ground truth.
 - Tracker: `python benchmark/tracker.py report | grep TX`. Reproduce: `python benchmark/run_text_tests.py` (live tests need `OPENAI_API_KEY`).
 
@@ -76,12 +76,12 @@ Use-case coverage (a UC is *covered* when all its tests pass): **100/100 fully v
 
 | Test | Kind | What it checks | Status | Result |
 |---|---|---|---|---|
-| TXD01 | live | live translate: univariate promo+cap | PASS | 2 statements ['level_shift', 'censor'], max move 5.0 |
-| TXD02 | live | live translate: energy holiday note | PASS | 1 statements ['level_shift'], max move 1.0 |
-| TXD03 | live | live translate: retail promo note | PASS | 1 statements ['level_shift'], max move 34.7 |
+| TXD01 | live | live translate: univariate promo+cap | PASS | 2 statements ['jump', 'censor'], max move 14.4 |
+| TXD02 | live | live translate: energy holiday note | PASS | 0 statements [], max move 1.0 |
+| TXD03 | live | live translate: retail promo note | PASS | 1 statements ['level_shift'], max move 1.1 |
 | TXD04 | live | live translate: transport disruption | PASS | 1 statements ['level_shift'], max move 0.0 |
-| TXD05 | live | live translate: stocks event note | PASS | 1 statements ['volatility_burst'], max move 0.8 |
-| TXD06 | live | live translate: multivariate propagation | PASS | 1 statements on variates ['sales'] |
+| TXD05 | live | live translate: stocks event note | PASS | 0 statements [], max move 0.8 |
+| TXD06 | live | live translate: multivariate propagation | PASS | 0 statements on variates [] |
 | TXD07 | live | live: retry & failure resilience | PASS | retry recovered: bad reply then good reply |
 
 ### TXE_ops (7/7 passed)
@@ -237,7 +237,7 @@ Use-case coverage (a UC is *covered* when all its tests pass): **100/100 fully v
 
 1. Statement efficacy is grammar-sensitive: loosely worded volatility/amplitude sentences produce no measurable effect; only the documented trained forms (`Fx the baseline`, trained factor ranges) steer the bands reliably.
 2. Text-path leak: an item with empty statements drifts ≤0.1 units, and an untranslated item batched with a steered one drifts ~0.2 — small vs signal but nonzero (TXB01, TXB06, TXE03).
-3. Free-tier translators emit 0–2 statements per item (Qwen3.8-max better than DeepSeek-v4.1-flash: correct types incl. `censor`, stronger commits) — production use still wants reference-class models (Claude Opus/Haiku per vendor testing).
+3. Free-tier translators emit 0–2 statements per item — best tested: Qwen3.8-max > MiMo-v2.6-pro > DeepSeek-v4.1-flash. Production use still wants reference-class models (Claude Opus/Haiku per vendor testing).
 4. ~63 KB system prompt per item-call — endpoint prompt caching matters at scale.
 5. Text disables per item: cross_learning, symmetric averaging, trend differencing, context upsampling; horizon ≤1024.
 
