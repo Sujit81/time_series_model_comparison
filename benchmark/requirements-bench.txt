@@ -1,0 +1,14 @@
+# Benchmark deps — install order matters: CPU torch first.
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+# then:
+numpy>=1.24
+safetensors>=0.4
+huggingface_hub>=0.23
+pandas>=2.2.2
+pyarrow
+matplotlib
+psutil
+fev>=0.8.0
+# models:
+# pip install git+https://github.com/mistralai/timestral.git
+# pip install "chronos-forecasting>=3.0"

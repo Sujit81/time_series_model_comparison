@@ -1,0 +1,10 @@
+{
+ "run": {
+  "phase": "P0_setup",
+  "status": "env_ready",
+  "created_at": "2026-12-14T00:00:00",
+  "updated_at": "2026-12-14T06:43:41",
+  "note": "venv created, deps installed, imports verified; weights not yet downloaded"
+ },
+ "tests": {}
+}

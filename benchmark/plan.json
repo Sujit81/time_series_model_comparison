@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "name": "timestral_vs_chronos3_benchmark",
+    "version": "1.0",
+    "created": "2026-12-14",
+    "branch": "timestral_vs_chronos3",
+    "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder — read this file instead of re-scanning the repos.",
+    "scope_out": [
+      "Chronos-3 text/NL steering (deferred per user request)",
+      "Fine-tuning (unsupported by both)",
+      "Other model sizes (209M and 1.5B only)",
+      "Non-Bedrock translators"
+    ]
+  },
+
+  "environment": {
+    "venv": ".venv",
+    "python": "3.12.3",
+    "activate": "source .venv/bin/activate",
+    "hardware": {
+      "gpu": null,
+      "note": "NO GPU detected (nvidia-smi failed). All runs are CPU. chronos-3-large 'requires GPU' is a recommendation — it runs on CPU in float32 but is ~10-50x slower; use small batches/contexts for its perf tests.",
+      "cpu_cores": 8,
+      "ram_gb": 62,
+      "disk_free_gb": 1100
+    },
+    "install_commands": [
+      "python3 -m venv .venv && source .venv/bin/activate",
+      "pip install -U pip",
+      "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+      "pip install numpy safetensors huggingface_hub pandas pyarrow matplotlib psutil fev",
+      "pip install git+https://github.com/mistralai/timestral.git",
+      "pip install 'chronos-forecasting>=3.0'"
+    ],
+    "notes": "Install CPU torch FIRST so chronos-forecasting does not pull CUDA wheels. Weights download to ~/.cache/huggingface on first load (Timestral-209M ~837MB fp32; chronos-3-large ~3.02GB fp16->loaded fp32 ~6GB).",
+    "installed": {
+      "torch": "2.15.0+cpu", "timestral": "1.0.0", "chronos-forecasting": "3.0.0",
+      "transformers": "5.27.1", "einops": "0.8.2", "pandas": "3.1.2",
+      "huggingface_hub": "2.7.0", "datasets": "4.8.5", "fev": "0.10.0",
+      "matplotlib": "3.11.2", "psutil": "7.2.2",
+      "dep_warning": "datasets 4.8.5 declares huggingface-hub<2.0 but all imports verified working with hub 2.7.0; fev used for metric protocol only, not HF dataset loading"
+    }
+  },
+
+  "models": [
+    {
+      "key": "timestral_209m",
+      "family": "Timestral",
+      "hub_id": "mistralai/Timestral-209M",
+      "params": "209M",
+      "weights_mb": 837,
+      "dtype": "float32",
+      "device": "cpu",
+      "loader": "from timestral import TimestralForecaster; m = TimestralForecaster.from_pretrained('mistralai/Timestral-209M', device='cpu')",
+      "api": {
+        "call": "m.forecast(context, prediction_length, observation_mask=None, past_covariates=None, known_covariates=None, categorical_past_covariates=None, categorical_known_covariates=None, symmetric_averaging=True, clip_nonnegative=True)",
+        "context_shape": "(B,V,T) | (B,T) | (T,) numpy or torch; NaN = missing; V>1 = joint multivariate",
+        "covariate_shapes": "past_covariates (B,C,T); known_covariates (B,C,T+H); categorical_* same shapes with numeric codes (NaN=missing)",
+        "output": "Forecast: .quantiles (B,V,H,21), .median (B,V,H), .quantile(level); levels 0.01,0.05,0.1..0.9,0.95,0.99"
+      },
+      "limits": {"context_max": 32768, "horizon_per_pass": 1024, "quantiles": 21},
+      "flags": {"symmetric_averaging": "2x cost, +accuracy", "clip_nonnegative": "clamp 0 when context all >=0"}
+    },
+    {
+      "key": "chronos3_large",
+      "family": "Chronos-3",
+      "hub_id": "amazon/chronos-3-large",
+      "params": "1.5B",
+      "weights_mb": 3020,
+      "dtype": "float32 on CPU (fp16 checkpoint; pipeline forces fp32 off-GPU)",
+      "device": "cpu",
+      "loader": "from chronos import Chronos3Pipeline; p = Chronos3Pipeline.from_pretrained('amazon/chronos-3-large', device_map='cpu')",
+      "api": {
+        "predict": "p.predict(inputs, prediction_length, batch_size=8, context_length=None, aggregation=None, aggregation_indices=None, cross_learning=True, symmetric_averaging=True, trend_differencing=False, context_upsampling=True, clip_nonnegative=True, snap_integers=True, nan_context_fallback='zero') -> list[(V,Q,H)]",
+        "predict_quantiles": "p.predict_quantiles(inputs, prediction_length, quantile_levels=[...]) -> (list[(V,H,n_levels)], list[(V,H)] mean=median); unlisted levels interpolated",
+        "predict_df": "p.predict_df(df, future_df=None, id_column='item_id', timestamp_column='timestamp', target='target'|list, prediction_length, quantile_levels, aggregation=None, aggregation_indices=None, cross_learning=True, text=None, trend_differencing=None(auto daily+), validate_inputs=True)",
+        "embed": "p.embed(inputs) -> (embeds (V,patches+2,d), loc_scale)",
+        "compile": "p.compile() -> torch.compile'd encoder (optional perf test)",
+        "inputs_shape": "3d tensor (B,V,T) | list of 1d/2d | list of dicts {target, past_covariates{}, future_covariates{}}; NaN = missing",
+        "df_format": "long format; extra columns = past covariates; columns also in future_df = known-future; categorical = string columns"
+      },
+      "limits": {"context_max": 32768, "horizon_per_pass": 1024, "quantiles": 103, "agg": "sum|max|min over aggregation_indices"},
+      "flags": {"cross_learning": "batch-wide group attention", "trend_differencing": "R2>=0.7 detection, avg of raw+diff forecast", "context_upsampling": "4x upsample if hist<=1024", "snap_integers": "round integer series", "symmetric_averaging": "2x cost", "nan_context_fallback": "all-NaN -> 0"}
+    }
+  ],
+
+  "datasets": [
+    {"id": "syn_trend_seasonal", "type": "synthetic", "gen": "trend + weekly+daily seasonality + gaussian noise, T=3000 daily", "covariates": "none", "purpose": "baseline accuracy"},
+    {"id": "syn_level_shift", "type": "synthetic", "gen": "random walk + level shift at 80% + spikes", "covariates": "none", "purpose": "regime-change robustness"},
+    {"id": "syn_intermittent", "type": "synthetic", "gen": "zero-inflated count demand (nonneg, integer), T=1500", "covariates": "none", "purpose": "clip_nonnegative / snap_integers"},
+    {"id": "syn_missing", "type": "synthetic", "gen": "AR(1)+seasonal with 15% random NaN + 1 gap block of 50", "covariates": "none", "purpose": "missing-data handling"},
+    {"id": "syn_multivariate", "type": "synthetic", "gen": "3 correlated variates + 1 past covariate + 1 known-future covariate (calendar) + 1 categorical", "covariates": "past+known+categorical", "purpose": "covariate + multivariate paths"},
+    {"id": "electricity_price", "type": "real", "source": "https://autogluon.s3.amazonaws.com/datasets/timeseries/electricity_price/{train,test}.parquet", "id_column": "id", "timestamp_column": "timestamp", "target": "target", "covariates": "past+known", "freq": "hourly", "purpose": "real-world benchmark w/ covariates"},
+    {"id": "airpassengers", "type": "real", "source": "https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv", "id_column": "item_id", "timestamp_column": "Month", "target": "#Passengers", "covariates": "none", "freq": "monthly", "purpose": "classic small real series"}
+  ],
+
+  "eval_protocol": {
+    "method": "rolling-origin backtest, last `windows` cutoffs per series",
+    "windows": 3,
+    "horizons": [24, 96, 360],
+    "horizon_long_test": 2048,
+    "context_lengths": [512, 4096, 32768],
+    "batch_sizes": [1, 8, 32],
+    "repeats_latency": 5,
+    "warmup_runs": 1,
+    "note": "chronos-3-large on CPU: cap context at 4096 and batch<=8 for latency tests unless GPU appears; accuracy runs may still use 32768 (slow but valid). Timestral: full protocol."
+  },
+
+  "metrics": {
+    "accuracy": {
+      "MASE": "mean |err| / mean |diff(y,1)| of train — primary point metric",
+      "sMAPE": "2|e|/(|y|+|yhat|) mean",
+      "RMSE": "sqrt mean sq err",
+      "CRPS": "approx via quantile pinball integral over provided levels",
+      "WQL": "weighted quantile loss = 2*sum pinball / sum |y| — GIFT-Eval style",
+      "pinball_per_level": "per q in {0.1,0.5,0.9,0.99}",
+      "PICP": "coverage of [q_lo,q_hi] intervals at 50/80/95/98%",
+      "MPIW": "mean interval width same levels",
+      "aggregate_error": "for agg tests: |agg_true - agg_pred| on sum/max/min + interval coverage"
+    },
+    "performance": {
+      "load_s": "from_pretrained wall time (weights cached)",
+      "download_mb": "first-time weight download size",
+      "first_forecast_s": "cold first call",
+      "latency_s": "per-forecast time; report p50/p95/p99 over repeats",
+      "throughput_series_per_s": "series/second at batch sweep",
+      "steps_per_s": "horizon steps/second",
+      "peak_rss_mb": "psutil max RSS delta during forecast",
+      "peak_vram_mb": "torch.cuda.max_memory_allocated if GPU (null here)",
+      "cpu_pct": "psutil.cpu_percent during run"
+    },
+    "tools_reference": {
+      "fev": "pip fev — autogluon benchmark harness; predict_fev exists on chronos3 pipeline; defines task/window protocol + SQL/MASE skill scores",
+      "GIFT-Eval": "Salesforce benchmark; MASE + CRPS leaderboard metrics",
+      "TIME": "98-task benchmark; MASE + CRPS",
+      "note": "we reuse metric DEFINITIONS, not the full benchmark corpora (too heavy for this run)"
+    }
+  },
+
+  "test_cases": [
+    {"id": "F01_load", "models": "both", "category": "core", "feature": "from_pretrained load (cached+uncached)", "metrics": ["load_s", "download_mb", "peak_rss_mb"]},
+    {"id": "F02_univariate", "models": "both", "category": "core", "feature": "univariate forecast (T,), (B,T)", "datasets": ["syn_trend_seasonal", "airpassengers"], "metrics": ["shape_check", "latency_s"]},
+    {"id": "F03_multivariate", "models": "both", "category": "core", "feature": "joint multivariate (B,3,T)", "datasets": ["syn_multivariate"], "metrics": ["shape_check", "latency_s"]},
+    {"id": "F04_past_cov", "models": "both", "category": "covariates", "feature": "past-only covariates", "datasets": ["syn_multivariate"], "metrics": ["shape_check", "WQL"]},
+    {"id": "F05_known_cov", "models": "both", "category": "covariates", "feature": "known-future covariates T+H", "datasets": ["syn_multivariate", "electricity_price"], "metrics": ["shape_check", "WQL"]},
+    {"id": "F06_categorical_cov", "models": "both", "category": "covariates", "feature": "categorical covariates (codes vs string cols)", "datasets": ["syn_multivariate"], "metrics": ["shape_check"]},
+    {"id": "F07_missing", "models": "both", "category": "robustness", "feature": "NaN + observation_mask/context_mask", "datasets": ["syn_missing"], "metrics": ["shape_check", "WQL"]},
+    {"id": "F08_context_sweep", "models": "both", "category": "performance", "feature": "context lengths sweep", "params": {"context": [512, 4096, 32768]}, "metrics": ["latency_s", "peak_rss_mb", "WQL"]},
+    {"id": "F09_horizon_inpass", "models": "both", "category": "core", "feature": "horizon <=1024 single pass", "params": {"horizons": [24, 96, 360, 1024]}, "metrics": ["latency_s", "WQL"]},
+    {"id": "F10_horizon_long", "models": "both", "category": "core", "feature": "horizon >1024 (timestral block-AR median feedback vs chronos 9-path unroll)", "params": {"horizon": 2048}, "metrics": ["latency_s", "WQL", "shape_check"]},
+    {"id": "F11_quantiles", "models": "both", "category": "core", "feature": "quantile output: level sets, monotonicity, interpolation (chronos custom levels)", "metrics": ["monotonic_check", "levels_check"]},
+    {"id": "F12_agg", "models": "chronos3_large", "category": "chronos_only", "feature": "aggregation head sum/max/min + aggregation_indices subset", "metrics": ["aggregate_error", "shape_check"]},
+    {"id": "F13_cross_learning", "models": "chronos3_large", "category": "chronos_only", "feature": "cross_learning on vs off (accuracy+speed delta, batch dependence)", "metrics": ["WQL", "latency_s", "batch_variance"]},
+    {"id": "F14_sym_avg", "models": "both", "category": "flags", "feature": "symmetric_averaging on/off", "metrics": ["WQL", "latency_s"]},
+    {"id": "F15_clip_nonneg", "models": "both", "category": "flags", "feature": "clip_nonnegative on/off on intermittent+all-nonneg", "datasets": ["syn_intermittent"], "metrics": ["neg_violations", "WQL"]},
+    {"id": "F16_snap_int", "models": "chronos3_large", "category": "chronos_only", "feature": "snap_integers on count series", "datasets": ["syn_intermittent"], "metrics": ["int_violations", "WQL"]},
+    {"id": "F17_trend_diff", "models": "chronos3_large", "category": "chronos_only", "feature": "trend_differencing on trending series", "datasets": ["syn_trend_seasonal", "electricity_price"], "metrics": ["WQL", "latency_s"]},
+    {"id": "F18_upsampling", "models": "chronos3_large", "category": "chronos_only", "feature": "context_upsampling on short histories (<=1024)", "metrics": ["WQL", "latency_s"]},
+    {"id": "F19_nan_fallback", "models": "chronos3_large", "category": "robustness", "feature": "all-NaN context fallback 'zero' vs None", "metrics": ["shape_check", "value_check"]},
+    {"id": "F20_df_api", "models": "chronos3_large", "category": "api", "feature": "predict_df long-format: ids, timestamps, multi-target, future_df validation errors", "datasets": ["electricity_price"], "metrics": ["shape_check", "df_schema_check"]},
+    {"id": "F21_embed", "models": "chronos3_large", "category": "api", "feature": "embed() encoder embeddings + loc_scale", "metrics": ["shape_check", "latency_s"]},
+    {"id": "F22_batch_sweep", "models": "both", "category": "performance", "feature": "batch_size scaling", "params": {"batch": [1, 8, 32]}, "metrics": ["throughput_series_per_s", "latency_s", "peak_rss_mb"]},
+    {"id": "F23_edge_cases", "models": "both", "category": "robustness", "feature": "constant series, zeros, single obs, extreme outliers, negative values", "metrics": ["shape_check", "no_nan_check"]},
+    {"id": "F24_compile", "models": "chronos3_large", "category": "perf_optional", "feature": "compile() speedup (CPU may gain little)", "metrics": ["latency_s"], "optional": true},
+    {"id": "F25_cat_target_enc", "models": "timestral_209m", "category": "timestral_only", "feature": "categorical target-encoding correctness (univariate vs multivariate raw codes)", "metrics": ["shape_check"]},
+    {"id": "F26_max_context_trunc", "models": "both", "category": "core", "feature": "context >32768 truncation to most recent", "metrics": ["shape_check", "no_error"]},
+    {"id": "F27_dtype_flex", "models": "both", "category": "api", "feature": "numpy vs torch inputs, 1d/2d/3d, list-of-dicts (chronos)", "metrics": ["shape_check"]}
+  ],
+
+  "execution": {
+    "phases": {
+      "P0_setup": "venv + deps + weight download + smoke import (done BEFORE testing)",
+      "P1_smoke": "F01, F02 tiny — verify pipeline works end to end",
+      "P2_features": "F03-F07, F11-F21, F23, F25-F27 — functional feature matrix",
+      "P3_accuracy": "WQL/MASE/CRPS/PICP on datasets x horizons x windows",
+      "P4_perf": "F08, F09, F10, F22 — latency/throughput/memory sweeps",
+      "P5_report": "aggregate results/*.jsonl -> report.md via report_format.md"
+    },
+    "run_order": "P1 -> P2 -> P3 -> P4 -> P5",
+    "results_layout": "benchmark/results/{test_id}/{model_key}/metrics.json + raw.jsonl",
+    "artifacts": "benchmark/data/ (generated+cached series), benchmark/report/report.md"
+  },
+
+  "tracker": {
+    "file": "benchmark/progress.json",
+    "module": "benchmark/tracker.py",
+    "usage": [
+      "from tracker import ProgressTracker",
+      "t = ProgressTracker('benchmark/progress.json')",
+      "t.set_phase('P2_features'); t.start('F03_multivariate')",
+      "t.done('F03_multivariate', metrics_file='results/F03_multivariate/chronos3_large/metrics.json')",
+      "t.fail('F04_past_cov', error='...') / t.skip(id, reason)",
+      "CLI: python benchmark/tracker.py status | report"
+    ],
+    "statuses": ["pending", "running", "passed", "failed", "skipped"],
+    "progress_fields": {"phase": "current phase", "tests.{id}.{model}": "{status, started_at, ended_at, duration_s, metrics_file, error, notes}"}
+  },
+
+  "report": {
+    "template": "benchmark/report_format.md",
+    "output": "benchmark/report/report.md",
+    "sections": ["exec_summary+scorecard", "env+hardware", "model_inventory", "load+coldstart", "feature_matrix", "accuracy (MASE/sMAPE/RMSE/CRPS/WQL/pinball/PICP/MPIW by dataset x horizon x window)", "performance (p50/p95/p99, throughput, steps/s, scaling)", "hardware (RSS, VRAM, cpu%)", "flag ablations (deltas)", "robustness/edge cases", "config reference (exact params)", "failures+limitations", "appendix (raw jsonl schema, repro commands)"],
+    "data_flow": "metrics.json per test -> aggregator merges with plan.json fields (feature names, categories) -> fills template tables"
+  },
+
+  "gotchas": [
+    "timestral known_covariates must span T+H; past_covariates exactly T; categorical rows are numeric codes, NaN=missing",
+    "timestral multivariate target => categorical covariates get RAW codes (no target encoding)",
+    "timestral symmetric_averaging requires symmetric quantile levels (default 21 ok) and doubles cost",
+    "timestral horizon>1024: per_shot_horizon_patches<=block_size(32 patches); fed-back medians only",
+    "chronos predict() inputs: dict past_covariates values length T, future_covariates length H, keys subset",
+    "chronos predict_df requires regular timestamps same freq per item; future_df exactly H rows/item",
+    "chronos cross_learning=True makes results batch-composition dependent; set False for reproducible per-item numbers",
+    "chronos context_upsampling doubles as accuracy boost for hist<=1024 but up to 4x cost; disable for clean latency numbers",
+    "chronos aggregation incompatible with text and horizon>1024",
+    "chronos CPU loads fp32 (~6GB RAM for large); batch_size=8 default-safe here",
+    "NO GPU: skip peak_vram (report null); note CPU-only caveat in every perf table",
+    "both: NaN in context = missing; all-NaN rows: timestral errors? -> record actual behavior in F23"
+  ]
+}
