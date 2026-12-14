@@ -1,0 +1,17 @@
+{
+ "energy": {
+  "tspulse": 0.0667,
+  "stats": 0.6667,
+  "pos_rate": 0.062
+ },
+ "transport": {
+  "tspulse": 0.5385,
+  "stats": 0.5385,
+  "pos_rate": 0.188
+ },
+ "stocks": {
+  "tspulse": 0.1818,
+  "stats": 1.0,
+  "pos_rate": 0.083
+ }
+}

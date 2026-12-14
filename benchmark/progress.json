@@ -1219,7 +1219,141 @@
     "metrics_file": "benchmark/results/saturn/SAT06_stats_baseline/metrics.json",
     "notes": "stats-only floor AUC .54-1.0 across domains"
    }
+  },
+  "SML01_domain_forecast": {
+   "timestral_5m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/timestral_5m/metrics.json",
+    "notes": "mistralai/Timestral-5M; MASE stocks=2.3346; energy=0.7866; weather=0.3129; transport=0.4055; retail=0.2557"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/chronos3_tiny/metrics.json",
+    "notes": "amazon/chronos-3-tiny; MASE stocks=2.3413; energy=0.8939; weather=0.3071; transport=0.3959; retail=0.2447"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/timessm_10m/metrics.json",
+    "notes": "IUseAMouse/timessm-10m; MASE stocks=2.4596; energy=0.9886; weather=0.3148; transport=0.4022; retail=0.7061"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/nanoforecast_v05/metrics.json",
+    "notes": "eulogik/nanoforecast-v05; MASE stocks=3.9971; energy=1.7661; weather=0.6414; transport=1.166; retail=1.3612"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/fracast_0/metrics.json",
+    "notes": "ztxtech/fracast-0; MASE stocks=2.4735; energy=0.9817; weather=0.344; transport=0.4724; retail=0.2793"
+   },
+   "toto_base": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/small_models/toto_base/metrics.json",
+    "notes": "Datadog/Toto-Open-Base-1.0; MASE stocks=2.4462; energy=1.7853; weather=0.308; transport=0.6251; retail=0.5244"
+   },
+   "timeh2o_tiny": {
+    "status": "skipped",
+    "error": "h2oai/timeh2o-v1-tiny gated \u2014 HF repo requires manual license acceptance (403)"
+   },
+   "toto_4m": {
+    "status": "skipped",
+    "error": "Toto-2.0 arch (config d_model/heads_per_group) unsupported by toto-ts 0.2.0 \u2014 package loads Toto-1.0 only"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "reference rows \u2014 see domain_benchmark/both/metrics.json"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "reference rows \u2014 see domain_benchmark/both/metrics.json"
+   }
+  },
+  "TS01_load_embed": {
+   "tspulse_r1": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS01_load_embed/metrics.json",
+    "notes": "1,068,958 params; emb (B,1,3312); multi-channel FAILS (scaler.inverse broadcast bug in this revision)"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "saturn_1m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   }
+  },
+  "TS02_probe_forecast": {
+   "tspulse_r1": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS02_probe_forecast/metrics.json",
+    "notes": "ridge probe (saturn protocol): rmse_norm weather 0.83 sub-trivial; energy 1.10; transport degenerate"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "saturn_1m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   }
+  },
+  "TS04_event_anticipation": {
+   "tspulse_r1": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS04_event_anticipation/metrics.json",
+    "notes": "AUC loses to stats floor (energy 0.07 vs 0.67) \u2014 underpowered (1-3 pos), tspulse targets anomaly/imputation not FE"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "saturn_1m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   }
+  },
+  "TS05_size_speed": {
+   "tspulse_r1": {
+    "status": "passed",
+    "ended_at": "2026-12-14T19:14:47",
+    "metrics_file": "benchmark/results/tspulse/TS05_size_speed/metrics.json",
+    "notes": "1.07M params; backbone_hidden_state flatten 3312-d"
+   },
+   "timestral_209m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "chronos3_large": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   },
+   "saturn_1m": {
+    "status": "skipped",
+    "error": "tspulse eval \u2014 encoder suite"
+   }
   }
  },
- "updated_at": "2026-12-14T18:11:30"
+ "updated_at": "2026-12-14T19:14:47"
 }

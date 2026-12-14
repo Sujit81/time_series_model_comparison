@@ -1,0 +1,14 @@
+{
+ "params": 1068958,
+ "embed_uni": [
+  4,
+  1,
+  3312
+ ],
+ "embed_multi": "FAIL: The size of tensor a (12) must match the size of tensor b (4",
+ "checkpoint": "ibm-granite/granite-timeseries-tspulse-r1 @ tspulse-hybrid-dualhead-512-p8-r1",
+ "context_length": 512,
+ "d_model": 24,
+ "emb_dim": 3312,
+ "note": "num_input_channels=1; multi-channel raises a broadcast bug in this revision's scaler.inverse"
+}

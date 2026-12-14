@@ -1,0 +1,3 @@
+{
+ "load_error": "TypeError: Toto.__init__() missing 7 required positional arguments: 'stride', 'embed_dim', 'mlp_hidden_dim', 'dropout', 'spacewise_every_n_layers', 'scaler_cls', and 'output_distribution_classes'"
+}

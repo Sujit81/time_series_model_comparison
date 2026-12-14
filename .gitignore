@@ -224,4 +224,5 @@ __marimo__/
 
 # benchmark
 .venv/
+.venv-*/
 benchmark/data/
