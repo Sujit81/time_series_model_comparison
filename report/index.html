@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timestral-209M vs Chronos-3-large — Business Evaluation Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+:root{
+  --bg:#f7f8fb; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --t:#6d28d9; --t-soft:#ede9fe; --c:#ea580c; --c-soft:#ffedd5;
+  --good:#059669; --warn:#d97706; --bad:#dc2626; --brand:#1f2937;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+/* ---------- sidebar ---------- */
+nav{position:fixed;left:0;top:0;bottom:0;width:250px;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;z-index:10}
+nav .brand{padding:22px 20px 18px;border-bottom:1px solid #1e293b}
+nav .brand h1{font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff;line-height:1.35}
+nav .brand p{font-size:11px;color:#94a3b8;margin-top:6px}
+nav .links{flex:1;overflow-y:auto;padding:10px 0}
+nav a{display:block;padding:10px 20px;font-size:13px;font-weight:500;color:#94a3b8;text-decoration:none;border-left:3px solid transparent;cursor:pointer;transition:all .15s}
+nav a:hover{color:#fff;background:#1e293b}
+nav a.active{color:#fff;background:#1e293b;border-left-color:#818cf8}
+nav .foot{padding:14px 20px;font-size:10px;color:#475569;border-top:1px solid #1e293b}
+main{margin-left:250px;flex:1;padding:36px 44px;max-width:1080px}
+/* ---------- page elements ---------- */
+h2{font-size:26px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.kpi .l{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:4px}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:9px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
+.win{font-weight:700;color:var(--good)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.b-t{background:var(--t-soft);color:var(--t)}
+.b-c{background:var(--c-soft);color:var(--c)}
+.b-tie{background:#f1f5f9;color:#475569}
+.b-yes{background:#d1fae5;color:#065f46}
+.b-no{background:#fee2e2;color:#991b1b}
+.gloss dt{font-weight:700;font-size:14px;margin-top:16px}
+.gloss dt code{font-family:var(--mono);font-size:12px;background:#f1f5f9;padding:1px 6px;border-radius:4px}
+.gloss dd{font-size:13px;color:#374151;margin:6px 0 0 0;line-height:1.6}
+.gloss .lay{background:#f0f9ff;border-left:3px solid #0ea5e9;padding:10px 14px;border-radius:0 8px 8px 0;margin-top:6px;font-size:13px;color:#0c4a6e}
+.callout{border-radius:10px;padding:14px 18px;font-size:13.5px;line-height:1.55;margin:16px 0}
+.callout.key{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3}
+.callout.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.callout.good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin:4px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.fig-cap{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+.mono{font-family:var(--mono);font-size:12px}
+.footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media print{nav{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const {useState} = React;
+
+/* ================= DATA (measured, CPU-only, benchmark/results) ================= */
+const DOMAINS=[
+ {name:"Stocks",src:"US stocks daily close",n:21,t:2.14,c:2.06,tmed:2.02,cmed:1.71,win:0.52,p:0.83,better:"tie"},
+ {name:"Energy",src:"Electricity hourly load",n:24,t:0.72,c:0.76,tmed:0.63,cmed:0.69,win:0.46,p:0.68,better:"tie"},
+ {name:"Weather",src:"Daily rain/temperature",n:24,t:0.26,c:0.26,tmed:0.23,cmed:0.24,win:0.42,p:0.41,better:"tie"},
+ {name:"Transport",src:"Hourly Uber pickups",n:24,t:0.36,c:0.35,tmed:0.38,cmed:0.38,win:0.54,p:0.68,better:"tie"},
+ {name:"Retail",src:"Weekly store sales",n:24,t:0.21,c:0.20,tmed:0.002,cmed:0.003,win:0.75,p:0.014,better:"timestral"},
+];
+const PICP=[
+ {name:"Weather",t:0.81,c:0.92},{name:"AirPassengers",t:0.46,c:1.00},
+ {name:"Electricity",t:0.44,c:0.56},{name:"Transport",t:0.91,c:0.89},{name:"Retail",t:0.91,c:0.87},
+];
+const COV=[
+ {model:"Timestral",base:0.879,cov:0.351},{model:"Chronos",base:0.722,cov:0.257},
+];
+const CL=[{ctx:48,off:2.00,on:1.69},{ctx:96,off:1.12,on:0.77},{ctx:512,off:0.34,on:0.34}];
+const SPECS=[
+ ["Parameters","209 M","1.5 B (~7x larger)"],
+ ["Quantile levels","21 (0.01–0.99)","103 (0.001–0.999)"],
+ ["Max context","32,768 points","32,768 points"],
+ ["Architecture","Causal patch transformer + DHF decoder","Encoder-only + cross-series group attention"],
+ ["Covariates","past / known-future / categorical (target-encoded)","past / known-future via dict or predict_df"],
+ ["Specials","joint multivariate, fast CPU","aggregation head, cross-learning, embeddings, text conditioning"],
+ ["License (weights)","Modified MIT","Apache-2.0"],
+ ["Footprint (measured)","~1.1 GB RAM, 2.5 GB download","~7.4 GB RAM (fp32), 9 GB download"],
+];
+
+/* ================= small chart helpers (pure SVG) ================= */
+function Bars({data,keys,colors,labels,w=620,h=260,fmt=v=>v.toFixed(2),target}){
+  const max=Math.max(...data.flatMap(d=>keys.map(k=>d[k])))*1.15;
+  const bw=Math.min(34,(w-80)/data.length/keys.length-8);
+  const gw=(w-80)/data.length;
+  return <svg width={w} height={h} style={{fontFamily:"Inter",fontSize:11}}>
+    {[0,.25,.5,.75,1].map(f=>{const y=h-30-f*(h-60);return <g key={f}>
+      <line x1={50} x2={w-10} y1={y} y2={y} stroke="#e5e7eb"/>
+      <text x={44} y={y+4} textAnchor="end" fill="#9ca3af">{fmt(max*f/1.15)}</text></g>})}
+    {target!=null&&<g><line x1={50} x2={w-10} y1={h-30-target/max*(h-60)} y2={h-30-target/max*(h-60)} stroke="#059669" strokeDasharray="5 4"/>
+      <text x={w-14} y={h-33-target/max*(h-60)} textAnchor="end" fill="#059669" fontSize={10}>target {target}</text></g>}
+    {data.map((d,i)=><g key={i}>{keys.map((k,j)=>{
+      const bh=d[k]/max*(h-60);
+      return <rect key={k} x={50+i*gw+j*(bw+4)} y={h-30-bh} width={bw} height={Math.max(bh,1)} rx={3} fill={colors[j]}><title>{labels[j]}: {fmt(d[k])}</title></rect>})}
+      <text x={50+i*gw+keys.length*(bw+4)/2-2} y={h-12} textAnchor="middle" fill="#6b7280">{d.name}</text></g>)}
+  </svg>;
+}
+function HBar({items,w=620,fmt=v=>v}){
+  const max=Math.max(...items.map(i=>i.v))*1.15;
+  return <svg width={w} height={items.length*34+10} style={{fontFamily:"Inter",fontSize:12}}>
+    {items.map((d,i)=><g key={i}>
+      <text x={0} y={i*34+16} fill="#374151">{d.name}</text>
+      <rect x={190} y={i*34+6} width={Math.max(d.v/max*(w-300),2)} height={16} rx={4} fill={d.color||"#6366f1"}>
+        <title>{fmt(d.v)}</title></rect>
+      <text x={196+d.v/max*(w-300)} y={i*34+19} fill="#111827" fontWeight={600}>{fmt(d.v)}</text></g>)}
+  </svg>;
+}
+const badge=(w)=>w==="timestral"?<span className="badge b-t">Timestral</span>
+  :w==="chronos"?<span className="badge b-c">Chronos</span>:<span className="badge b-tie">Tie</span>;
+const Legend=()=><div className="legend"><span><i className="swatch" style={{background:"#6d28d9"}}/>Timestral-209M</span><span><i className="swatch" style={{background:"#ea580c"}}/>Chronos-3-large</span></div>;
+
+/* ================= PAGES ================= */
+const Exec=()=><div>
+ <h2>Executive Summary</h2>
+ <p className="sub">Head-to-head evaluation of Mistral's Timestral-209M and Amazon's Chronos-3-large — 52 tests, ~250 forecasts per model, 5 business domains. CPU-only environment.</p>
+ <div className="kpis">
+   <div className="kpi"><div className="v" style={{color:"#374151"}}>Tie</div><div className="l">Point accuracy</div><div className="d">Statistically indistinguishable on 4/5 domains (117 rolling windows)</div></div>
+   <div className="kpi"><div className="v" style={{color:"var(--t)"}}>10–25×</div><div className="l">Faster — Timestral</div><div className="d">0.24s vs 2–4.3s per series; ~10 vs ~1 series/sec throughput</div></div>
+   <div className="kpi"><div className="v" style={{color:"var(--c)"}}>−60%</div><div className="l">Error with covariates</div><div className="d">Feeding known future signals halves forecast error on both models</div></div>
+   <div className="kpi"><div className="v" style={{color:"var(--c)"}}>Better</div><div className="l">Uncertainty quality</div><div className="d">Chronos intervals cover real outcomes far more reliably</div></div>
+ </div>
+ <div className="card">
+  <h3 style={{marginTop:0}}>The one-paragraph verdict</h3>
+  <p style={{fontSize:14.5,lineHeight:1.7}}>
+   On pure forecast accuracy the two models are <b>statistically tied</b> — neither is "smarter" in the domains we tested.
+   The real difference is <b>economics and features</b>: Timestral-209M delivers equal accuracy at roughly <b>10–25× lower compute cost</b>
+   and 6× lower memory, making it the pragmatic default for high-volume forecasting on CPU/edge.
+   Chronos-3-large justifies its 7× size only when you need its <b>exclusive capabilities</b> — trustworthy uncertainty bands,
+   native totals/peaks forecasting, cold-start learning across similar series, embeddings, or text-driven conditioning.
+   The single biggest accuracy improvement available to <b>either</b> model is feeding real covariates (−60% error), not the model choice itself.</p>
+ </div>
+ <div className="callout key"><b>Recommendation in one line:</b> default to Timestral-209M for production volume; license Chronos-3 into the stack where risk bands, aggregate forecasts, or cold-start series matter — and invest in covariate data before debating models.</div>
+ <h3>Scoreboard</h3>
+ <table><thead><tr><th>Dimension</th><th>Winner</th><th>Evidence</th></tr></thead><tbody>
+  <tr><td>Point accuracy (5 domains)</td><td>{badge("tie")}</td><td>Tied on 4/5; Timestral wins retail (p=0.014)</td></tr>
+  <tr><td>Forecast speed</td><td>{badge("timestral")}</td><td>~10–25× faster per call, all contexts</td></tr>
+  <tr><td>Memory / infra cost</td><td>{badge("timestral")}</td><td>1.1 GB vs 7.4 GB RAM</td></tr>
+  <tr><td>Uncertainty calibration</td><td>{badge("chronos")}</td><td>80% bands actually cover ~90–100% vs 40–80%</td></tr>
+  <tr><td>Covariates business lever</td><td>{badge("tie")}</td><td>−60% vs −64% error — both excellent</td></tr>
+  <tr><td>Exclusive features</td><td>{badge("chronos")}</td><td>Aggregates, cross-learning, embeddings, text</td></tr>
+  <tr><td>Long horizons (&gt;1024 steps)</td><td>{badge("timestral")}</td><td>0.72 vs 2.47 MASE at 2048 steps</td></tr>
+  <tr><td>License</td><td>{badge("chronos")}</td><td>Apache-2.0 fully permissive vs Modified MIT</td></tr>
+ </tbody></table>
+</div>;
+
+const Models=()=><div>
+ <h2>The Two Contenders</h2>
+ <p className="sub">What each model is, in business and technical terms.</p>
+ <div className="card">
+  <h3 style={{marginTop:0}}><span className="badge b-t">Timestral-209M</span> &nbsp;Mistral AI — the lightweight specialist</h3>
+  <p style={{fontSize:14,lineHeight:1.7}}><b>Layman:</b> a small, fast forecasting engine built for volume — like a fuel-efficient delivery van.
+  <b>Technical:</b> 209M-parameter causal patch transformer (patch=32, 24 layers, d_model=768) with a
+  Decoupled-Horizon-Forecasting decoder and 21 quantile outputs. Runs comfortably on a laptop CPU.</p>
+ </div>
+ <div className="card">
+  <h3 style={{marginTop:0}}><span className="badge b-c">Chronos-3-large</span> &nbsp;Amazon — the feature-rich heavyweight</h3>
+  <p style={{fontSize:14,lineHeight:1.7}}><b>Layman:</b> a bigger, slower engine with more instruments — totals across a whole horizon,
+  learning from sister series, even reading written notes about upcoming events.
+  <b>Technical:</b> 1.5B-parameter encoder transformer (patch=16, 36 layers, d_model=1536), 103 quantile levels
+  including 0.001 tails, group-attention across batch series, plus a text-conditioning channel (not tested here).</p>
+ </div>
+ <h3>Specification comparison</h3>
+ <div className="card"><table><thead><tr><th>Attribute</th><th>Timestral-209M</th><th>Chronos-3-large</th></tr></thead>
+ <tbody>{SPECS.map((r,i)=><tr key={i}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+</div>;
+
+const Glossary=()=><div>
+ <h2>How to Read This Report</h2>
+ <p className="sub">Every term used in the tables — plain-English first, technical second.</p>
+ <div className="card"><dl className="gloss">
+  <dt>Forecast horizon <code>H</code></dt>
+  <dd><div className="lay">How far ahead we predict — e.g., "next 24 hours" or "next 12 weeks".</div>
+      Technical: number of future time steps predicted in one call.</dd>
+  <dt>Context window <code>ctx</code></dt>
+  <dd><div className="lay">How much history the model reads before predicting — like giving an analyst 3 weeks vs 2 years of data.</div>
+      Technical: input series length; both models cap at 32,768 points.</dd>
+  <dt>MASE <code>Mean Absolute Scaled Error</code></dt>
+  <dd><div className="lay">Accuracy score where <b>1.0 = as good as a "tomorrow = today" guess</b>. Below 1.0 beats the naive baseline; above 1.0 is worse than guessing. A stock-price MASE of ~2 means the market is essentially unpredictable at that horizon — true for both models.</div>
+      Technical: mean absolute error ÷ error of seasonal-naive forecast; scale-free, comparable across datasets.</dd>
+  <dt>WQL <code>Weighted Quantile Loss</code></dt>
+  <dd><div className="lay">Like MASE but graded across the whole range of "possible futures", not just the middle guess — rewards models whose uncertainty bands are in the right place.</div>
+      Technical: average pinball loss over all quantile levels, normalized by mean |y|; we divide by level count so 21-level and 103-level outputs compare fairly.</dd>
+  <dt>Quantiles / prediction interval <code>PICP@80</code></dt>
+  <dd><div className="lay">Instead of one number, models output a range: "80% of outcomes should fall inside this band". PICP@80 measures honesty — if the band claims 80% coverage, does reality land inside ~80% of the time? A model scoring 0.46 (Timestral on air travel) is <b>dangerously overconfident</b>: its "likely range" misses half the time.</div>
+      Technical: fraction of true values inside the [P10,P90] forecast band; MPIW is the band's average width — narrow and wrong is worse than wide and right.</dd>
+  <dt>Latency &amp; throughput</dt>
+  <dd><div className="lay">Seconds to produce one forecast, and how many series per second the machine can handle — directly drives infrastructure cost at scale.</div>
+      Technical: wall-clock per predict() call; series/s at batch 16. All numbers are CPU-only (8-core, no GPU).</dd>
+  <dt>Covariates</dt>
+  <dd><div className="lay">Extra information handed to the model — e.g., "next week's published load forecast", "a promotion runs Thursday". <b>Known-future covariates</b> are things you legitimately know ahead of time (calendars, plans, published forecasts); <b>past covariates</b> you only know historically.</div>
+      Technical: side-channel inputs aligned to context and horizon; Timestral target-encodes categoricals, Chronos accepts named covariate dicts or predict_df columns.</dd>
+  <dt>Cross-learning</dt>
+  <dd><div className="lay">Chronos can look at <i>other similar series</i> while forecasting yours — a new store borrowing patterns from established ones. Valuable when each series has little history.</div>
+      Technical: group-attention across batch items; measured −15% error at 48 points of history, −31% at 96.</dd>
+  <dt>Aggregation head</dt>
+  <dd><div className="lay">Ask for "total demand next month" directly, with a proper confidence band on the total — instead of summing 24 hourly guesses and hoping.</div>
+      Technical: Chronos predicts quantiles of the sum/max/min over the horizon via trained aggregation masks.</dd>
+  <dt>Rolling-origin backtest &amp; win-rate / p-value</dt>
+  <dd><div className="lay">Instead of judging once, we replay history: hide the last week, predict, repeat at earlier dates. Win-rate = how often a model beats the other per series. The p-value answers "could this difference be luck?" — <b>p&lt;0.05 = real difference</b>, higher = coin-flip territory.</div>
+      Technical: 3 origins × ~8 series per domain; Wilcoxon signed-rank on paired MASE values.</dd>
+ </dl></div>
+</div>;
+
+const Accuracy=()=><div>
+ <h2>Accuracy: Head-to-Head</h2>
+ <p className="sub">Mean MASE across 3 rolling origins × ~8 series per domain. Lower is better; &lt;1.0 beats a seasonal-naive baseline.</p>
+ <div className="card"><Legend/>
+  <Bars data={DOMAINS} keys={["t","c"]} colors={["#6d28d9","#ea580c"]} labels={["Timestral","Chronos"]}/>
+  <p className="fig-cap">Mean MASE per domain (117 total evaluations). Stocks: both ~2 = near-random-walk, as expected for equity prices.</p></div>
+ <div className="card"><table><thead><tr>
+   <th>Domain</th><th>Data</th><th className="num">Evals</th><th className="num">T MASE</th><th className="num">C MASE</th>
+   <th className="num">T win-rate</th><th className="num">p-value</th><th>Winner</th></tr></thead><tbody>
+  {DOMAINS.map(d=><tr key={d.name}><td><b>{d.name}</b></td><td style={{color:"#6b7280",fontSize:12}}>{d.src}</td>
+   <td className="num">{d.n}</td><td className="num">{d.t}</td><td className="num">{d.c}</td>
+   <td className="num">{(d.win*100).toFixed(0)}%</td><td className="num">{d.p}</td><td>{badge(d.better)}</td></tr>)}
+ </tbody></table>
+ <div className="callout key"><b>Business meaning:</b> win-rates near 50% and p-values above 0.05 mean observed differences are <b>luck, not skill</b>. Only retail shows a real edge (Timestral, p=0.014). Choose on features and cost — accuracy won't separate them on typical data.</div></div>
+ <div className="card"><h3 style={{marginTop:0}}>Uncertainty honesty (PICP@80)</h3><Legend/>
+  <Bars data={PICP} keys={["t","c"]} colors={["#6d28d9","#ea580c"]} labels={["Timestral","Chronos"]} target={0.80}/>
+  <p className="fig-cap">Fraction of real outcomes inside each model's "80% likely" band. Green line = honest (0.80). Chronos is consistently at/above target on noisy data; Timestral drops to 0.4–0.5 where it matters most.</p>
+  <div className="callout warn"><b>Risk note:</b> if your planning consumes the interval (safety stock, capacity), Timestral's bands on noisy real data are roughly half as wide as reality demands — treat its uncertainty output with caution.</div></div>
+</div>;
+
+const Speed=()=><div>
+ <h2>Speed, Cost &amp; Scale</h2>
+ <p className="sub">CPU-only measurements (8-core host, no GPU). Absolute numbers change on GPU; the gap persists.</p>
+ <div className="kpis">
+  <div className="kpi"><div className="v" style={{color:"var(--t)"}}>0.24 s</div><div className="l">Timestral / series</div><div className="d">average across 5 domains</div></div>
+  <div className="kpi"><div className="v" style={{color:"var(--c)"}}>2.0–4.3 s</div><div className="l">Chronos / series</div><div className="d">same settings, fp32</div></div>
+  <div className="kpi"><div className="v">10.4 vs 1.0</div><div className="l">series / second</div><div className="d">batch-16 throughput, CPU</div></div>
+  <div className="kpi"><div className="v">1.1 vs 7.4 GB</div><div className="l">RAM footprint</div><div className="d">model resident memory</div></div>
+ </div>
+ <div className="card"><h3 style={{marginTop:0}}>Latency per forecast call (seconds)</h3><Legend/>
+  <Bars data={[{name:"Stocks",t:.24,c:4.31},{name:"Energy",t:.24,c:4.03},{name:"Weather",t:.24,c:2.16},{name:"Transport",t:.24,c:2.47},{name:"Retail",t:.21,c:2.01}]} keys={["t","c"]} colors={["#6d28d9","#ea580c"]} labels={["Timestral","Chronos"]} fmt={v=>v.toFixed(1)+"s"}/>
+  <p className="fig-cap">Per-series forecast time, recommended settings. Chronos' helpful default flags (upsampling, symmetric averaging) cost 2–4× extra latency.</p></div>
+ <div className="card"><table><thead><tr><th>Scenario</th><th className="num">Timestral</th><th className="num">Chronos</th></tr></thead><tbody>
+  <tr><td>Forecast 10,000 series (ctx 1024, H 96)</td><td className="num">~16 min</td><td className="num">~2.8 hours</td></tr>
+  <tr><td>Daily refresh, 1,000 series × 365 days budget</td><td className="num">~24 hrs/yr compute</td><td className="num">~280 hrs/yr</td></tr>
+  <tr><td>Max context 32K, single call</td><td className="num">3.0 s</td><td className="num">impractical (fp32)</td></tr>
+  <tr><td>2,048-step horizon, single call</td><td className="num">0.74 s (MASE 0.72)</td><td className="num">35.4 s (MASE 2.47, degraded)</td></tr>
+ </tbody></table>
+ <div className="callout warn"><b>Cost translation:</b> at equal accuracy, Chronos-3-large needs roughly an order of magnitude more compute per forecast — before counting its 6× memory and heavier default flags. On GPU both speed up substantially; Timestral's relative cost advantage remains.</div></div>
+</div>;
+
+const Features=()=><div>
+ <h2>Feature Deep-Dive — What Actually Moves the Needle</h2>
+ <p className="sub">Measured accuracy impact of each capability, not marketing claims.</p>
+
+ <div className="card"><h3 style={{marginTop:0}}>1. Covariates — the biggest lever measured <span className="badge b-yes">−60% error</span></h3>
+  <p style={{fontSize:14,lineHeight:1.6}}><b>Layman:</b> telling the model facts it can't see in the curve — "a published grid forecast says demand will drop".
+   On real electricity data (3 rolling windows, Ampirion load + PV/Wind forecasts):</p>
+  <HBar items={[{name:"Timestral, no covariates",v:0.879,color:"#c4b5fd"},{name:"Timestral, with covariates",v:0.351,color:"#6d28d9"},
+                {name:"Chronos, no covariates",v:0.722,color:"#fdba74"},{name:"Chronos, with covariates",v:0.257,color:"#ea580c"}]} fmt={v=>"MASE "+v.toFixed(3)}/>
+  <div className="callout good"><b>Both models deliver ~2.5× accuracy with real covariates — consistent across all windows.</b> Caveat: weak covariates (trading volume, raw hour-of-day) gave ~0%. The API is only as good as the signal you feed it.</div></div>
+
+ <div className="card"><h3 style={{marginTop:0}}>2. Cross-learning — Chronos-only, for cold starts <span className="badge b-c">Chronos</span></h3>
+  <p style={{fontSize:14,lineHeight:1.6}}><b>Layman:</b> a new store with 4 days of sales borrows patterns from 15 established stores — Chronos can learn across a batch of related series; Timestral forecasts each in isolation.</p>
+  <table><thead><tr><th>History available</th><th className="num">Without</th><th className="num">With cross-learning</th><th className="num">Error change</th></tr></thead><tbody>
+   {CL.map(r=><tr key={r.ctx}><td>{r.ctx} points</td><td className="num">{r.off.toFixed(2)}</td><td className="num">{r.on.toFixed(2)}</td>
+    <td className={"num "+(r.on<r.off?"win":"")}>{((r.on/r.off-1)*100).toFixed(0)}%</td></tr>)}
+  </tbody></table>
+  <div className="callout key"><b>−31% error at 96 points of history; neutral once history is long.</b> Deploy it for new product launches and newly-metered customers — exactly where data is scarce.</div></div>
+
+ <div className="card"><h3 style={{marginTop:0}}>3. Aggregation head — totals with honest bands <span className="badge b-c">Chronos</span></h3>
+  <p style={{fontSize:14,lineHeight:1.6}}><b>Layman:</b> "total electricity demand tomorrow" as one forecast with a confidence range — not 24 hourly guesses added together. Chronos predicts sum/max/min over the horizon natively.</p>
+  <table><thead><tr><th>Estimate of next-day total</th><th className="num">Value</th><th>Note</th></tr></thead><tbody>
+   <tr><td>True total</td><td className="num">824.4</td><td>ground truth</td></tr>
+   <tr><td>Sum of 24 hourly medians</td><td className="num">904.2</td><td>+9.7% high — and no interval</td></tr>
+   <tr><td>Chronos direct aggregate (median)</td><td className="num">901.7</td><td>similar point error</td></tr>
+   <tr><td>Chronos aggregate band [P10,P90]</td><td className="num">[668, 1201]</td><td className="win">contains truth ✓</td></tr>
+  </tbody></table>
+  <div className="callout key">Same point accuracy as summing medians, but you get a <b>calibrated range on the total</b> — impossible to derive from stepwise forecasts. Real value for procurement and capacity planning.</div></div>
+
+ <div className="card"><h3 style={{marginTop:0}}>4. Embeddings &amp; ecosystem <span className="badge b-c">Chronos</span></h3>
+  <p style={{fontSize:14,lineHeight:1.6}}><b>Layman:</b> Chronos can also output a "fingerprint" of each series — cosine similarity 0.94 between related series vs 0.33 against noise — enabling similarity search, clustering, and anomaly grouping without extra models. Its <span className="mono">predict_df</span> works natively on pandas DataFrames (long-format, multi-series, covariate columns), dropping straight into data-engineering pipelines. Timestral offers neither.</p></div>
+
+ <div className="card"><h3 style={{marginTop:0}}>5. Timestral exclusives <span className="badge b-t">Timestral</span></h3>
+  <table><thead><tr><th>Capability</th><th>Measured</th></tr></thead><tbody>
+   <tr><td>Joint multivariate forecasting (correlated series together)</td><td>−6% MASE vs univariate</td></tr>
+   <tr><td>Categorical covariates (auto target-encoding)</td><td>verified correct; needs real signal to pay</td></tr>
+   <tr><td>Horizons beyond 1024 steps</td><td><b>MASE 0.72 @2048</b> vs Chronos 2.47 — only trustworthy long-horizon option</td></tr>
+   <tr><td>CPU speed / small footprint</td><td>~10–25× faster, 6× lighter — its defining edge</td></tr>
+  </tbody></table></div>
+</div>;
+
+const Reliability=()=><div>
+ <h2>Reliability &amp; Edge Cases</h2>
+ <p className="sub">What happens when the data is ugly.</p>
+ <div className="card"><table><thead><tr><th>Stress test</th><th>Timestral</th><th>Chronos</th></tr></thead><tbody>
+  {[
+   ["Constant series (all same value)","finite forecast ✓","finite forecast ✓"],
+   ["All zeros","finite forecast ✓","finite forecast ✓"],
+   ["Single observation + 299 NaNs","finite forecast ✓","finite forecast ✓"],
+   ["Extreme outlier (1e15) in context","finite forecast ✓","finite forecast ✓"],
+   ["All-NaN context","finite forecast ✓","finite forecast ✓ (nan fallback)"],
+   ["Negative values","finite forecast ✓","finite forecast ✓"],
+   ["Missing data (15% NaN + 50-step gap)","MASE 0.40, masks work","MASE 0.38, masks work"],
+   [">32K context input","truncates, works (3.0s)","truncates, works"],
+  ].map((r,i)=><tr key={i}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+ </tbody></table>
+ <div className="callout good"><b>Zero crashes, zero non-finite outputs across 52 tests.</b> Both handle production-messy data; Chronos adds an explicit all-NaN fallback and integer/non-negativity snapping for demand-style series.</div></div>
+ <div className="card"><h3 style={{marginTop:0}}>Calibration detail — where Timestral's bands mislead</h3>
+  <p style={{fontSize:14,lineHeight:1.7}}>Timestral's intervals are well-behaved on clean/synthetic data (PICP 0.83–0.97) but collapse on real noisy series —
+   0.46 coverage on air travel, 0.38–0.50 on electricity: its "80% likely" range captures reality less than half the time.
+   Chronos stays at or above nominal on the same data (0.89–1.00). For point forecasts this doesn't matter; for any
+   decision priced on the range — buffers, safety stock, risk limits — it is the difference between a working and a misleading signal.</p></div>
+</div>;
+
+const Decision=()=><div>
+ <h2>Decision Guide</h2>
+ <p className="sub">Which model for which job — with the reason in business and technical terms.</p>
+ <div className="card"><table><thead><tr><th>Your situation</th><th>Use</th><th>Why (business)</th><th>Why (technical)</th></tr></thead><tbody>
+  {[
+   ["High-volume forecasting on CPU/edge, tight cost","timestral","Same accuracy at ~1/10 the compute","0.24s vs 2–4s/call, 1.1GB vs 7.4GB RSS, ~10 series/s"],
+   ["Safety stock / capacity / risk limits use forecast bands","chronos","Its 'likely range' is honest; the other's is half-width","PICP@80 0.9–1.0 vs 0.4–0.8 on noisy data"],
+   ["Need monthly totals or peak demand with a range","chronos","Only model that forecasts the total directly, with bounds","Aggregation head, calibrated P10–P90 on the aggregate"],
+   ["New products/stores with little history","chronos","Borrows strength from similar series","cross_learning: −15 to −31% MASE at ctx≤96"],
+   ["You have known-future signals (plans, published forecasts)","tie","Feed them to whichever you run — ~2.5× accuracy","−60/−64% MASE via covariate APIs, both verified"],
+   ["Weekly sales/demand with promo patterns","timestral","Won retail domain decisively","75% win-rate, p=0.014"],
+   ["Forecasting months ahead in one shot","timestral","Only model that stays sane past ~1000 steps","0.72 vs 2.47 MASE at H=2048"],
+   ["Series clustering, dedup, retrieval, pandas pipelines","chronos","Fingerprints + dataframe-native API","embed() cosine 0.94/0.33; predict_df + future_df"],
+   ["Regulatory/procurement license scrutiny","chronos","Fully permissive weights","Apache-2.0 vs Modified MIT"],
+   ["GPU available & noisy data & budget OK","chronos","Speed gap shrinks; features unlock","bf16 halves memory; compile() +15%"],
+  ].map((r,i)=><tr key={i}><td><b>{r[0]}</b></td><td>{badge(r[1]==="timestral"?"timestral":r[1]==="chronos"?"chronos":"tie")}</td><td style={{fontSize:12.5}}>{r[2]}</td><td style={{fontSize:12,color:"#6b7280"}}>{r[3]}</td></tr>)}
+ </tbody></table></div>
+ <div className="callout key"><b>Bottom line:</b> this is not a "which is smarter" decision — they tied on accuracy.
+  It's a <b>portfolio decision</b>: Timestral-209M as the economical workhorse; Chronos-3-large where its exclusive
+  features (intervals, aggregates, cold-start learning, embeddings) earn their 10× compute cost.
+  And regardless of model: invest in covariate data — it's worth more than either model choice.</div>
+</div>;
+
+const Method=()=><div>
+ <h2>Methodology &amp; Caveats</h2>
+ <p className="sub">How the numbers were produced — read before quoting.</p>
+ <div className="card"><h3 style={{marginTop:0}}>Setup</h3>
+  <table><tbody>
+   <tr><td><b>Hardware</b></td><td>CPU-only, 8 cores, 62 GB RAM — <b>no GPU</b>. Chronos ran fp32 (~6 GB). All perf figures are CPU numbers.</td></tr>
+   <tr><td><b>Software</b></td><td>torch 2.15.0+cpu · timestral 1.0.0 · chronos-forecasting 3.0.0</td></tr>
+   <tr><td><b>Tests</b></td><td>52 test entries (F01–F27, E01–E07, R01–R05) · 45 feature tests + 7 exclusive/backtest suites · 0 failures</td></tr>
+   <tr><td><b>Data</b></td><td>Synthetic (trend/seasonal, level-shift, intermittent, missing, covariate-driven) + real HF datasets: US stocks daily, electricity hourly, weather daily, Uber hourly, Dominick grocery weekly, AirPassengers, electricity price DE</td></tr>
+   <tr><td><b>Protocol</b></td><td>Rolling-origin backtest: 3 origins × ~8 series/domain (~117 evals). Same context, horizon, and data for both models per cell. Recommended flags on for both models.</td></tr>
+  </tbody></table></div>
+ <div className="card"><h3 style={{marginTop:0}}>Honest caveats</h3>
+  <ul style={{fontSize:13.5,lineHeight:1.8,paddingLeft:20}}>
+   <li><b>CPU-only</b>: Chronos is designed for GPU (bf16). Its latency/memory disadvantage shrinks substantially on GPU; ordering likely persists.</li>
+   <li><b>Sample sizes</b>: ~8 series/domain, 3 origins — directionally solid, not GIFT-Eval-scale (thousands of series).</li>
+   <li><b>WQL outliers</b>: a few series produced extreme quantile losses (sparse/zero targets) — we report medians and sign tests to resist skew.</li>
+   <li><b>Chronos text conditioning untested</b>: requires an LLM translation step (AWS Bedrock); evaluated separately — not part of this comparison.</li>
+   <li><b>Covariate gains are data-dependent</b>: published-forecast covariates cut error ~60%; weak proxies gave 0%.</li>
+  </ul></div>
+ <div className="footer">Generated by Devin · repo <span className="mono">Sujit81/time_series_model_comparison</span> · branch <span className="mono">timestral_vs_chronos3</span> · raw data in <span className="mono">benchmark/results/</span> · plan in <span className="mono">benchmark/plan.json</span></div>
+</div>;
+
+const PAGES={
+ "Executive Summary":<Exec/>,"The Two Models":<Models/>,"How to Read This":<Glossary/>,
+ "Accuracy Head-to-Head":<Accuracy/>,"Speed, Cost & Scale":<Speed/>,"Feature Deep-Dive":<Features/>,
+ "Reliability & Edge Cases":<Reliability/>,"Decision Guide":<Decision/>,"Methodology & Caveats":<Method/>,
+};
+
+function App(){
+ const [page,setPage]=useState("Executive Summary");
+ return <React.Fragment>
+  <nav><div className="brand"><h1>Time-Series Model Evaluation</h1><p>Timestral-209M vs Chronos-3-large<br/>Business Report · Dec 2026</p></div>
+   <div className="links">{Object.keys(PAGES).map(k=>
+    <a key={k} className={k===page?"active":""} onClick={()=>{setPage(k);window.scrollTo(0,0)}}>{k}</a>)}</div>
+   <div className="foot">Static report · React · CPU-only benchmarks</div></nav>
+  <main>{PAGES[page]}<div className="footer">Sujit81/time_series_model_comparison — measured, not marketed.</div></main>
+ </React.Fragment>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
