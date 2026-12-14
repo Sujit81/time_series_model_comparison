@@ -63,13 +63,13 @@ def run_timestral(m):
         d = get_dataset("syn_trend_seasonal")
         y = np.tile(d["target"], 10)
         ctx, truth = y[-2048 - 2048:-2048], y[-2048:]
-        with Timer() as t:
-            try:
+        try:
+            with Timer() as t:
                 fc = fore(ctx, 2048)
-                return {"supported": True, "lat_s": round(t.s, 2), "shape": list(fc.quantiles.shape),
-                        "mase": mase(truth, fc.median.ravel(), ctx, 24)}
-            except Exception as e:  # noqa: BLE001
-                return {"supported": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
+            return {"supported": True, "lat_s": round(t.s, 2), "shape": list(fc.quantiles.shape),
+                    "mase": mase(truth, fc.median.ravel(), ctx, 24)}
+        except Exception as e:  # noqa: BLE001
+            return {"supported": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
     rec("F10_horizon_long", f10)
 
     # F22 batch sweep ------------------------------------------------------------------
@@ -137,14 +137,14 @@ def run_chronos(p):
         d = get_dataset("syn_trend_seasonal")
         y = np.tile(d["target"], 10)
         ctx, truth = y[-2048 - 2048:-2048], y[-2048:]
-        with Timer() as t:
-            try:
+        try:
+            with Timer() as t:
                 pr = pred(ctx, 2048)
-                med = pr[0][0, p.quantiles.index(0.5)].numpy()
-                return {"supported": True, "lat_s": round(t.s, 2), "shape": list(pr[0][0].shape),
-                        "mase": mase(truth, med, ctx, 24)}
-            except Exception as e:  # noqa: BLE001
-                return {"supported": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
+            med = pr[0][0, p.quantiles.index(0.5)].numpy()
+            return {"supported": True, "lat_s": round(t.s, 2), "shape": list(pr[0][0].shape),
+                    "mase": mase(truth, med, ctx, 24)}
+        except Exception as e:  # noqa: BLE001
+            return {"supported": False, "error": f"{type(e).__name__}: {str(e)[:150]}"}
     rec("F10_horizon_long", f10)
 
     def f22():
@@ -166,8 +166,7 @@ def run_chronos(p):
         with Timer() as t0:
             base = pred(ctx)
         try:
-            import torch
-            p.model.inner_forecast = torch.compile(p.model.inner_forecast)
+            p.compile()
             with Timer() as tw:  # warmup = compile time
                 pred(ctx)
             with Timer() as t1:

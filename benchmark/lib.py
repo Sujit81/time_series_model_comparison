@@ -239,7 +239,8 @@ def wql(y_true, quantile_preds, levels) -> float:
     """Weighted quantile loss (GIFT-Eval style): 2 * sum pinball / sum |y|."""
     y_true = np.asarray(y_true, float)
     total = sum(pinball(y_true, qp, lv) for qp, lv in zip(quantile_preds, levels))
-    return float(2 * total / (np.abs(y_true).sum() / len(y_true) + 1e-12))
+    # mean over levels so models with different quantile counts are comparable
+    return float(2 * total / len(levels) / (np.abs(y_true).sum() / len(y_true) + 1e-12))
 
 
 def crps_from_quantiles(y_true, quantile_preds, levels) -> float:

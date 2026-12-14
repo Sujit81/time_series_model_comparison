@@ -4,7 +4,7 @@
   "note": "venv created, deps installed, imports verified; weights not yet downloaded",
   "phase": "P3_perf",
   "status": "env_ready",
-  "updated_at": "2026-12-14T06:57:39"
+  "updated_at": "2026-12-14T06:59:49"
  },
  "tests": {
   "F01_load": {
@@ -171,19 +171,19 @@
   },
   "F10_horizon_long": {
    "chronos3_large": {
-    "duration_s": 36.0,
-    "ended_at": "2026-12-14T06:56:44",
+    "duration_s": 35.0,
+    "ended_at": "2026-12-14T06:59:43",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F10_horizon_long/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T06:56:08",
+    "started_at": "2026-12-14T06:59:08",
     "status": "passed"
    },
    "timestral_209m": {
     "duration_s": 1.0,
-    "ended_at": "2026-12-14T06:55:26",
+    "ended_at": "2026-12-14T06:59:06",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F10_horizon_long/timestral_209m/metrics.json",
-    "started_at": "2026-12-14T06:55:25",
+    "started_at": "2026-12-14T06:59:05",
     "status": "passed"
    }
   },
@@ -391,11 +391,11 @@
   },
   "F24_compile": {
    "chronos3_large": {
-    "duration_s": 2.0,
-    "ended_at": "2026-12-14T06:57:39",
+    "duration_s": 6.0,
+    "ended_at": "2026-12-14T06:59:49",
     "error": null,
     "metrics_file": "/home/ubuntu/python/time_series/benchmark/results/F24_compile/chronos3_large/metrics.json",
-    "started_at": "2026-12-14T06:57:37",
+    "started_at": "2026-12-14T06:59:43",
     "status": "passed"
    },
    "timestral_209m": {
