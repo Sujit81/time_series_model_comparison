@@ -1,7 +1,29 @@
 {
- "ran": true,
- "nan_safe": true,
- "mase": 0.6033,
  "missing_pct_ctx": 16.2,
+ "syn": {
+  "nan_safe": true,
+  "mase": 0.6033
+ },
+ "stocks": {
+  "nan_safe": true,
+  "mase": 0.3735
+ },
+ "energy": {
+  "nan_safe": true,
+  "mase": 0.1958
+ },
+ "weather": {
+  "nan_safe": true,
+  "mase": 0.6194
+ },
+ "transport": {
+  "nan_safe": true,
+  "mase": 0.3422
+ },
+ "retail": {
+  "nan_safe": true,
+  "mase": 0.7345
+ },
+ "ran": true,
  "model": "fracast_0"
 }

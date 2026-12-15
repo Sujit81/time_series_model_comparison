@@ -1,7 +1,7 @@
 {
- "univariate_mase": 2.2767,
- "joint_mase": 2.4013,
- "delta": -0.1246,
+ "univariate_mase": 2.34,
+ "joint_mase": 2.4002,
+ "delta": -0.0603,
  "err": null,
  "model": "toto_base"
 }

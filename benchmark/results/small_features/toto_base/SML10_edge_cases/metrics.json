@@ -16,8 +16,8 @@
  "outlier_x100": {
   "finite": true,
   "med_range": [
-   47.7,
-   53.32
+   49.25,
+   52.88
   ]
  },
  "single_step_change": {

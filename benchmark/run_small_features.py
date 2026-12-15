@@ -45,6 +45,22 @@ def _energy(n=6):
     return d["items"][:n], d["season"]
 
 
+_DOMAINS_CACHE = None
+
+
+def _domains(n=6):
+    """all 5 domains -> {dom: (items[:n], season, h, win)} retail uses its h12/win200 protocol"""
+    global _DOMAINS_CACHE
+    if _DOMAINS_CACHE is None:
+        _DOMAINS_CACHE = sm.load_domains()
+    out = {}
+    for dom, d in _DOMAINS_CACHE.items():
+        h = 12 if dom == "retail" else H
+        win = 200 if dom == "retail" else None
+        out[dom] = (d["items"][:n], d["season"], h, win)
+    return out
+
+
 def _median_of(q, levels):
     q = np.asarray(q)
     i = int(np.argmin(np.abs(np.array(levels) - 0.5)))
@@ -67,57 +83,99 @@ def _mase_on(items, seas, fcast, m, ctx_len, h, name=None):
             vals.append(mase(truth, _median_of(q, levels)[-h:], np.nan_to_num(ctx), seas))
         except Exception:
             pass
-    return round(float(np.mean(vals)), 4) if vals else None
+    if not vals:
+        return None
+    # mean + median: near-degenerate series (transport) explode MASE denom —
+    # median is the robust headline, mean stays visible
+    return {"mean": round(float(np.mean(vals)), 4),
+            "med": round(float(np.median(vals)), 4), "n": len(vals)}
 
 
 # ---------------- generic probes ----------------
 
+def _inject_missing(y, pct=0.15, gap=50, seed=3):
+    """same pattern as gen_syn_missing: pct random NaN + one gap block"""
+    rng = np.random.default_rng(seed)
+    y = y.astype(np.float64).copy()
+    y[rng.random(len(y)) < pct] = np.nan
+    mid = len(y) // 2
+    y[mid:mid + gap] = np.nan
+    return y
+
+
 def t_missing(m, fcast, name):
+    # synthetic fixture first (same as F07's syn_missing)
     d = gen_syn_missing()
     y = d["target"]
     ctx, truth = y[-CTX - H:-H], y[-H:]
+    out = {"missing_pct_ctx": round(float(np.isnan(ctx).mean() * 100), 1)}
     try:
         q, levels = fcast(m, ctx.astype(np.float64), H)
         med = _median_of(q, levels)[-H:]
-        return {"ran": True, "nan_safe": bool(np.isfinite(med).all()),
-                "mase": round(mase(np.nan_to_num(truth), np.nan_to_num(med),
-                                   np.nan_to_num(ctx), 24), 4),
-                "missing_pct_ctx": round(float(np.isnan(ctx).mean() * 100), 1)}
+        out["syn"] = {"nan_safe": bool(np.isfinite(med).all()),
+                      "mase": round(mase(np.nan_to_num(truth), np.nan_to_num(med),
+                                         np.nan_to_num(ctx), 24), 4)}
     except Exception as e:
-        return {"ran": False, "err": f"{type(e).__name__}: {str(e)[:80]}"}
+        out["syn"] = {"err": f"{type(e).__name__}: {str(e)[:60]}"}
+    # then real domains with NaN injected into the context
+    for dom, (items, seas, h, win) in _domains(3).items():
+        vals, finite = [], True
+        for y0 in items:
+            cl = (win or CTX)
+            if len(y0) < cl + h:
+                continue
+            ctx_i, truth_i = _inject_missing(y0[-cl - h:-h]), y0[-h:]
+            if name in FIXED_CTX and len(ctx_i) < CTX:
+                ctx_i = np.pad(ctx_i, (CTX - len(ctx_i), 0), constant_values=np.nan_to_num(ctx_i)[0])
+            try:
+                q, levels = fcast(m, ctx_i.astype(np.float64), h)
+                med = _median_of(q, levels)[-h:]
+                finite = finite and bool(np.isfinite(np.asarray(med)).all())
+                vals.append(mase(np.nan_to_num(truth_i), np.nan_to_num(med),
+                                 np.nan_to_num(ctx_i), seas))
+            except Exception as e:
+                out[dom] = {"err": f"{type(e).__name__}: {str(e)[:60]}"}
+                break
+        else:
+            out[dom] = {"nan_safe": finite,
+                        "mase": round(float(np.mean(vals)), 4) if vals else None}
+    out["ran"] = True
+    return out
 
 
 def t_ctx_sweep(m, fcast, name):
-    items, seas = _energy()
     out = {}
-    for cl in (128, 256, 1024):
-        cap = MAX_CTX.get(name)
-        if cap and cl > cap:
-            out[f"ctx{cl}"] = "n/a (model max %d)" % cap
-            continue
-        v = _mase_on(items, seas, fcast, m, cl, H, name)
-        out[f"ctx{cl}"] = v
+    for dom, (items, seas, h, _w) in _domains(4).items():
+        row = {}
+        for cl in (128, 256, 1024):
+            cap = MAX_CTX.get(name)
+            if cap and cl > cap:
+                row[f"ctx{cl}"] = "n/a"
+                continue
+            row[f"ctx{cl}"] = _mase_on(items, seas, fcast, m, cl, h, name)
+        out[dom] = row
     out["ctx512_ref"] = "see SML01 metrics"
     return out
 
 
 def t_horizon(m, fcast, name):
-    items, seas = _energy()
     out = {}
-    for h in (48, 96):
-        cap = MAX_H.get(name)
-        if cap and h > cap:
-            out[f"h{h}"] = f"n/a (model max {cap})"
-            continue
-        fc_use = fcast
-        if name == "moirai2_small":  # prediction_length is constructor-baked; rebuild
-            from uni2ts.model.moirai2 import Moirai2Forecast
-            fm = Moirai2Forecast(prediction_length=h, target_dim=1, feat_dynamic_real_dim=0,
-                                 past_feat_dynamic_real_dim=0, context_length=CTX, module=m.module)
-            def fc_use(_m, ctx, _h, fm=fm):
-                return sm._moirai_forecast(fm, ctx, _h)
-        v = _mase_on(items, seas, fc_use, m, CTX, h, name)
-        out[f"h{h}"] = v
+    for dom, (items, seas, _h, _w) in _domains(4).items():
+        row = {}
+        for h in (48, 96):
+            cap = MAX_H.get(name)
+            if cap and h > cap:
+                row[f"h{h}"] = "n/a"
+                continue
+            fc_use = fcast
+            if name == "moirai2_small":  # prediction_length is constructor-baked; rebuild
+                from uni2ts.model.moirai2 import Moirai2Forecast
+                fm = Moirai2Forecast(prediction_length=h, target_dim=1, feat_dynamic_real_dim=0,
+                                     past_feat_dynamic_real_dim=0, context_length=CTX, module=m.module)
+                def fc_use(_m, ctx, _h, fm=fm):
+                    return sm._moirai_forecast(fm, ctx, _h)
+            row[f"h{h}"] = _mase_on(items, seas, fc_use, m, CTX, h, name)
+        out[dom] = row
     return out
 
 

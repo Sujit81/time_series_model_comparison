@@ -1,5 +1,23 @@
 {
- "ran": false,
- "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of distribution Chi2() ",
+ "missing_pct_ctx": 16.2,
+ "syn": {
+  "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of "
+ },
+ "stocks": {
+  "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of "
+ },
+ "energy": {
+  "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of "
+ },
+ "weather": {
+  "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of "
+ },
+ "transport": {
+  "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of "
+ },
+ "retail": {
+  "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 256, 24)) of "
+ },
+ "ran": true,
  "model": "toto_base"
 }

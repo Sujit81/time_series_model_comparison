@@ -1,7 +1,29 @@
 {
- "ran": true,
- "nan_safe": true,
- "mase": 0.6397,
  "missing_pct_ctx": 16.2,
+ "syn": {
+  "nan_safe": true,
+  "mase": 0.6397
+ },
+ "stocks": {
+  "nan_safe": true,
+  "mase": 0.2447
+ },
+ "energy": {
+  "nan_safe": true,
+  "mase": 0.1845
+ },
+ "weather": {
+  "nan_safe": true,
+  "mase": 0.6167
+ },
+ "transport": {
+  "nan_safe": true,
+  "mase": 0.3294
+ },
+ "retail": {
+  "nan_safe": true,
+  "mase": 0.3943
+ },
+ "ran": true,
  "model": "flowstate_r1"
 }

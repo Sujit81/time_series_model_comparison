@@ -167,9 +167,9 @@ Every capability probe that can apply, run on all 13 models
 
 | capability | result |
 |---|---|
-| Missing data (16% NaN + 50-step gap) | 10/13 NaN-safe (MASE 0.58–0.64). **✗ toto** crashes (`Chi2` dist param bug). **~ nanoforecast / timessm-2.5m / ttm-r2** emit non-finite bands (MASE 1.46). |
-| Context sweep (energy, 128→1024) | **ctx=256 wins for most** (0.44–0.58) — hourly energy doesn't need 512. Fixed-ctx models collapse on padded short ctx: nanoforecast 6.65, fracast 2.82, ttm 3.84 at ctx128. Toto degrades at short ctx too (1.98). |
-| Long horizon (h=48/96) | All degrade gracefully ~5–10% — except hard caps: **bolt h≤64, nanoforecast h≤48** (baked). |
+| Missing data (16% NaN + 50-step gap, **all 5 domains**) | 10/13 NaN-safe **on every domain** (median-MASE 0.15–0.73). **✗ toto** crashes in all 5 (`Chi2` dist param bug). **~ nanoforecast / timessm-2.5m / ttm-r2** emit NaN bands on NaN input everywhere — masked output collapses to a zero-forecast (identical degenerate MASE across the three). |
+| Context sweep (**all 5 domains**, 128→1024) | **ctx=256 wins on energy + weather + retail for nearly every model** — the "less context is enough" finding is cross-domain, not energy-specific. **Transport prefers 1024** (0.24–0.33 vs 0.40–0.57); **stocks is model-dependent** (bolt/flowstate/timessm-2.5m best at 128; bolt-mini/t5m/toto/timessm-10m at 1024; c3tiny/moirai/hirondel at 256). Fixed-ctx models collapse on padded short ctx **in every domain** (fracast ≤7.3, nanoforecast ≤8.4, ttm ≤8.4 at ctx128). Retail items are shorter than 1024+12 — that cell is n/a for all. |
+| Long horizon (h=48/96, **all 5 domains**) | All degrade gracefully ~5–10% — except hard caps: **bolt h≤64, nanoforecast h≤48** (baked). |
 | Quantile monotonicity | ✓ all 12 quantile models — zero violations (t5m emits 21 levels, c3tiny 103, rest 9/5). |
 | Edge cases (constant/spike/outlier/step) | ✓ all finite; constant → flat forecast, spike → ~0, outlier absorbed. |
 | Dtype flex | ✓ all accept f32/f64/int/list — except **c3tiny rejects a raw python list**. |
