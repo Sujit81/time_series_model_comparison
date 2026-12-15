@@ -1,0 +1,58 @@
+--- TXA01: already passed, skipping
+--- TXA02: already passed, skipping
+--- TXA03: already passed, skipping
+--- TXA04: already passed, skipping
+--- TXA05: already passed, skipping
+=== TXA06
+Loading weights:   0%|          | 0/784 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 92/784 [00:00<00:00, 906.68it/s]Loading weights:  23%|██▎       | 183/784 [00:00<00:00, 729.18it/s]Loading weights:  33%|███▎      | 259/784 [00:00<00:00, 722.02it/s]Loading weights:  43%|████▎     | 334/784 [00:00<00:00, 726.97it/s]Loading weights:  53%|█████▎    | 413/784 [00:00<00:00, 727.35it/s]Loading weights:  62%|██████▏   | 489/784 [00:00<00:00, 722.14it/s]Loading weights:  73%|███████▎  | 571/784 [00:00<00:00, 746.26it/s]Loading weights:  82%|████████▏ | 646/784 [00:00<00:00, 727.31it/s]Loading weights:  92%|█████████▏| 719/784 [00:00<00:00, 714.20it/s]Loading weights: 100%|██████████| 784/784 [00:01<00:00, 736.45it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<00:41,  7.37it/s]Loading weights:  53%|█████▎    | 165/310 [00:00<00:00, 835.43it/s]Loading weights:  85%|████████▌ | 264/310 [00:00<00:00, 886.46it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 810.81it/s]
+    PASS amplitude 1.2x baseline
+--- TXA07: already passed, skipping
+=== TXA08
+    PASS band 2.3x inside episode
+=== TXA09
+    PASS band ratio varies 2.13..2.52 over the window
+--- TXA10: already passed, skipping
+--- TXA11: already passed, skipping
+--- TXA12: already passed, skipping
+--- TXA13: already passed, skipping
+=== TXA14
+    PASS dip + floor + burst all active
+--- TXA15: already passed, skipping
+=== TXB01
+    PASS no statements -> identical; foreign item rejected
+--- TXB02: already passed, skipping
+--- TXB03: already passed, skipping
+--- TXB04: already passed, skipping
+--- TXB05: already passed, skipping
+=== TXB06
+    PASS empty statements -> forecast drift <0.1
+=== TXC01
+    PASS AAL: MASE 2.190 -> 2.076
+=== TXC02
+    PASS 6 items: MAE gain -2.139, WQL gain -0.0045
+=== TXC03
+    PASS 6 items: MAE gain -0.007, WQL gain 0.0046
+=== TXC04
+    PASS 6 items: MAE gain -1.475, WQL gain -0.9755
+=== TXC05
+    PASS 6 items: MAE gain 0.474, WQL gain 4699498525.3907
+=== TXC06
+    PASS MASE 0.636 -> 0.430
+=== TXC07
+    PASS MASE 0.647 -> 1.156
+--- TXD01: already passed, skipping
+--- TXD02: already passed, skipping
+--- TXD03: already passed, skipping
+--- TXD04: already passed, skipping
+--- TXD05: already passed, skipping
+--- TXD06: already passed, skipping
+--- TXD07: already passed, skipping
+--- TXE01: already passed, skipping
+--- TXE02: already passed, skipping
+=== TXE03
+    FAIL AssertionError: A 42.85 B 0.205
+--- TXE04: already passed, skipping
+--- TXE05: already passed, skipping
+--- TXE06: already passed, skipping
+--- TXE07: already passed, skipping
