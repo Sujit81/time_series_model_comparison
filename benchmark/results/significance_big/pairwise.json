@@ -1,0 +1,489 @@
+{
+ "B": 20000,
+ "method": "stratified paired bootstrap, pooled mean MASE diff, aligned items only",
+ "models": [
+  "chronos3_tiny",
+  "chronos_bolt_mini",
+  "chronos_bolt_tiny",
+  "flowstate_r1",
+  "fracast_0",
+  "hirondel_7m",
+  "moirai2_small",
+  "nanoforecast_v05",
+  "timessm_10m",
+  "timessm_2_5m",
+  "timestral_5m",
+  "toto_base",
+  "ttm_r2"
+ ],
+ "pairs": {
+  "chronos3_tiny vs chronos_bolt_mini": {
+   "delta": -0.0293,
+   "P_a_lt_b": 0.9514,
+   "p_two_sided": 0.0973,
+   "n_items": 234
+  },
+  "chronos3_tiny vs chronos_bolt_tiny": {
+   "delta": -0.0353,
+   "P_a_lt_b": 0.9916,
+   "p_two_sided": 0.0168,
+   "n_items": 234
+  },
+  "chronos3_tiny vs flowstate_r1": {
+   "delta": -0.0451,
+   "P_a_lt_b": 0.9916,
+   "p_two_sided": 0.0167,
+   "n_items": 234
+  },
+  "chronos3_tiny vs fracast_0": {
+   "delta": -0.0538,
+   "P_a_lt_b": 0.9994,
+   "p_two_sided": 0.0011,
+   "n_items": 234
+  },
+  "chronos3_tiny vs hirondel_7m": {
+   "delta": -0.0184,
+   "P_a_lt_b": 0.9566,
+   "p_two_sided": 0.0868,
+   "n_items": 234
+  },
+  "chronos3_tiny vs moirai2_small": {
+   "delta": -0.0021,
+   "P_a_lt_b": 0.5764,
+   "p_two_sided": 0.8473,
+   "n_items": 234
+  },
+  "chronos3_tiny vs nanoforecast_v05": {
+   "delta": -0.9454,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos3_tiny vs timessm_10m": {
+   "delta": -0.0283,
+   "P_a_lt_b": 0.985,
+   "p_two_sided": 0.03,
+   "n_items": 234
+  },
+  "chronos3_tiny vs timessm_2_5m": {
+   "delta": -0.0877,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos3_tiny vs timestral_5m": {
+   "delta": 0.0314,
+   "P_a_lt_b": 0.001,
+   "p_two_sided": 0.0019,
+   "n_items": 234
+  },
+  "chronos3_tiny vs toto_base": {
+   "delta": -0.2299,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos3_tiny vs ttm_r2": {
+   "delta": -0.1955,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs chronos_bolt_tiny": {
+   "delta": -0.006,
+   "P_a_lt_b": 0.7663,
+   "p_two_sided": 0.4674,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs flowstate_r1": {
+   "delta": -0.0158,
+   "P_a_lt_b": 0.7445,
+   "p_two_sided": 0.511,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs fracast_0": {
+   "delta": -0.0245,
+   "P_a_lt_b": 0.856,
+   "p_two_sided": 0.288,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs hirondel_7m": {
+   "delta": 0.0109,
+   "P_a_lt_b": 0.2966,
+   "p_two_sided": 0.5932,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs moirai2_small": {
+   "delta": 0.0272,
+   "P_a_lt_b": 0.0606,
+   "p_two_sided": 0.1212,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs nanoforecast_v05": {
+   "delta": -0.9161,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs timessm_10m": {
+   "delta": 0.001,
+   "P_a_lt_b": 0.4678,
+   "p_two_sided": 0.9357,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs timessm_2_5m": {
+   "delta": -0.0584,
+   "P_a_lt_b": 0.9672,
+   "p_two_sided": 0.0656,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs timestral_5m": {
+   "delta": 0.0607,
+   "P_a_lt_b": 0.0001,
+   "p_two_sided": 0.0002,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs toto_base": {
+   "delta": -0.2006,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_mini vs ttm_r2": {
+   "delta": -0.1662,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs flowstate_r1": {
+   "delta": -0.0098,
+   "P_a_lt_b": 0.655,
+   "p_two_sided": 0.69,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs fracast_0": {
+   "delta": -0.0185,
+   "P_a_lt_b": 0.8106,
+   "p_two_sided": 0.3788,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs hirondel_7m": {
+   "delta": 0.017,
+   "P_a_lt_b": 0.1802,
+   "p_two_sided": 0.3604,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs moirai2_small": {
+   "delta": 0.0332,
+   "P_a_lt_b": 0.0195,
+   "p_two_sided": 0.039,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs nanoforecast_v05": {
+   "delta": -0.91,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs timessm_10m": {
+   "delta": 0.007,
+   "P_a_lt_b": 0.357,
+   "p_two_sided": 0.7141,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs timessm_2_5m": {
+   "delta": -0.0524,
+   "P_a_lt_b": 0.958,
+   "p_two_sided": 0.084,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs timestral_5m": {
+   "delta": 0.0668,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs toto_base": {
+   "delta": -0.1946,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "chronos_bolt_tiny vs ttm_r2": {
+   "delta": -0.1602,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "flowstate_r1 vs fracast_0": {
+   "delta": -0.0087,
+   "P_a_lt_b": 0.6956,
+   "p_two_sided": 0.6087,
+   "n_items": 234
+  },
+  "flowstate_r1 vs hirondel_7m": {
+   "delta": 0.0267,
+   "P_a_lt_b": 0.0774,
+   "p_two_sided": 0.1549,
+   "n_items": 234
+  },
+  "flowstate_r1 vs moirai2_small": {
+   "delta": 0.043,
+   "P_a_lt_b": 0.0254,
+   "p_two_sided": 0.0508,
+   "n_items": 234
+  },
+  "flowstate_r1 vs nanoforecast_v05": {
+   "delta": -0.9003,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "flowstate_r1 vs timessm_10m": {
+   "delta": 0.0168,
+   "P_a_lt_b": 0.1859,
+   "p_two_sided": 0.3718,
+   "n_items": 234
+  },
+  "flowstate_r1 vs timessm_2_5m": {
+   "delta": -0.0426,
+   "P_a_lt_b": 0.939,
+   "p_two_sided": 0.1219,
+   "n_items": 234
+  },
+  "flowstate_r1 vs timestral_5m": {
+   "delta": 0.0765,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "flowstate_r1 vs toto_base": {
+   "delta": -0.1848,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "flowstate_r1 vs ttm_r2": {
+   "delta": -0.1504,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "fracast_0 vs hirondel_7m": {
+   "delta": 0.0354,
+   "P_a_lt_b": 0.0122,
+   "p_two_sided": 0.0243,
+   "n_items": 234
+  },
+  "fracast_0 vs moirai2_small": {
+   "delta": 0.0517,
+   "P_a_lt_b": 0.0064,
+   "p_two_sided": 0.0129,
+   "n_items": 234
+  },
+  "fracast_0 vs nanoforecast_v05": {
+   "delta": -0.8916,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "fracast_0 vs timessm_10m": {
+   "delta": 0.0255,
+   "P_a_lt_b": 0.0662,
+   "p_two_sided": 0.1325,
+   "n_items": 234
+  },
+  "fracast_0 vs timessm_2_5m": {
+   "delta": -0.0339,
+   "P_a_lt_b": 0.906,
+   "p_two_sided": 0.188,
+   "n_items": 234
+  },
+  "fracast_0 vs timestral_5m": {
+   "delta": 0.0852,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "fracast_0 vs toto_base": {
+   "delta": -0.1761,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "fracast_0 vs ttm_r2": {
+   "delta": -0.1417,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "hirondel_7m vs moirai2_small": {
+   "delta": 0.0162,
+   "P_a_lt_b": 0.1082,
+   "p_two_sided": 0.2165,
+   "n_items": 234
+  },
+  "hirondel_7m vs nanoforecast_v05": {
+   "delta": -0.927,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "hirondel_7m vs timessm_10m": {
+   "delta": -0.0099,
+   "P_a_lt_b": 0.788,
+   "p_two_sided": 0.4239,
+   "n_items": 234
+  },
+  "hirondel_7m vs timessm_2_5m": {
+   "delta": -0.0694,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0001,
+   "n_items": 234
+  },
+  "hirondel_7m vs timestral_5m": {
+   "delta": 0.0498,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "hirondel_7m vs toto_base": {
+   "delta": -0.2115,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "hirondel_7m vs ttm_r2": {
+   "delta": -0.1771,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "moirai2_small vs nanoforecast_v05": {
+   "delta": -0.9432,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "moirai2_small vs timessm_10m": {
+   "delta": -0.0262,
+   "P_a_lt_b": 0.9463,
+   "p_two_sided": 0.1074,
+   "n_items": 234
+  },
+  "moirai2_small vs timessm_2_5m": {
+   "delta": -0.0856,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0001,
+   "n_items": 234
+  },
+  "moirai2_small vs timestral_5m": {
+   "delta": 0.0336,
+   "P_a_lt_b": 0.0024,
+   "p_two_sided": 0.0049,
+   "n_items": 234
+  },
+  "moirai2_small vs toto_base": {
+   "delta": -0.2278,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "moirai2_small vs ttm_r2": {
+   "delta": -0.1934,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "nanoforecast_v05 vs timessm_10m": {
+   "delta": 0.9171,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "nanoforecast_v05 vs timessm_2_5m": {
+   "delta": 0.8576,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "nanoforecast_v05 vs timestral_5m": {
+   "delta": 0.9768,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "nanoforecast_v05 vs toto_base": {
+   "delta": 0.7155,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "nanoforecast_v05 vs ttm_r2": {
+   "delta": 0.7499,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "timessm_10m vs timessm_2_5m": {
+   "delta": -0.0594,
+   "P_a_lt_b": 0.9977,
+   "p_two_sided": 0.0046,
+   "n_items": 234
+  },
+  "timessm_10m vs timestral_5m": {
+   "delta": 0.0597,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "timessm_10m vs toto_base": {
+   "delta": -0.2016,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "timessm_10m vs ttm_r2": {
+   "delta": -0.1672,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "timessm_2_5m vs timestral_5m": {
+   "delta": 0.1192,
+   "P_a_lt_b": 0.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "timessm_2_5m vs toto_base": {
+   "delta": -0.1422,
+   "P_a_lt_b": 0.9999,
+   "p_two_sided": 0.0002,
+   "n_items": 234
+  },
+  "timessm_2_5m vs ttm_r2": {
+   "delta": -0.1078,
+   "P_a_lt_b": 0.999,
+   "p_two_sided": 0.002,
+   "n_items": 234
+  },
+  "timestral_5m vs toto_base": {
+   "delta": -0.2613,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "timestral_5m vs ttm_r2": {
+   "delta": -0.2269,
+   "P_a_lt_b": 1.0,
+   "p_two_sided": 0.0,
+   "n_items": 234
+  },
+  "toto_base vs ttm_r2": {
+   "delta": 0.0344,
+   "P_a_lt_b": 0.169,
+   "p_two_sided": 0.3379,
+   "n_items": 234
+  }
+ }
+}

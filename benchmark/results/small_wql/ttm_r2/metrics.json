@@ -1,0 +1,31 @@
+{
+ "stocks": {
+  "n": 0,
+  "wql_med": null,
+  "wql_mean": null
+ },
+ "energy": {
+  "n": 0,
+  "wql_med": null,
+  "wql_mean": null
+ },
+ "weather": {
+  "n": 0,
+  "wql_med": null,
+  "wql_mean": null
+ },
+ "transport": {
+  "n": 0,
+  "wql_med": null,
+  "wql_mean": null
+ },
+ "retail": {
+  "n": 0,
+  "wql_med": null,
+  "wql_mean": null
+ },
+ "meta": {
+  "model": "ttm_r2",
+  "protocol": "SML01 last-window; wql=mean-over-levels pinball"
+ }
+}

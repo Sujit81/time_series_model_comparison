@@ -18,7 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).parent / "results" / "significance"
+import os
+ROOT = Path(__file__).parent / "results" / os.environ.get("SIGNIF_DIR", "significance")
 DOMS = ["stocks", "energy", "weather", "transport", "retail"]
 B = 20_000
 

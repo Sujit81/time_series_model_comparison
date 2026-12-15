@@ -1,0 +1,9 @@
+{
+ "embed_dim": 384,
+ "shape": [
+  8,
+  384
+ ],
+ "ms_per_window": 25.0,
+ "params": null
+}

@@ -1,0 +1,17 @@
+{
+ "energy": {
+  "chronos3_tiny": 0.8,
+  "stats": 0.6667,
+  "pos_rate": 0.062
+ },
+ "transport": {
+  "chronos3_tiny": 0.7436,
+  "stats": 0.5385,
+  "pos_rate": 0.188
+ },
+ "stocks": {
+  "chronos3_tiny": 0.2727,
+  "stats": 1.0,
+  "pos_rate": 0.083
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "stocks": {
+  "n": 12,
+  "wql_med": 0.0499,
+  "wql_mean": 0.0813
+ },
+ "energy": {
+  "n": 16,
+  "wql_med": 0.0773,
+  "wql_mean": 0.1057
+ },
+ "weather": {
+  "n": 16,
+  "wql_med": 1.0479,
+  "wql_mean": 2.1976
+ },
+ "transport": {
+  "n": 16,
+  "wql_med": 0.697,
+  "wql_mean": 590236694.6109
+ },
+ "retail": {
+  "n": 16,
+  "wql_med": 84538062434.166,
+  "wql_mean": 1122410110201.5774
+ },
+ "meta": {
+  "model": "fracast_0",
+  "protocol": "SML01 last-window; wql=mean-over-levels pinball"
+ }
+}

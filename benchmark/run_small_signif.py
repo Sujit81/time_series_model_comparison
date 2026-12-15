@@ -26,7 +26,8 @@ _spec = importlib.util.spec_from_file_location("run_small", Path(__file__).paren
 sm = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(sm)
 from lib import mase  # noqa: E402
 
-ROOT = Path(__file__).parent / "results" / "significance"
+import os
+ROOT = Path(__file__).parent / "results" / os.environ.get("SIGNIF_DIR", "significance")
 
 
 def capture(name):

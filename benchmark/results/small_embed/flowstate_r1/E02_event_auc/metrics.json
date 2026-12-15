@@ -1,0 +1,17 @@
+{
+ "energy": {
+  "flowstate_r1": 0.2,
+  "stats": 0.6667,
+  "pos_rate": 0.062
+ },
+ "transport": {
+  "flowstate_r1": 0.8974,
+  "stats": 0.5385,
+  "pos_rate": 0.188
+ },
+ "stocks": {
+  "flowstate_r1": 0.9091,
+  "stats": 1.0,
+  "pos_rate": 0.083
+ }
+}

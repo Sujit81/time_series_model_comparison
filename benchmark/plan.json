@@ -888,6 +888,30 @@
    "status": "done",
    "command": "benchmark/analyze_signif.py",
    "evidence": "results/significance/pairwise.json"
+  },
+  {
+   "id": "SML20",
+   "name": "Forecaster embeddings vs dedicated encoders (Saturn protocol)",
+   "suite": "small",
+   "status": "in_progress",
+   "command": "benchmark/run_small_embed.py",
+   "evidence": "results/small_embed/<model>/<probe>/"
+  },
+  {
+   "id": "SML21",
+   "name": "Larger-item significance refresh",
+   "suite": "small",
+   "status": "pending",
+   "command": "benchmark/run_small_signif.py + analyze_signif.py",
+   "evidence": "results/significance/"
+  },
+  {
+   "id": "SML22",
+   "name": "WQL for the small wave",
+   "suite": "small",
+   "status": "pending",
+   "command": "benchmark/run_small_wql.py",
+   "evidence": "results/small_wql/"
   }
  ],
  "execution": {
@@ -902,9 +926,10 @@
    "P7_encoders": "SAT01-06 + TS01-05 (done)",
    "P8_small_models": "SML01 domain suite, 3 venvs (done)",
    "P9_firmup": "SML02/SML03/SML04/SML18-19 + capability matrix SML06-17 (done)",
-   "P10_report_coherence": "HTML report look&feel coherence pass: nav sections+reorder, brand/scope, exec small-wave KPI, stale numbers, card order, report map (done)"
+   "P10_report_coherence": "HTML report look&feel coherence pass: nav sections+reorder, brand/scope, exec small-wave KPI, stale numbers, card order, report map (done)",
+   "P11_depth": "SML20 forecaster-embeddings vs encoders, SML21 larger-item bootstrap, SML22 WQL for small wave (in progress) (done)"
   },
-  "run_order": "P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9 -> P10",
+  "run_order": "P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9 -> P10 -> P11",
   "results_layout": "benchmark/results/{test_id}/{model_key}/metrics.json + raw.jsonl",
   "artifacts": "benchmark/data/ (generated+cached series), benchmark/report/report.md"
  },
@@ -965,5 +990,5 @@
   "NO GPU: skip peak_vram (report null); note CPU-only caveat in every perf table",
   "both: NaN in context = missing; all-NaN rows: timestral errors? -> record actual behavior in F23"
  ],
- "version": "2.4"
+ "version": "2.5"
 }

@@ -1,0 +1,17 @@
+{
+ "energy": {
+  "ttm_r2": 0.3333,
+  "stats": 0.6667,
+  "pos_rate": 0.062
+ },
+ "transport": {
+  "ttm_r2": 0.6154,
+  "stats": 0.5385,
+  "pos_rate": 0.188
+ },
+ "stocks": {
+  "ttm_r2": 0.5455,
+  "stats": 1.0,
+  "pos_rate": 0.083
+ }
+}

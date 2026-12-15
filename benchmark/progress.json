@@ -3019,7 +3019,35 @@
     "R10 build+splice+verify+push": "done"
    },
    "notes": "nav sections+reorder, landscape brand, exec small-wave KPI, page rename, smallpage card order, glossary report-map, methodology counts, decision small rows, cross-links \u2014 browser-verified"
+  },
+  "SML20": {
+   "status": "done",
+   "ttm_r2": {
+    "status": "done",
+    "metrics_file": "results/small_embed/ttm_r2/",
+    "notes": "E01 value-probe behind dedicated encoders; E02 carries event signal (c3tiny beats stats floor on energy+transport, flowstate strong on transport)"
+   },
+   "flowstate_r1": {
+    "status": "done",
+    "metrics_file": "results/small_embed/flowstate_r1/",
+    "notes": "E01 value-probe behind dedicated encoders; E02 carries event signal (c3tiny beats stats floor on energy+transport, flowstate strong on transport)"
+   },
+   "chronos3_tiny": {
+    "status": "done",
+    "metrics_file": "results/small_embed/chronos3_tiny/",
+    "notes": "E01 value-probe behind dedicated encoders; E02 carries event signal (c3tiny beats stats floor on energy+transport, flowstate strong on transport)"
+   }
+  },
+  "SML21": {
+   "status": "done",
+   "metrics_file": "results/significance_big/pairwise.json",
+   "notes": "n=234 items (was 76): t5m now significant over ALL 12 rivals (p<=0.005); earlier moirai tie was small-sample. Tier2: moirai~c3tiny (p=0.85)"
+  },
+  "SML22": {
+   "status": "done",
+   "metrics_file": "results/small_wql/",
+   "notes": "median WQL: t5m best on 4/5 domains (stocks 0.035, energy 0.062, weather 0.878, transport 0.557); c3tiny 2nd; retail degenerate ~1e10 for all; ttm n/a (point-only)"
   }
  },
- "updated_at": "2026-12-15T03:32:39Z"
+ "updated_at": "2026-12-15T06:50:52Z"
 }

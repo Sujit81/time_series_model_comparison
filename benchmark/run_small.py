@@ -12,6 +12,7 @@ PICP@80 (0.1/0.9 quantiles), latency -> save_metrics("small_models", model, ...)
 """
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -22,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lib import Timer, mase, picp, save_metrics
 
 ROOT = Path(__file__).parent
-CACHE = ROOT / "results" / "domains_cache.npz"
+CACHE = ROOT / "results" / os.environ.get("DOM_CACHE", "domains_cache.npz")
 CTX, H = 512, 24
 
 

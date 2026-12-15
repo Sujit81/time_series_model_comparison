@@ -75,18 +75,23 @@ cannot load — only Toto-Open-Base-1.0 (151M) runs, and it loses to Timestral-5
 which is 29× smaller. PatchTST-FM-r1 is excluded on size (258M — bigger than the
 reference).
 
-## Is the ranking real? — paired bootstrap (SML18–19)
+## Is the ranking real? — paired bootstrap (SML18–19, refreshed at n=234)
 
-Per-item MASE vectors (`run_small_signif.py` → `results/significance/*.npz`), stratified
-paired bootstrap, B=20,000 (`analyze_signif.py` → `pairwise.json`):
+Per-item MASE vectors (`run_small_signif.py` → `results/significance*/`), stratified
+paired bootstrap, B=20,000 (`analyze_signif.py` → `pairwise.json`). The initial n=76
+run was re-captured on ~3× the items (`domains_cache_big.npz`: 42–48/domain) —
+`results/significance_big/`:
 
-- **Timestral-5M's lead is statistically real** — significant over 11/12 rivals
-  (p≤0.037). The exception is **moirai-2.0-r-small** (p=0.19 — tied).
-- **c3tiny ≈ bolt pair** (p=0.18–0.46); the mid-pack {c3tiny, bolt×2, flowstate,
-  hirondel, timessm×2, fracast} is mutually indistinguishable at n=76 items.
-- **moirai > both bolts** (p=0.006/0.016).
-- Bottom: toto ≈ ttm (p=0.40); **nanoforecast definitively worst** (p<0.0001 vs all).
-- Honest ordering is tiered: **{t5m, moirai, c3tiny} > mid-pack > {toto, ttm} > nanoforecast**.
+- **Timestral-5M is the clear champion at n=234** — significant over **all 12 rivals**
+  (p≤0.005). The earlier moirai "tie" (p=0.19 at n=76) was small-sample ambiguity;
+  at n=234 t5m beats moirai at p=0.0049.
+- **Tier 2: moirai ≈ c3tiny** (p=0.85). c3tiny separates from the mid-pack below it —
+  significantly better than bolt_tiny (0.017), flowstate (0.017), timessm_10m (0.030),
+  fracast (0.001), timessm_2_5m (<0.001). moirai > bolt_tiny (0.039).
+- **Tier 3 mid-pack** {bolt_mini, bolt_tiny, flowstate, hirondel, timessm_10m, fracast}
+  — internally muddy; timessm_2_5m sits at the lower edge.
+- Bottom: toto ≈ ttm (p=0.34); **nanoforecast definitively worst** (p<0.0001 vs all).
+- Honest ordering: **t5m > {moirai, c3tiny} > mid-pack > {toto, ttm} > nanoforecast**.
 
 ## Rolling-origin confirmation (SML02 — 3 origins/item, R01 protocol)
 
@@ -200,6 +205,30 @@ uni-taskers: forecast only, mostly univariate, point or 9-quantile output.
 Covariate/multivariate support exists in a few (hirondel, moirai, ttm, toto)
 but measured lift on our fixtures is nil-to-negative — the capability is
 wired but not trained into an advantage.
+
+## Forecaster embeddings vs dedicated encoders (SML20 — Saturn protocol)
+
+Three forecasters expose embedding handles — ttm-r2 (1536-d), flowstate-r1 (512-d),
+chronos-3-tiny (384-d, mean-pooled). Same frozen-embedding probes as Saturn/TSPulse
+(`run_small_embed.py` → `results/small_embed/`):
+
+- **Value-probe loses to the dedicated encoders by a wide margin** — rmse_norm on
+  weather: saturn 0.58 / tspulse 0.83 vs ttm 1.21, flowstate 1.26, c3tiny 1.38.
+  Forecaster embeddings are tuned for their own decode head, not value fidelity.
+- **But they carry real event signal** — E02 AUC vs stats floor: **c3tiny 0.80
+  (energy) / 0.74 (transport) beats the stats floor** (0.67/0.54); flowstate 0.90
+  on transport; ttm 0.62 on transport. Dedicated encoders still stronger overall
+  (Saturn 0.91 stocks), but forecaster embeddings are usable for event screening.
+- Verdict: **the "third category" keeps its probe niche; forecaster embeddings
+  are a free byproduct worth using for event flags, not value reconstruction.**
+
+## WQL for the small wave (SML22)
+
+Median WQL (`run_small_wql.py` → `results/small_wql/`): **t5m best on 4/5 domains**
+(stocks 0.035, energy 0.062, weather 0.878, transport 0.557); c3tiny second.
+Retail median degenerate ~1e9–2e11 for every model (dominick's near-zero scales
+break normalization — same caveat as the flagship suite). ttm-r2 n/a (point-only,
+no quantile head).
 
 ## TSPulse-r1 — the second encoder (Saturn protocol)
 

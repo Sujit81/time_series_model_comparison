@@ -1,0 +1,37 @@
+{
+ "stocks": {
+  "probe_mase": 7.0184,
+  "probe_mase_med": 5.4315,
+  "rmse_norm": 1.4475,
+  "n_items": 12,
+  "n_degenerate_mase": 0
+ },
+ "energy": {
+  "probe_mase": 3.2869,
+  "probe_mase_med": 2.8694,
+  "rmse_norm": 1.7335,
+  "n_items": 16,
+  "n_degenerate_mase": 0
+ },
+ "weather": {
+  "probe_mase": 1.4667,
+  "probe_mase_med": 1.3029,
+  "rmse_norm": 1.3778,
+  "n_items": 16,
+  "n_degenerate_mase": 0
+ },
+ "transport": {
+  "probe_mase": 2.8632,
+  "probe_mase_med": 1.9037,
+  "rmse_norm": 1.4739,
+  "n_items": 16,
+  "n_degenerate_mase": 0
+ },
+ "retail": {
+  "probe_mase": 1.1544,
+  "probe_mase_med": 1.0105,
+  "rmse_norm": 1.316,
+  "n_items": 16,
+  "n_degenerate_mase": 0
+ }
+}
