@@ -1,0 +1,7 @@
+{
+ "ran": true,
+ "nan_safe": false,
+ "mase": 1.4648,
+ "missing_pct_ctx": 16.2,
+ "model": "timessm_2_5m"
+}

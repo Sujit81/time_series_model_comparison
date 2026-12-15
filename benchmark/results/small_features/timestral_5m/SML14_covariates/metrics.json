@@ -1,0 +1,7 @@
+{
+ "baseline_mase": 0.2891,
+ "with_cov_mase": 0.2742,
+ "delta": 0.0149,
+ "err": null,
+ "model": "timestral_5m"
+}

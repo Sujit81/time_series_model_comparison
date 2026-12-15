@@ -1,0 +1,7 @@
+{
+ "ctx128": 0.8068,
+ "ctx256": 0.5801,
+ "ctx1024": 0.9103,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "chronos_bolt_tiny"
+}

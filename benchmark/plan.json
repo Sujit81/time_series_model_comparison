@@ -1,10 +1,10 @@
 {
  "meta": {
   "name": "timestral_vs_chronos3_benchmark",
-  "version": "2.1",
+  "version": "2.2",
   "created": "2026-12-14",
   "branch": "timestral_vs_chronos3",
-  "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos. Extended Dec 14: + text-conditioning LLM suite, + encoder category (Saturn-1M, TSPulse-r1), + 13-model small-forecaster suite (wave-2: moirai-2.0, chronos-bolt \u00d72, hirondel, ttm-r2, flowstate, timessm-2.5m).",
+  "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos. Extended Dec 14: + text-conditioning LLM suite, + encoder category (Saturn-1M, TSPulse-r1), + 13-model small-forecaster suite (wave-2: moirai-2.0, chronos-bolt \u00d72, hirondel, ttm-r2, flowstate, timessm-2.5m). Extended Dec 14 pm: full capability-matrix suite (SML06-17) \u2014 same-depth feature battery across all small forecasters.",
   "scope_out": [
    "Fine-tuning (unsupported by all models here)",
    "GPU measurements (CPU-only host)"
@@ -787,6 +787,90 @@
    "models": "7 wave-2 forecasters",
    "category": "perf",
    "feature": "RSS + series/s for wave-2 models",
+   "status": "done"
+  },
+  {
+   "id": "SML06_missing",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "NaN + gap-block context \u2014 native handling vs crash",
+   "status": "done"
+  },
+  {
+   "id": "SML07_ctx_sweep",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "ctx 128/256/512/1024 MASE curve on energy",
+   "status": "done"
+  },
+  {
+   "id": "SML08_horizon",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "h=48/96 degradation vs h=24 baseline (per-model caps noted)",
+   "status": "done"
+  },
+  {
+   "id": "SML09_quantile_order",
+   "models": "12 quantile models",
+   "category": "capability",
+   "feature": "monotonicity violations across levels",
+   "status": "done"
+  },
+  {
+   "id": "SML10_edge_cases",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "constant/zeros/spike/outlier contexts \u2014 sane output",
+   "status": "done"
+  },
+  {
+   "id": "SML11_dtype_flex",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "float32/float64/int/list context acceptance",
+   "status": "done"
+  },
+  {
+   "id": "SML12_maxctx",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "beyond-max context: truncate vs error",
+   "status": "done"
+  },
+  {
+   "id": "SML13_batch_api",
+   "models": "all 13",
+   "category": "capability",
+   "feature": "(B,T) batch acceptance + agreement with per-item",
+   "status": "done"
+  },
+  {
+   "id": "SML14_covariates",
+   "models": "t5m,c3tiny,hirondel,moirai2",
+   "category": "capability",
+   "feature": "past/known covariate lift on syn_multivariate",
+   "status": "done"
+  },
+  {
+   "id": "SML15_multivariate",
+   "models": "t5m,c3tiny,ttm,moirai2,toto,hirondel",
+   "category": "capability",
+   "feature": "joint (V=3) forecast MASE vs univariate",
+   "status": "done"
+  },
+  {
+   "id": "SML16_embed",
+   "models": "ttm,flowstate,moirai2,t5m,c3tiny",
+   "category": "capability",
+   "feature": "hidden-state output availability + shape",
+   "status": "done"
+  },
+  {
+   "id": "SML17_flags",
+   "models": "t5m,c3tiny,hirondel",
+   "category": "capability",
+   "feature": "clip_nonneg/snap_int/sym_avg where present",
    "status": "done"
   }
  ],

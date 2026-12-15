@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "IndexError: index 4 is out of bounds for axis 0 with size 3",
+ "model": "fracast_0"
+}

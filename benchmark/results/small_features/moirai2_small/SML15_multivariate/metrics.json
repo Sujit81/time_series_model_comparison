@@ -1,0 +1,7 @@
+{
+ "univariate_mase": 0.4316,
+ "joint_mase": null,
+ "delta": null,
+ "err": "ValueError: operands could not be broadcast together with shapes (24,) (24,3) ",
+ "model": "moirai2_small"
+}

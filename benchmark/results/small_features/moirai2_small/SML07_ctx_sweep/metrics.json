@@ -1,0 +1,7 @@
+{
+ "ctx128": 0.804,
+ "ctx256": 0.5424,
+ "ctx1024": 0.8971,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "moirai2_small"
+}

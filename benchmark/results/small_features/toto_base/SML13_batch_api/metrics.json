@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "ValueError: Unsupported number of dimensions: 4",
+ "model": "toto_base"
+}

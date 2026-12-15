@@ -1,0 +1,7 @@
+{
+ "ctx128": 3.8417,
+ "ctx256": 1.2003,
+ "ctx1024": "n/a (model max 512)",
+ "ctx512_ref": "see SML01 metrics",
+ "model": "ttm_r2"
+}

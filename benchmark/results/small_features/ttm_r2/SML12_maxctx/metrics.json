@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": 512,
+ "ran": true,
+ "finite": true,
+ "model": "ttm_r2"
+}

@@ -1,0 +1,31 @@
+{
+ "constant": {
+  "finite": true,
+  "med_range": [
+   5.0,
+   5.0
+  ]
+ },
+ "zeros_spike": {
+  "finite": true,
+  "med_range": [
+   -0.08,
+   0.02
+  ]
+ },
+ "outlier_x100": {
+  "finite": true,
+  "med_range": [
+   17.44,
+   70.63
+  ]
+ },
+ "single_step_change": {
+  "finite": true,
+  "med_range": [
+   59.01,
+   59.8
+  ]
+ },
+ "model": "flowstate_r1"
+}

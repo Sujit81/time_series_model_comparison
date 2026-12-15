@@ -1,0 +1,7 @@
+{
+ "baseline_mase": 0.4316,
+ "with_cov_mase": 0.7376,
+ "delta": -0.306,
+ "err": null,
+ "model": "moirai2_small"
+}

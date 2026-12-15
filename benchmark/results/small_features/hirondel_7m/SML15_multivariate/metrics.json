@@ -1,0 +1,7 @@
+{
+ "univariate_mase": 0.2151,
+ "joint_mase": 0.947,
+ "delta": -0.7319,
+ "err": null,
+ "model": "hirondel_7m"
+}

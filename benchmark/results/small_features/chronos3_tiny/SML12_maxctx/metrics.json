@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": null,
+ "ran": true,
+ "finite": true,
+ "model": "chronos3_tiny"
+}

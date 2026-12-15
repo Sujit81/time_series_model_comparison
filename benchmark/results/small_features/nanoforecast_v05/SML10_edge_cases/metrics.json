@@ -1,0 +1,31 @@
+{
+ "constant": {
+  "finite": true,
+  "med_range": [
+   5.0,
+   5.01
+  ]
+ },
+ "zeros_spike": {
+  "finite": true,
+  "med_range": [
+   0.03,
+   0.24
+  ]
+ },
+ "outlier_x100": {
+  "finite": true,
+  "med_range": [
+   50.12,
+   88.31
+  ]
+ },
+ "single_step_change": {
+  "finite": true,
+  "med_range": [
+   41.26,
+   51.11
+  ]
+ },
+ "model": "nanoforecast_v05"
+}

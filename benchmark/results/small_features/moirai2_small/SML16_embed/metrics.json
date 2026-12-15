@@ -1,0 +1,4 @@
+{
+ "skipped": "embedding is module-internal; no stable public handle",
+ "model": "moirai2_small"
+}

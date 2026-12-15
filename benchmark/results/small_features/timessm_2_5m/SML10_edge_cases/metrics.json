@@ -1,0 +1,31 @@
+{
+ "constant": {
+  "finite": true,
+  "med_range": [
+   5.0,
+   5.0
+  ]
+ },
+ "zeros_spike": {
+  "finite": true,
+  "med_range": [
+   -0.0,
+   -0.0
+  ]
+ },
+ "outlier_x100": {
+  "finite": true,
+  "med_range": [
+   50.05,
+   59.22
+  ]
+ },
+ "single_step_change": {
+  "finite": true,
+  "med_range": [
+   57.99,
+   60.77
+  ]
+ },
+ "model": "timessm_2_5m"
+}

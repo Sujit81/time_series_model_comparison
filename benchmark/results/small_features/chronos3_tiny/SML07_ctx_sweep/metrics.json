@@ -1,0 +1,7 @@
+{
+ "ctx128": 0.765,
+ "ctx256": 0.4406,
+ "ctx1024": 0.7893,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "chronos3_tiny"
+}

@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": 4096,
+ "ran": true,
+ "finite": true,
+ "model": "toto_base"
+}

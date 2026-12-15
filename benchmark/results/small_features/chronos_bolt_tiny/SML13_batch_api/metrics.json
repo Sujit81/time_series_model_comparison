@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "AssertionError: ",
+ "model": "chronos_bolt_tiny"
+}

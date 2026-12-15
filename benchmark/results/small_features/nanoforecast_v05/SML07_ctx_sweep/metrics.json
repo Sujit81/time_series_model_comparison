@@ -1,0 +1,7 @@
+{
+ "ctx128": 6.6471,
+ "ctx256": 2.4663,
+ "ctx1024": "n/a (model max 512)",
+ "ctx512_ref": "see SML01 metrics",
+ "model": "nanoforecast_v05"
+}

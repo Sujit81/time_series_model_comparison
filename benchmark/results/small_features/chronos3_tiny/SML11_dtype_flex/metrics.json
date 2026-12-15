@@ -1,0 +1,16 @@
+{
+ "float64": {
+  "ok": true
+ },
+ "float32": {
+  "ok": true
+ },
+ "int32": {
+  "ok": true
+ },
+ "py_list": {
+  "ok": false,
+  "err": "AttributeError: 'list' object has no attribute 'astype'"
+ },
+ "model": "chronos3_tiny"
+}

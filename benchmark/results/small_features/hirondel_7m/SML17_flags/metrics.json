@@ -1,0 +1,15 @@
+{
+ "clip_nonneg_True": {
+  "min_med": 6.215
+ },
+ "clip_nonneg_False": {
+  "min_med": 6.215
+ },
+ "flip": {
+  "median_shape": [
+   1,
+   24
+  ]
+ },
+ "model": "hirondel_7m"
+}

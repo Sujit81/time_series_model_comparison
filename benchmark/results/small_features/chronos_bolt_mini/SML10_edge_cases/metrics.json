@@ -1,0 +1,31 @@
+{
+ "constant": {
+  "finite": true,
+  "med_range": [
+   5.0,
+   5.0
+  ]
+ },
+ "zeros_spike": {
+  "finite": true,
+  "med_range": [
+   0.01,
+   0.04
+  ]
+ },
+ "outlier_x100": {
+  "finite": true,
+  "med_range": [
+   56.43,
+   67.21
+  ]
+ },
+ "single_step_change": {
+  "finite": true,
+  "med_range": [
+   59.06,
+   59.53
+  ]
+ },
+ "model": "chronos_bolt_mini"
+}

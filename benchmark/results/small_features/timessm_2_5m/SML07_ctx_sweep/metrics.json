@@ -1,0 +1,7 @@
+{
+ "ctx128": 0.8832,
+ "ctx256": 0.5275,
+ "ctx1024": 0.8587,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "timessm_2_5m"
+}

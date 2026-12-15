@@ -1,0 +1,7 @@
+{
+ "ctx128": 0.8169,
+ "ctx256": 0.4616,
+ "ctx1024": 0.8489,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "hirondel_7m"
+}

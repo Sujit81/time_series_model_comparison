@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "ValueError: operands could not be broadcast together with remapped shape",
+ "model": "ttm_r2"
+}

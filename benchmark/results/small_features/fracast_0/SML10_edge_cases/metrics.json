@@ -1,0 +1,31 @@
+{
+ "constant": {
+  "finite": true,
+  "med_range": [
+   5.0,
+   5.0
+  ]
+ },
+ "zeros_spike": {
+  "finite": true,
+  "med_range": [
+   -0.0,
+   0.15
+  ]
+ },
+ "outlier_x100": {
+  "finite": true,
+  "med_range": [
+   55.82,
+   137.66
+  ]
+ },
+ "single_step_change": {
+  "finite": true,
+  "med_range": [
+   59.83,
+   60.01
+  ]
+ },
+ "model": "fracast_0"
+}

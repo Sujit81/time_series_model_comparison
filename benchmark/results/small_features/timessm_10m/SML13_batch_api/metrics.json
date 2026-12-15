@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "ValueError: too many values to unpack (expected 2)",
+ "model": "timessm_10m"
+}

@@ -1,0 +1,7 @@
+{
+ "ran": true,
+ "nan_safe": true,
+ "mase": 0.5781,
+ "missing_pct_ctx": 16.2,
+ "model": "timestral_5m"
+}

@@ -1,0 +1,11 @@
+{
+ "embed_shape": [
+  1,
+  34,
+  384
+ ],
+ "loc_shape": [
+  1
+ ],
+ "model": "chronos3_tiny"
+}

@@ -1,0 +1,7 @@
+{
+ "ctx128": 1.9752,
+ "ctx256": 1.4834,
+ "ctx1024": 1.7995,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "toto_base"
+}

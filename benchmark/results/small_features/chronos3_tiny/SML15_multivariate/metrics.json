@@ -1,0 +1,7 @@
+{
+ "univariate_mase": 0.2014,
+ "joint_mase": 1.0445,
+ "delta": -0.8431,
+ "err": null,
+ "model": "chronos3_tiny"
+}

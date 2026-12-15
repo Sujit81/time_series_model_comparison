@@ -1,0 +1,7 @@
+{
+ "ctx128": 0.7645,
+ "ctx256": 0.4676,
+ "ctx1024": 0.8775,
+ "ctx512_ref": "see SML01 metrics",
+ "model": "flowstate_r1"
+}

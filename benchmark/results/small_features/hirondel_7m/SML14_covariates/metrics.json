@@ -1,0 +1,8 @@
+{
+ "baseline_mase": 0.2151,
+ "with_cov_mase": 0.2151,
+ "delta": 0.0,
+ "err": null,
+ "note": "gate mode \u2014 covariate did not beat plain forecast by >=2%, output identical to univariate",
+ "model": "hirondel_7m"
+}

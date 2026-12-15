@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": 1024,
+ "ran": true,
+ "finite": true,
+ "model": "timessm_10m"
+}

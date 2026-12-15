@@ -1,0 +1,5 @@
+{
+ "ran": false,
+ "err": "ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of distribution Chi2() ",
+ "model": "toto_base"
+}

@@ -1,0 +1,9 @@
+{
+ "batch_in_ok": true,
+ "out_shape": [
+  21,
+  24
+ ],
+ "item0_agrees": true,
+ "model": "timestral_5m"
+}

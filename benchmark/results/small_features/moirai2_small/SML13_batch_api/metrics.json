@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "GluonTSDataError: Array 'target' has bad shape - expected 1 dimensions, got 2.",
+ "model": "moirai2_small"
+}

@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "ValueError: Expected 3-d tensor with shape (n_series, n_variates, histor",
+ "model": "chronos3_tiny"
+}

@@ -1,0 +1,10 @@
+{
+ "embed_shape": [
+  1,
+  1,
+  8,
+  192
+ ],
+ "dtype": "torch.float32",
+ "model": "ttm_r2"
+}

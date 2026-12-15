@@ -1,0 +1,9 @@
+{
+ "batch_in_ok": true,
+ "out_shape": [
+  9,
+  24
+ ],
+ "item0_agrees": true,
+ "model": "hirondel_7m"
+}

@@ -1,0 +1,23 @@
+{
+ "snap_int": {
+  "mase": 0.4079,
+  "min_med": 7.0
+ },
+ "clip_nonneg": {
+  "mase": 0.4079,
+  "min_med": 7.0
+ },
+ "sym_avg": {
+  "mase": 0.4079,
+  "min_med": 7.0
+ },
+ "trend_diff": {
+  "mase": 0.4079,
+  "min_med": 7.0
+ },
+ "upsample": {
+  "mase": 0.4079,
+  "min_med": 7.0
+ },
+ "model": "chronos3_tiny"
+}

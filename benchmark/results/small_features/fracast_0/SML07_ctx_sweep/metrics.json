@@ -1,0 +1,7 @@
+{
+ "ctx128": 2.8174,
+ "ctx256": 1.1615,
+ "ctx1024": "n/a (model max 512)",
+ "ctx512_ref": "see SML01 metrics",
+ "model": "fracast_0"
+}

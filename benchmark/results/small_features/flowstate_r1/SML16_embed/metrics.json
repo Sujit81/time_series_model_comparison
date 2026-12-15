@@ -1,0 +1,9 @@
+{
+ "embed_shape": [
+  1,
+  1,
+  512
+ ],
+ "dtype": "torch.float32",
+ "model": "flowstate_r1"
+}

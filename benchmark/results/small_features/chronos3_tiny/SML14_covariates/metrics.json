@@ -1,0 +1,7 @@
+{
+ "baseline_mase": 0.2014,
+ "with_cov_mase": 0.1552,
+ "delta": 0.0462,
+ "err": null,
+ "model": "chronos3_tiny"
+}

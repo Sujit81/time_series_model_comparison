@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": 512,
+ "ran": false,
+ "err": "ValueError: Context length 1536 does not match model context_length 512.",
+ "model": "nanoforecast_v05"
+}

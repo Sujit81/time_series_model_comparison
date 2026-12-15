@@ -1,0 +1,31 @@
+{
+ "constant": {
+  "finite": true,
+  "med_range": [
+   5.0,
+   5.0
+  ]
+ },
+ "zeros_spike": {
+  "finite": true,
+  "med_range": [
+   -0.0,
+   0.01
+  ]
+ },
+ "outlier_x100": {
+  "finite": true,
+  "med_range": [
+   47.7,
+   53.32
+  ]
+ },
+ "single_step_change": {
+  "finite": true,
+  "med_range": [
+   59.95,
+   59.99
+  ]
+ },
+ "model": "toto_base"
+}

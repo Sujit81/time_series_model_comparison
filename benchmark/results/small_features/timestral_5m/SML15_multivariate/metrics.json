@@ -1,0 +1,7 @@
+{
+ "univariate_mase": 0.2891,
+ "joint_mase": 1.1247,
+ "delta": -0.8355,
+ "err": null,
+ "model": "timestral_5m"
+}

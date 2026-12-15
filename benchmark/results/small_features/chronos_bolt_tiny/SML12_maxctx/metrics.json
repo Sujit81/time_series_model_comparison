@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": 2048,
+ "ran": true,
+ "finite": true,
+ "model": "chronos_bolt_tiny"
+}

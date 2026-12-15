@@ -1,0 +1,7 @@
+{
+ "fed": 1536,
+ "model_max": 32768,
+ "ran": true,
+ "finite": true,
+ "model": "timestral_5m"
+}

@@ -1,0 +1,15 @@
+{
+ "float64": {
+  "ok": true
+ },
+ "float32": {
+  "ok": true
+ },
+ "int32": {
+  "ok": true
+ },
+ "py_list": {
+  "ok": true
+ },
+ "model": "chronos_bolt_mini"
+}

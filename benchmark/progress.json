@@ -1857,7 +1857,1018 @@
     "metrics_file": "benchmark/results/SML04_rss_throughput/timessm_2_5m/metrics.json",
     "notes": "rss_working=9MB; 1.1 ser/s; 0.8794s/item"
    }
+  },
+  "SML06_missing": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.5781, \"missing_pct_ctx\": 16.2, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.5765, \"missing_pct_ctx\": 16.2, \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.6009, \"missing_pct_ctx\": 16.2, \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.616, \"missing_pct_ctx\": 16.2, \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.6338, \"missing_pct_ctx\": 16.2, \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.6008, \"missing_pct_ctx\": 16.2, \"model\": \"hirondel_7m\"}"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": false, \"mase\": 1.4648, \"missing_pct_ctx\": 16.2, \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.6397, \"missing_pct_ctx\": 16.2, \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.6223, \"missing_pct_ctx\": 16.2, \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": false, \"mase\": 1.4648, \"missing_pct_ctx\": 16.2, \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": true, \"mase\": 0.6033, \"missing_pct_ctx\": 16.2, \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML06_missing/metrics.json",
+    "notes": "{\"ran\": true, \"nan_safe\": false, \"mase\": 1.4648, \"missing_pct_ctx\": 16.2, \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML06_missing/metrics.json",
+    "notes": "{\"ran\": false, \"err\": \"ValueError: Expected parameter df (Tensor of shape (10, 1, 512, 24)) of distribution Chi2() \", \"model\": \"toto_base\"}"
+   }
+  },
+  "SML07_ctx_sweep": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.8068, \"ctx256\": 0.5562, \"ctx1024\": 0.7103, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.765, \"ctx256\": 0.4406, \"ctx1024\": 0.7893, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.8068, \"ctx256\": 0.5801, \"ctx1024\": 0.9103, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.8431, \"ctx256\": 0.5619, \"ctx1024\": 0.877, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.804, \"ctx256\": 0.5424, \"ctx1024\": 0.8971, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.8169, \"ctx256\": 0.4616, \"ctx1024\": 0.8489, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"hirondel_7m\"}"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 3.8417, \"ctx256\": 1.2003, \"ctx1024\": \"n/a (model max 512)\", \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.7645, \"ctx256\": 0.4676, \"ctx1024\": 0.8775, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.9538, \"ctx256\": 0.5031, \"ctx1024\": 0.8692, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 0.8832, \"ctx256\": 0.5275, \"ctx1024\": 0.8587, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 2.8174, \"ctx256\": 1.1615, \"ctx1024\": \"n/a (model max 512)\", \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 6.6471, \"ctx256\": 2.4663, \"ctx1024\": \"n/a (model max 512)\", \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML07_ctx_sweep/metrics.json",
+    "notes": "{\"ctx128\": 1.9752, \"ctx256\": 1.4834, \"ctx1024\": 1.7995, \"ctx512_ref\": \"see SML01 metrics\", \"model\": \"toto_base\"}"
+   }
+  },
+  "SML08_horizon": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.5957, \"h96\": 0.6411, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6326, \"h96\": 0.6177, \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.689, \"h96\": \"n/a (model max 64)\", \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6939, \"h96\": \"n/a (model max 64)\", \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.7456, \"h96\": 0.7291, \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6173, \"h96\": 0.6113, \"model\": \"hirondel_7m\"}"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.7776, \"h96\": 0.7716, \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6453, \"h96\": 0.6798, \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6469, \"h96\": 0.6507, \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6522, \"h96\": 0.6849, \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 0.6791, \"h96\": 0.7264, \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 1.7687, \"h96\": \"n/a (model max 48)\", \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML08_horizon/metrics.json",
+    "notes": "{\"h48\": 1.7325, \"h96\": 1.7353, \"model\": \"toto_base\"}"
+   }
+  },
+  "SML09_quantile_order": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 21, \"violations\": 0, \"mono_ok\": true, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 103, \"violations\": 0, \"mono_ok\": true, \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"hirondel_7m\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 5, \"violations\": 0, \"mono_ok\": true, \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML09_quantile_order/metrics.json",
+    "notes": "{\"levels\": 9, \"violations\": 0, \"mono_ok\": true, \"model\": \"toto_base\"}"
+   },
+   "ttm_r2": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   }
+  },
+  "SML10_edge_cases": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [0.0, 0.0]}, \"outlier_x100\": {\"finite\": true, \"med_range\": "
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [0.0, 0.0]}, \"outlier_x100\": {\"finite\": true, \"med_range\": "
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.0, 0.05]}, \"outlier_x100\": {\"finite\": true, \"med_range\""
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [0.01, 0.04]}, \"outlier_x100\": {\"finite\": true, \"med_range\""
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.0, 0.01]}, \"outlier_x100\": {\"finite\": true, \"med_range\""
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [0.0, 0.0]}, \"outlier_x100\": {\"finite\": true, \"med_range\": "
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.15, 0.79]}, \"outlier_x100\": {\"finite\": true, \"med_range"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.08, 0.02]}, \"outlier_x100\": {\"finite\": true, \"med_range"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.01, 0.01]}, \"outlier_x100\": {\"finite\": true, \"med_range"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.0, -0.0]}, \"outlier_x100\": {\"finite\": true, \"med_range\""
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.0, 0.15]}, \"outlier_x100\": {\"finite\": true, \"med_range\""
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.01]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [0.03, 0.24]}, \"outlier_x100\": {\"finite\": true, \"med_range"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML10_edge_cases/metrics.json",
+    "notes": "{\"constant\": {\"finite\": true, \"med_range\": [5.0, 5.0]}, \"zeros_spike\": {\"finite\": true, \"med_range\": [-0.0, 0.01]}, \"outlier_x100\": {\"finite\": true, \"med_range\""
+   }
+  },
+  "SML11_dtype_flex": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": false, \"err\": \"AttributeError: 'list' object has no attribute 'astyp"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"hirondel_7m\"}"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML11_dtype_flex/metrics.json",
+    "notes": "{\"float64\": {\"ok\": true}, \"float32\": {\"ok\": true}, \"int32\": {\"ok\": true}, \"py_list\": {\"ok\": true}, \"model\": \"toto_base\"}"
+   }
+  },
+  "SML12_maxctx": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 32768, \"ran\": true, \"finite\": true, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": null, \"ran\": true, \"finite\": true, \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 2048, \"ran\": true, \"finite\": true, \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 2048, \"ran\": true, \"finite\": true, \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 4000, \"ran\": true, \"finite\": true, \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 1024, \"ran\": true, \"finite\": true, \"model\": \"hirondel_7m\"}"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 512, \"ran\": true, \"finite\": true, \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 2048, \"ran\": true, \"finite\": true, \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 1024, \"ran\": true, \"finite\": true, \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 1024, \"ran\": true, \"finite\": true, \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 512, \"ran\": true, \"finite\": true, \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 512, \"ran\": false, \"err\": \"ValueError: Context length 1536 does not match model context_length 512.\", \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML12_maxctx/metrics.json",
+    "notes": "{\"fed\": 1536, \"model_max\": 4096, \"ran\": true, \"finite\": true, \"model\": \"toto_base\"}"
+   }
+  },
+  "SML13_batch_api": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": true, \"out_shape\": [21, 24], \"item0_agrees\": true, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"ValueError: Expected 3-d tensor with shape (n_series, n_variates, histor\", \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_tiny/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"AssertionError: \", \"model\": \"chronos_bolt_tiny\"}"
+   },
+   "chronos_bolt_mini": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos_bolt_mini/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"AssertionError: \", \"model\": \"chronos_bolt_mini\"}"
+   },
+   "moirai2_small": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"GluonTSDataError: Array 'target' has bad shape - expected 1 dimensions, got 2.\", \"model\": \"moirai2_small\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": true, \"out_shape\": [9, 24], \"item0_agrees\": true, \"model\": \"hirondel_7m\"}"
+   },
+   "ttm_r2": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"ValueError: operands could not be broadcast together with remapped shape\", \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"ValueError: `past_values` must have 3 dimensions of shape `(sequence_len\", \"model\": \"flowstate_r1\"}"
+   },
+   "timessm_10m": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_10m/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"ValueError: too many values to unpack (expected 2)\", \"model\": \"timessm_10m\"}"
+   },
+   "timessm_2_5m": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timessm_2_5m/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"RuntimeError: mat1 and mat2 shapes cannot be multiplied (3x512 and 1x192)\", \"model\": \"timessm_2_5m\"}"
+   },
+   "fracast_0": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/fracast_0/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"IndexError: index 4 is out of bounds for axis 0 with size 3\", \"model\": \"fracast_0\"}"
+   },
+   "nanoforecast_v05": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/nanoforecast_v05/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"ValueError: operands could not be broadcast together with shapes (15,) (\", \"model\": \"nanoforecast_v05\"}"
+   },
+   "toto_base": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML13_batch_api/metrics.json",
+    "notes": "{\"batch_in_ok\": false, \"err\": \"ValueError: Unsupported number of dimensions: 4\", \"model\": \"toto_base\"}"
+   }
+  },
+  "SML14_covariates": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML14_covariates/metrics.json",
+    "notes": "{\"baseline_mase\": 0.2891, \"with_cov_mase\": 0.2742, \"delta\": 0.0149, \"err\": null, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML14_covariates/metrics.json",
+    "notes": "{\"baseline_mase\": 0.2014, \"with_cov_mase\": 0.1552, \"delta\": 0.0462, \"err\": null, \"model\": \"chronos3_tiny\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML14_covariates/metrics.json",
+    "notes": "{\"baseline_mase\": 0.2151, \"with_cov_mase\": 0.2151, \"delta\": 0.0, \"err\": null, \"note\": \"gate mode \\u2014 covariate did not beat plain forecast by >=2%, output id"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML14_covariates/metrics.json",
+    "notes": "{\"baseline_mase\": 0.4316, \"with_cov_mase\": 0.7376, \"delta\": -0.306, \"err\": null, \"model\": \"moirai2_small\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "chronos_bolt_mini": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "ttm_r2": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "flowstate_r1": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_10m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_2_5m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "fracast_0": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "nanoforecast_v05": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "toto_base": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   }
+  },
+  "SML15_multivariate": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML15_multivariate/metrics.json",
+    "notes": "{\"univariate_mase\": 0.2891, \"joint_mase\": 1.1247, \"delta\": -0.8355, \"err\": null, \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML15_multivariate/metrics.json",
+    "notes": "{\"univariate_mase\": 0.2014, \"joint_mase\": 1.0445, \"delta\": -0.8431, \"err\": null, \"model\": \"chronos3_tiny\"}"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML15_multivariate/metrics.json",
+    "notes": "{\"univariate_mase\": 1.0977, \"joint_mase\": 1.4699, \"delta\": -0.3722, \"err\": null, \"model\": \"ttm_r2\"}"
+   },
+   "moirai2_small": {
+    "status": "failed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML15_multivariate/metrics.json",
+    "notes": "{\"univariate_mase\": 0.4316, \"joint_mase\": null, \"delta\": null, \"err\": \"ValueError: operands could not be broadcast together with shapes (24,) (24,3) \", \"model\":"
+   },
+   "toto_base": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/toto_base/SML15_multivariate/metrics.json",
+    "notes": "{\"univariate_mase\": 2.2767, \"joint_mase\": 2.4013, \"delta\": -0.1246, \"err\": null, \"model\": \"toto_base\"}"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML15_multivariate/metrics.json",
+    "notes": "{\"univariate_mase\": 0.2151, \"joint_mase\": 0.947, \"delta\": -0.7319, \"err\": null, \"model\": \"hirondel_7m\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "chronos_bolt_mini": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "flowstate_r1": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_10m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_2_5m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "fracast_0": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "nanoforecast_v05": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   }
+  },
+  "SML16_embed": {
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/ttm_r2/SML16_embed/metrics.json",
+    "notes": "{\"embed_shape\": [1, 1, 8, 192], \"dtype\": \"torch.float32\", \"model\": \"ttm_r2\"}"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/flowstate_r1/SML16_embed/metrics.json",
+    "notes": "{\"embed_shape\": [1, 1, 512], \"dtype\": \"torch.float32\", \"model\": \"flowstate_r1\"}"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/moirai2_small/SML16_embed/metrics.json",
+    "notes": "{\"skipped\": \"embedding is module-internal; no stable public handle\", \"model\": \"moirai2_small\"}"
+   },
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML16_embed/metrics.json",
+    "notes": "{\"skipped\": \"no public embed()\", \"model\": \"timestral_5m\"}"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML16_embed/metrics.json",
+    "notes": "{\"embed_shape\": [1, 34, 384], \"loc_shape\": [1], \"model\": \"chronos3_tiny\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "chronos_bolt_mini": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "hirondel_7m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_10m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_2_5m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "fracast_0": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "nanoforecast_v05": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "toto_base": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   }
+  },
+  "SML17_flags": {
+   "timestral_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/timestral_5m/SML17_flags/metrics.json",
+    "notes": "{\"clip_nonneg_True\": {\"min_med\": 6.708}, \"clip_nonneg_False\": {\"min_med\": 6.708}, \"sym_avg_True\": {\"mase\": 0.3941}, \"sym_avg_False\": {\"mase\": 0.3773}, \"model\": "
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/chronos3_tiny/SML17_flags/metrics.json",
+    "notes": "{\"snap_int\": {\"mase\": 0.4079, \"min_med\": 7.0}, \"clip_nonneg\": {\"mase\": 0.4079, \"min_med\": 7.0}, \"sym_avg\": {\"mase\": 0.4079, \"min_med\": 7.0}, \"trend_diff\": {\"mas"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:45:06",
+    "ended_at": "2026-12-15T02:55:23",
+    "metrics_file": "benchmark/results/small_features/hirondel_7m/SML17_flags/metrics.json",
+    "notes": "{\"clip_nonneg_True\": {\"min_med\": 6.215}, \"clip_nonneg_False\": {\"min_med\": 6.215}, \"flip\": {\"median_shape\": [1, 24]}, \"model\": \"hirondel_7m\"}"
+   },
+   "chronos_bolt_tiny": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "chronos_bolt_mini": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "moirai2_small": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "ttm_r2": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "flowstate_r1": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_10m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "timessm_2_5m": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "fracast_0": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "nanoforecast_v05": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   },
+   "toto_base": {
+    "status": "skipped",
+    "error": "feature not present in model API"
+   }
   }
  },
- "updated_at": "2026-12-15T02:38:35"
+ "updated_at": "2026-12-15T02:55:23"
 }

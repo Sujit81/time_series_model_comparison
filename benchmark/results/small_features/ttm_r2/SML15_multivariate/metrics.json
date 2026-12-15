@@ -1,0 +1,7 @@
+{
+ "univariate_mase": 1.0977,
+ "joint_mase": 1.4699,
+ "delta": -0.3722,
+ "err": null,
+ "model": "ttm_r2"
+}

@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "ValueError: `past_values` must have 3 dimensions of shape `(sequence_len",
+ "model": "flowstate_r1"
+}

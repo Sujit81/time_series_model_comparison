@@ -159,6 +159,35 @@ TimeSSM undercovers on retail; NanoForecast's bands miss half the time. Of the
 wave-2 additions Hirondel calibrates best (near-target on 4/5 domains); Moirai's
 weak spot is weather (0.45), FlowState undercover broadly on energy/weather.
 
+## Capability matrix (SML06–17 — same-depth feature battery)
+
+Every capability probe that can apply, run on all 13 models
+(`benchmark/run_small_features.py`; evidence `results/small_features/`).
+✓ = works, ~ = degrades, ✗ = errors, — = feature absent.
+
+| capability | result |
+|---|---|
+| Missing data (16% NaN + 50-step gap) | 10/13 NaN-safe (MASE 0.58–0.64). **✗ toto** crashes (`Chi2` dist param bug). **~ nanoforecast / timessm-2.5m / ttm-r2** emit non-finite bands (MASE 1.46). |
+| Context sweep (energy, 128→1024) | **ctx=256 wins for most** (0.44–0.58) — hourly energy doesn't need 512. Fixed-ctx models collapse on padded short ctx: nanoforecast 6.65, fracast 2.82, ttm 3.84 at ctx128. Toto degrades at short ctx too (1.98). |
+| Long horizon (h=48/96) | All degrade gracefully ~5–10% — except hard caps: **bolt h≤64, nanoforecast h≤48** (baked). |
+| Quantile monotonicity | ✓ all 12 quantile models — zero violations (t5m emits 21 levels, c3tiny 103, rest 9/5). |
+| Edge cases (constant/spike/outlier/step) | ✓ all finite; constant → flat forecast, spike → ~0, outlier absorbed. |
+| Dtype flex | ✓ all accept f32/f64/int/list — except **c3tiny rejects a raw python list**. |
+| Beyond-max context | Most truncate silently; **nanoforecast hard-errors** above its baked 512. |
+| Batch API | Only **t5m + hirondel** take plain (B,T) and agree with singles; others need native signatures (c3tiny wants (B,V,T), bolt asserts, moirai batches via ListDataset, ttm wants (B,T,C), toto (B,V,T)). |
+| **Covariates** | c3tiny −0.046 MASE (0.20→0.16, real lift) · t5m −0.015 · **hirondel: gate mode no-op** (covariate didn't beat plain by 2% → identical output) · **moirai: covariates HURT** (−0.31 — 0.43→0.74 on this fixture). fracast/timessm/ttm/bolt/nano/toto: no cov path. |
+| **Multivariate** | Joint mode degrades **every** model on the 3-variate fixture: t5m −0.84, c3tiny −0.84, hirondel −0.73, ttm −0.37, toto −0.12. **moirai errors on target_dim=3** (checkpoint lacks the multivariate head). |
+| Embeddings | ttm `(1,1,8,192)`, flowstate `(1,1,512)`, c3tiny `(1,34,384)` + loc/scale. t5m/moirai: no public handle. |
+| Flag surface | t5m: clip_nonneg + sym_avg (sym_avg ≈ neutral, +0.017 MASE). c3tiny: snap_int/clip/sym_avg/trend_diff/upsample accepted — no measurable effect on the test item. hirondel: clip_nonneg + flip. |
+
+The takeaway: **feature breadth concentrates in the family flagships' tiny
+siblings** — timestral-5m and chronos-3-tiny inherit the full API surfaces
+(covariates, masks, flags, embeddings/text). The independent smalls are
+uni-taskers: forecast only, mostly univariate, point or 9-quantile output.
+Covariate/multivariate support exists in a few (hirondel, moirai, ttm, toto)
+but measured lift on our fixtures is nil-to-negative — the capability is
+wired but not trained into an advantage.
+
 ## TSPulse-r1 — the second encoder (Saturn protocol)
 
 `ibm-granite/granite-timeseries-tspulse-r1` (1.07M params, Apache-2.0, ICLR 2026;
@@ -186,6 +215,9 @@ python benchmark/dump_domain_cache.py            # once, main venv
 .venv-toto/bin/python   benchmark/run_small.py toto_base
 .venv-moirai/bin/python benchmark/run_small.py moirai2_small
 .venv-small/bin/python  benchmark/run_tspulse.py
+
+# capability matrix (SML06-17) — same commands per venv, runner:
+.venv/bin/python benchmark/run_small_features.py timestral_5m chronos3_tiny chronos_bolt_tiny chronos_bolt_mini
 ```
 
 ### Fixes applied during eval (worth knowing)

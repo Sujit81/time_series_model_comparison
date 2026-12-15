@@ -1,0 +1,5 @@
+{
+ "batch_in_ok": false,
+ "err": "RuntimeError: mat1 and mat2 shapes cannot be multiplied (3x512 and 1x192)",
+ "model": "timessm_2_5m"
+}
