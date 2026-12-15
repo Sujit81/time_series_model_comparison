@@ -1,9 +1,10 @@
 """Small-model domain benchmark — same protocol as run_domains.py.
 
 One file, runnable from any of the three venvs:
-  .venv/bin/python benchmark/run_small.py timestral_5m chronos3_tiny
-  .venv-small/bin/python benchmark/run_small.py timessm_10m nanoforecast_v05 fracast_0 timeh2o_tiny
-  .venv-toto/bin/python benchmark/run_small.py toto_4m
+  .venv/bin/python benchmark/run_small.py timestral_5m chronos3_tiny chronos_bolt_tiny chronos_bolt_mini
+  .venv-small/bin/python benchmark/run_small.py timessm_10m nanoforecast_v05 fracast_0 timeh2o_tiny hirondel_7m timessm_2_5m ttm_r2 flowstate_r1
+  .venv-toto/bin/python benchmark/run_small.py toto_base
+  .venv-moirai/bin/python benchmark/run_small.py moirai2_small
 
 Reads benchmark/results/domains_cache.npz (dump_domain_cache.py first).
 Each model: lazy load -> per item forecast last h -> MASE (median),
@@ -78,6 +79,65 @@ def _timeh2o_forecast(m, ctx, h):
     return q.T if q.shape[0] == h else q, [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
 
+def _hirondel_forecast(m, ctx, h):
+    fc = m.forecast(np.asarray(ctx, dtype=np.float32), prediction_length=h)
+    return np.asarray(fc.quantiles)[0].T, list(fc.quantile_levels)  # (1,h,Q)->(Q,h)
+
+
+def _bolt_forecast(m, ctx, h):
+    import torch
+    q = m.predict(torch.as_tensor(ctx, dtype=torch.float32)[None], prediction_length=h)
+    return q[0].numpy(), list(m.quantiles)  # (B,9,h)->(9,h)
+
+
+def _timessm_loader(repo):
+    def load():
+        return __import__("timessm").from_pretrained(repo, device="cpu")
+    return load
+
+
+def _ttm_forecast(m, ctx, h):
+    import torch
+    need = m.config.context_length  # 512
+    x = np.asarray(ctx, dtype=np.float32)
+    if len(x) < need:
+        x = np.pad(x, (need - len(x), 0), constant_values=x[0])
+    x = torch.as_tensor(x[-need:])[None, :, None]  # (1,ctx,1)
+    with torch.no_grad():
+        out = m(past_values=x)
+    pt = out.prediction_outputs[0, :h, 0].numpy()  # point forecast
+    return pt[None, :], [0.5]
+
+
+def _flowstate_forecast(m, ctx, h):
+    import torch
+    need = min(len(ctx), 2048)
+    x = torch.as_tensor(np.asarray(ctx, dtype=np.float32)[-need:])[None, :, None]
+    with torch.no_grad():
+        out = m(past_values=x, prediction_length=h)
+    return out.quantile_outputs[0, :, :, 0].numpy(), \
+        [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]  # (9,h)
+
+
+def _load_moirai():
+    from uni2ts.model.moirai2 import Moirai2Forecast, Moirai2Module
+    mod = Moirai2Module.from_pretrained("Salesforce/moirai-2.0-R-small")
+    return Moirai2Forecast(prediction_length=H, target_dim=1, feat_dynamic_real_dim=0,
+                           past_feat_dynamic_real_dim=0, context_length=CTX, module=mod)
+
+
+def _moirai_forecast(m, ctx, h):
+    import numpy as np
+    from gluonts.dataset.common import ListDataset
+    from gluonts.dataset.field_names import FieldName
+    pred = m.create_predictor(batch_size=8)
+    ds = ListDataset([{FieldName.TARGET: np.asarray(ctx, dtype=np.float32)[-CTX:],
+                       FieldName.START: "2020-01-01"}], freq="h")
+    f = list(pred.predict(ds))[0]
+    lv = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    return np.stack([f.quantile(q) for q in lv])[:, :h], lv
+
+
 def _load_nanoforecast():
     import nanoforecast as nf
     # checkpoint config has use_dart_norm (absent in package 0.2.0); drop unsupported keys
@@ -120,6 +180,21 @@ MODELS = {
     "toto_base": (lambda: __import__("toto.inference.forecaster", fromlist=["TotoForecaster"])
         .TotoForecaster(__import__("toto.model.toto", fromlist=["Toto"])
         .Toto.from_pretrained("Datadog/Toto-Open-Base-1.0").model), _toto_forecast),
+    # wave 2
+    "hirondel_7m": (lambda: __import__("hirondel").HirondelForecaster.from_pretrained(
+        "Tncrd/Hirondel-7M", device="cpu"), _hirondel_forecast),
+    "timessm_2_5m": (_timessm_loader("IUseAMouse/timessm-2.5m"), _timessm_forecast),
+    "chronos_bolt_tiny": (lambda: __import__("chronos").ChronosBoltPipeline.from_pretrained(
+        "amazon/chronos-bolt-tiny", device_map="cpu"), _bolt_forecast),
+    "chronos_bolt_mini": (lambda: __import__("chronos").ChronosBoltPipeline.from_pretrained(
+        "amazon/chronos-bolt-mini", device_map="cpu"), _bolt_forecast),
+    "ttm_r2": (lambda: __import__("tsfm_public.models.tinytimemixer",
+        fromlist=["TinyTimeMixerForPrediction"]).TinyTimeMixerForPrediction
+        .from_pretrained("ibm-granite/granite-timeseries-ttm-r2"), _ttm_forecast),
+    "flowstate_r1": (lambda: __import__("tsfm_public.models.flowstate",
+        fromlist=["FlowStateForPrediction"]).FlowStateForPrediction
+        .from_pretrained("ibm-granite/granite-timeseries-flowstate-r1"), _flowstate_forecast),
+    "moirai2_small": (lambda: _load_moirai(), _moirai_forecast),
 }
 
 

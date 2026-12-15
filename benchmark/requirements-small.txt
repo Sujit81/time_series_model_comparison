@@ -32,6 +32,7 @@ mdurl==0.1.2
 mpmath==1.3.0
 multiprocess==0.70.19
 nanoforecast @ git+https://github.com/eulogik/NanoForecast@5ce3301c973f7e555a2792e5822df66d8569dc56
+hirondel @ git+https://github.com/tncrd/hirondel@8c9bf515596b95c1d80eddf1a90a9bfbb5be51ff
 networkx==3.7
 numpy==2.5.5
 omegaconf==2.3.1

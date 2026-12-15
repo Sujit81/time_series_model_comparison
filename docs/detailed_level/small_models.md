@@ -7,18 +7,31 @@ PICP@80 on the 0.1/0.9 quantiles). Evidence: `benchmark/results/small_models/*/m
 
 ## The leaderboard (MASE — lower is better)
 
+Wave 1 = first sweep; wave 2 = added after a wider search for the newest
+sub-25M checkpoints.
+
 | model | params | stocks | energy | weather | transport | retail | ms/item |
 |---|---|---|---|---|---|---|---|
 | chronos-3-large (ref) | 1.5B | 2.44 | 0.98 | 0.31 | 0.40 | 0.23 | ~4,000 |
 | timestral-209m (ref) | 209M | 2.28 | 0.86 | 0.31 | 0.39 | 0.24 | ~240 |
-| **timestral-5m** | 5.2M | 2.33 | **0.79** | 0.31 | 0.41 | 0.26 | **19** |
+| **moirai-2.0-r-small** *(w2, NC)* | 11.4M | **2.26** | 0.96 | 0.31 | 0.40 | 0.58 | 54 |
+| **timestral-5m** | 5.2M | 2.33 | **0.79** | 0.31 | 0.41 | 0.26 | 19 |
 | **chronos-3-tiny** | 25M | 2.34 | 0.89 | 0.31 | 0.40 | 0.24 | 31–66 |
+| **chronos-bolt-tiny** *(w2)* | 8.7M | 2.35 | 0.97 | 0.32 | 0.42 | 0.71 | **14** |
+| **chronos-bolt-mini** *(w2)* | 20M | 2.37 | 0.98 | 0.32 | 0.40 | 0.65 | 22 |
+| **flowstate-r1** *(w2)* | 9.1M | 2.40 | 0.92 | 0.33 | 0.41 | 0.73 | 197 |
+| **hirondel-7m** *(w2)* | 7M | 2.41 | 0.94 | 0.32 | 0.40 | 0.68 | 221 |
+| **ttm-r2** *(w2)* | **0.8M** | 2.42 | 1.01 | 0.54 | 0.59 | 0.89 | **4** |
 | **toto-open-base-1.0** | 151M | 2.45 | 1.78 | 0.31 | 0.62 | 0.52 | — |
 | **timessm-10m** | 10M | 2.46 | 0.99 | 0.31 | 0.40 | 0.71 | 170–530 |
 | **fracast-0** | **85K** | 2.47 | 0.98 | 0.34 | 0.47 | 0.28 | ~30 |
+| **timessm-2.5m** *(w2)* | 2.5M | 2.60 | 0.90 | 0.31 | 0.41 | 0.75 | 895 |
 | nanoforecast-v05 | 6.5M | 4.00 | 1.77 | 0.64 | 1.17 | 1.36 | 50–210 |
 | timeh2o-v1-tiny | 5.8M | — gated: HF repo requires manual license acceptance — | | | | | |
 | toto-2.0-4m | 4M | — unsupported: toto-ts 0.2.0 implements Toto-1.0 arch only — | | | | | |
+| patchtst-fm-r1 | 258M | — out of scope: larger than the 209M reference model — | | | | | |
+
+NC = CC-BY-NC-4.0 (Salesforce) — non-commercial use only.
 
 ## What the data says
 
@@ -33,17 +46,34 @@ On these datasets, parameter count stopped being the differentiator.
 ~17,000× smaller and ~130× faster per item. For edge/streaming deployments the
 trade is nearly free.
 
-**3. Architecture diversity is real.** TimeSSM-10M is a pure state-space model
-(no attention) — stocks 2.46 vs the transformers' 2.33–2.47, competitive on
-energy/transport, weakest on retail (0.71, PICP 0.59 undercovers). NanoForecast
-(LongConv + DeltaNet hybrid, 6.5M) is the laggard: correct API but MASE 1.4–3.2×
+**3. Moirai-2.0-R-small takes the stocks crown — at 11.4M.** Salesforce's newest
+(`Salesforce/moirai-2.0-R-small`, uni2ts 2.0) posts the best stocks MASE of any
+model tested (2.26 — ahead of Timestral-209M's 2.28) plus a strong retail 0.58.
+Caveat: CC-BY-NC-4.0, and uni2ts needs its own venv (torch/gluonts pins).
+
+**4. The bolt architecture is a generation behind.** Chronos-Bolt-tiny/mini are
+the *fastest* things here (14/22 ms/item — bolt-tiny now the speed king), but
+their MASE sits at the pack's trailing edge (energy 0.97/0.98, retail 0.71/0.65).
+Chronos-3-tiny beats bolt-mini at similar size — the architecture jump mattered
+more than the size bump.
+
+**5. TTM-r2 at 0.8M is the extreme edge case.** IBM's TinyTimeMixer runs at
+4 ms/item and stays competitive on stocks (2.42) and energy (1.01), but degrades
+on weather (0.54) and transport (0.59) and emits no quantiles (point forecast
+only — PICP n/a). Fine for embedded regression, not for uncertainty work.
+
+**6. Architecture diversity is real.** TimeSSM (pure SSM, 10M/2.5M — the smaller
+sibling is a bit worse on stocks: the size ladder *does* show within a family),
+Hirondel (LongConv, 7M), FlowState (SSM+sampling, 9.1M) all land mid-pack.
+NanoForecast (LongConv + DeltaNet hybrid, 6.5M) is the laggard: MASE 1.4–3.2×
 the pack and PICP ~0.33 — its intervals are far too narrow.
 
-**4. Licensing and packaging are the real blockers.** TimeH2O-tiny (GIFT sub-10M
+**7. Licensing and packaging are the real blockers.** TimeH2O-tiny (GIFT sub-10M
 leader) is gated behind manual license acceptance — can't automate. Toto-2.0
 (4M/22M/313M/1B) uses a new architecture the open `toto-ts` package (0.2.0)
 cannot load — only Toto-Open-Base-1.0 (151M) runs, and it loses to Timestral-5M
-which is 29× smaller.
+which is 29× smaller. PatchTST-FM-r1 is excluded on size (258M — bigger than the
+reference).
 
 ## Rolling-origin confirmation (SML02 — 3 origins/item, R01 protocol)
 
@@ -91,10 +121,19 @@ suite-validated.
 | chronos-3-tiny | 0.89 | 0.82 | 0.90 | 0.97 | 0.92 |
 | fracast-0 | 0.80 | 0.79 | 0.93 | 0.92 | 0.93 |
 | timessm-10m | 0.83 | 0.70 | 0.74 | 0.85 | 0.59 |
+| chronos-bolt-tiny | 0.75 | 0.71 | 0.84 | 0.70 | 0.78 |
+| chronos-bolt-mini | 0.75 | 0.73 | 0.67 | 0.82 | 0.91 |
+| hirondel-7m | 0.78 | 0.74 | 0.85 | 0.91 | 0.90 |
+| moirai-2.0-r-small | 0.79 | 0.68 | 0.45 | 0.81 | 0.82 |
+| flowstate-r1 | 0.71 | 0.55 | 0.47 | 0.63 | 0.69 |
+| timessm-2.5m | 0.74 | 0.66 | 0.50 | 0.74 | 0.38 |
+| ttm-r2 | — point forecast only, no quantiles — | | | | |
 | nanoforecast-v05 | 0.38 | 0.32 | 0.32 | 0.56 | 0.33 |
 
 Chronos-tiny and Fracast slightly *over*-cover (≥0.9 on easy domains — safe);
-TimeSSM undercovers on retail; NanoForecast's bands miss half the time.
+TimeSSM undercovers on retail; NanoForecast's bands miss half the time. Of the
+wave-2 additions Hirondel calibrates best (near-target on 4/5 domains); Moirai's
+weak spot is weather (0.45), FlowState undercover broadly on energy/weather.
 
 ## TSPulse-r1 — the second encoder (Saturn protocol)
 
@@ -118,9 +157,10 @@ flatter it, and the multi-channel bug is a real packaging gap.
 
 ```bash
 python benchmark/dump_domain_cache.py            # once, main venv
-.venv/bin/python        benchmark/run_small.py timestral_5m chronos3_tiny
-.venv-small/bin/python  benchmark/run_small.py timessm_10m nanoforecast_v05 fracast_0
+.venv/bin/python        benchmark/run_small.py timestral_5m chronos3_tiny chronos_bolt_tiny chronos_bolt_mini
+.venv-small/bin/python  benchmark/run_small.py timessm_10m timessm_2_5m nanoforecast_v05 fracast_0 hirondel_7m ttm_r2 flowstate_r1
 .venv-toto/bin/python   benchmark/run_small.py toto_base
+.venv-moirai/bin/python benchmark/run_small.py moirai2_small
 .venv-small/bin/python  benchmark/run_tspulse.py
 ```
 
@@ -134,3 +174,10 @@ python benchmark/dump_domain_cache.py            # once, main venv
   shape (batch, variates).
 - TSPulse: batch >~16 or near-constant windows trip the scaler.inverse bug —
   batch 16 + per-window jitter fallback.
+- Wave 2: ChronosBoltPipeline.predict returns just the (B,9,h) quantile tensor
+  (no mean) in chronos-forecasting 3.0; TTM emits `prediction_outputs` only
+  (point forecast — ctx padded to exactly 512); FlowState's quantiles live in
+  `quantile_outputs` (B,9,h,1) not `prediction_outputs`; Moirai-2.0-R wraps the
+  module in `Moirai2Forecast` and predicts over gluonts `ListDataset`
+  (slice `f.quantile(q)` to h — retail needs 12 not 24); Hirondel's
+  `Forecast.quantiles` is (1,h,9).

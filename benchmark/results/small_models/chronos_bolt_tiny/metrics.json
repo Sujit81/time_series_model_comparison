@@ -1,0 +1,53 @@
+{
+ "stocks": {
+  "n": 12,
+  "n_fail": 0,
+  "mase": 2.3513,
+  "mase_med": 1.1236,
+  "picp80": 0.7465,
+  "lat_s": 0.016,
+  "first_err": null
+ },
+ "energy": {
+  "n": 16,
+  "n_fail": 0,
+  "mase": 0.9705,
+  "mase_med": 0.9107,
+  "picp80": 0.7109,
+  "lat_s": 0.014,
+  "first_err": null
+ },
+ "weather": {
+  "n": 16,
+  "n_fail": 0,
+  "mase": 0.3247,
+  "mase_med": 0.3293,
+  "picp80": 0.8411,
+  "lat_s": 0.014,
+  "first_err": null
+ },
+ "transport": {
+  "n": 16,
+  "n_fail": 0,
+  "mase": 0.4183,
+  "mase_med": 0.4383,
+  "picp80": 0.7005,
+  "lat_s": 0.014,
+  "first_err": null
+ },
+ "retail": {
+  "n": 16,
+  "n_fail": 0,
+  "mase": 0.7118,
+  "mase_med": 0.1031,
+  "picp80": 0.7812,
+  "lat_s": 0.013,
+  "first_err": null
+ },
+ "meta": {
+  "model": "chronos_bolt_tiny",
+  "ctx": 512,
+  "h": 24,
+  "protocol": "last-h, same as run_domains"
+ }
+}

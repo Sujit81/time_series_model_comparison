@@ -33,10 +33,10 @@ Functional + accuracy + performance comparison, extended Dec 14 to three categor
 | `results/` | Per-test metrics.json + raw.jsonl (committed — the evidence) |
 | `report/` | Final `report.md` + static HTML (`../report/index.html`) |
 
-## Environments — three venvs, one protocol
+## Environments — four venvs, one protocol
 
 Deps for the small models are irreconcilable in one env (exact-pin `toto-ts`,
-`transformers<5`/`numpy<2` families), so they run isolated. All runners read
+`transformers<5`/`numpy<2`/`torch` families), so they run isolated. All runners read
 `results/domains_cache.npz` instead of `datasets` — dump it once from the main venv.
 
 ```bash
@@ -46,11 +46,15 @@ pip install -r benchmark/requirements-bench.txt
 pip install git+https://github.com/mistralai/timestral.git "chronos-forecasting>=3.0"
 python benchmark/dump_domain_cache.py          # one-time data bridge
 
-# .venv-small — torch 2.11.0+cpu: timessm, nanoforecast, fracast, granite-tsfm, h2ofm
+# .venv-small — torch 2.11.0+cpu: timessm, nanoforecast, fracast, granite-tsfm,
+#               hirondel (git), h2ofm
 pip install -r benchmark/requirements-small.txt
 
 # .venv-toto — torch 2.7.0+cpu + toto-ts --no-deps + its pinned deps
 pip install -r benchmark/requirements-toto.txt
+
+# .venv-moirai — uni2ts 2.0 + torch 2.4.1 + gluonts (its own numpy<2 world)
+pip install -r benchmark/requirements-moirai.txt
 ```
 
 ## Run the suites
@@ -62,9 +66,10 @@ python benchmark/run_p3_perf.py;  python benchmark/run_p4_backtests.py
 python benchmark/run_text_tests.py                     # 42-test text suite
 python benchmark/run_saturn.py                         # SAT01-06
 .venv-small/bin/python benchmark/run_tspulse.py        # TS01-05
-.venv/bin/python benchmark/run_small.py timestral_5m chronos3_tiny
-.venv-small/bin/python benchmark/run_small.py timessm_10m nanoforecast_v05 fracast_0
+.venv/bin/python benchmark/run_small.py timestral_5m chronos3_tiny chronos_bolt_tiny chronos_bolt_mini
+.venv-small/bin/python benchmark/run_small.py timessm_10m timessm_2_5m nanoforecast_v05 fracast_0 hirondel_7m ttm_r2 flowstate_r1
 .venv-toto/bin/python benchmark/run_small.py toto_base
+.venv-moirai/bin/python benchmark/run_small.py moirai2_small
 .venv-small/bin/python benchmark/run_small_backtest.py timessm_10m fracast_0   # + per venv
 .venv/bin/python benchmark/test_tiny_text.py           # SML03
 ```
@@ -103,3 +108,9 @@ Phases: `P0_setup → P1_smoke → P2_features → P3_accuracy → P4_perf → P
   near-constant windows need jitter fallback
 - **TimeH2O**: gated HF repo — manual license acceptance required before download
 - **Saturn**: use `pool="middle"` (CAFE's readout), not `attn`
+- **ChronosBolt**: `predict` returns only the (B,9,h) quantile tensor in v3.0
+- **TTM-r2**: point forecast only (`prediction_outputs`); ctx padded to exactly 512
+- **FlowState**: quantiles are in `quantile_outputs` (B,9,h,1)
+- **Moirai-2.0**: wrap `Moirai2Module` in `Moirai2Forecast`; predicts via gluonts
+  `ListDataset`; slice `f.quantile(q)` to h
+- **Hirondel**: `Forecast.quantiles` is (1,h,9) — no PyPI pkg, git install

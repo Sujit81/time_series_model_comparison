@@ -683,6 +683,52 @@
     "metrics_file": "benchmark/results/small_models/toto_base/metrics.json",
     "notes": "Datadog/Toto-Open-Base-1.0; MASE stocks=2.4462; energy=1.7853; weather=0.308; transport=0.6251; retail=0.5244",
     "status": "passed"
+   },
+   "hirondel_7m": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/hirondel_7m/metrics.json",
+    "notes": "Tncrd/Hirondel-7M; MASE stocks=2.4122; energy=0.9364; weather=0.3213; transport=0.3975; retail=0.6846",
+    "status": "passed"
+   },
+   "timessm_2_5m": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/timessm_2_5m/metrics.json",
+    "notes": "IUseAMouse/timessm-2.5m; MASE stocks=2.597; energy=0.8995; weather=0.3051; transport=0.4107; retail=0.7472",
+    "status": "passed"
+   },
+   "chronos_bolt_tiny": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/chronos_bolt_tiny/metrics.json",
+    "notes": "amazon/chronos-bolt-tiny; MASE stocks=2.3513; energy=0.9705; weather=0.3247; transport=0.4183; retail=0.7118",
+    "status": "passed"
+   },
+   "chronos_bolt_mini": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/chronos_bolt_mini/metrics.json",
+    "notes": "amazon/chronos-bolt-mini; MASE stocks=2.3659; energy=0.9778; weather=0.3245; transport=0.4019; retail=0.6504",
+    "status": "passed"
+   },
+   "ttm_r2": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/ttm_r2/metrics.json",
+    "notes": "ibm-granite/granite-timeseries-ttm-r2; MASE stocks=2.4232; energy=1.0105; weather=0.5429; transport=0.5948; retail=0.8894",
+    "status": "passed"
+   },
+   "flowstate_r1": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/flowstate_r1/metrics.json",
+    "notes": "ibm-granite/granite-timeseries-flowstate-r1; MASE stocks=2.4048; energy=0.9228; weather=0.3298; transport=0.414; retail=0.7291",
+    "status": "passed"
+   },
+   "moirai2_small": {
+    "ended_at": "2026-12-15T02:23:49",
+    "metrics_file": "benchmark/results/small_models/moirai2_small/metrics.json",
+    "notes": "Salesforce/moirai-2.0-R-small; MASE stocks=2.2605; energy=0.963; weather=0.3127; transport=0.4013; retail=0.5756",
+    "status": "passed"
+   },
+   "patchtst_fm_r1": {
+    "status": "skipped",
+    "error": "ibm patchtst-fm-r1 is 258M \u2014 larger than the 209M reference; out of small-model scope"
    }
   },
   "SML02_rolling_backtest": {
@@ -1711,5 +1757,5 @@
    }
   }
  },
- "updated_at": "2026-12-14T20:14:33"
+ "updated_at": "2026-12-15T02:23:49"
 }
