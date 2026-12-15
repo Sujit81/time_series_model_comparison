@@ -2868,7 +2868,141 @@
     "status": "skipped",
     "error": "feature not present in model API"
    }
+  },
+  "SML18": {
+   "timestral_5m": {
+    "status": "passed",
+    "metrics_file": "results/significance/timestral_5m.npz",
+    "notes": "per-item vectors"
+   },
+   "chronos3_tiny": {
+    "status": "passed",
+    "metrics_file": "results/significance/chronos3_tiny.npz",
+    "notes": "per-item vectors"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "metrics_file": "results/significance/chronos_bolt_tiny.npz",
+    "notes": "per-item vectors"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "metrics_file": "results/significance/chronos_bolt_mini.npz",
+    "notes": "per-item vectors"
+   },
+   "moirai2_small": {
+    "status": "passed",
+    "metrics_file": "results/significance/moirai2_small.npz",
+    "notes": "per-item vectors"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "metrics_file": "results/significance/hirondel_7m.npz",
+    "notes": "per-item vectors"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "metrics_file": "results/significance/flowstate_r1.npz",
+    "notes": "per-item vectors"
+   },
+   "timessm_10m": {
+    "status": "passed",
+    "metrics_file": "results/significance/timessm_10m.npz",
+    "notes": "per-item vectors"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "metrics_file": "results/significance/timessm_2_5m.npz",
+    "notes": "per-item vectors"
+   },
+   "toto_base": {
+    "status": "passed",
+    "metrics_file": "results/significance/toto_base.npz",
+    "notes": "per-item vectors"
+   },
+   "fracast_0": {
+    "status": "passed",
+    "metrics_file": "results/significance/fracast_0.npz",
+    "notes": "per-item vectors"
+   },
+   "nanoforecast_v05": {
+    "status": "passed",
+    "metrics_file": "results/significance/nanoforecast_v05.npz",
+    "notes": "per-item vectors"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "metrics_file": "results/significance/ttm_r2.npz",
+    "notes": "per-item vectors"
+   }
+  },
+  "SML19": {
+   "timestral_5m": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "chronos3_tiny": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "chronos_bolt_tiny": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "chronos_bolt_mini": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "moirai2_small": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "hirondel_7m": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "flowstate_r1": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "timessm_10m": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "timessm_2_5m": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "toto_base": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "fracast_0": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "nanoforecast_v05": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   },
+   "ttm_r2": {
+    "status": "analyzed",
+    "metrics_file": "results/significance/pairwise.json",
+    "notes": "pooled bootstrap; t5m lead significant except vs moirai"
+   }
   }
  },
- "updated_at": "2026-12-15T02:55:23"
+ "updated_at": "2026-12-15T03:24:00Z"
 }

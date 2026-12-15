@@ -872,6 +872,22 @@
    "category": "capability",
    "feature": "clip_nonneg/snap_int/sym_avg where present",
    "status": "done"
+  },
+  {
+   "id": "SML18",
+   "name": "Per-item MASE capture (significance)",
+   "suite": "small",
+   "status": "done",
+   "command": "benchmark/run_small_signif.py <models> per venv",
+   "evidence": "results/significance/*.npz"
+  },
+  {
+   "id": "SML19",
+   "name": "Paired bootstrap significance",
+   "suite": "small",
+   "status": "done",
+   "command": "benchmark/analyze_signif.py",
+   "evidence": "results/significance/pairwise.json"
   }
  ],
  "execution": {
@@ -947,5 +963,6 @@
   "chronos CPU loads fp32 (~6GB RAM for large); batch_size=8 default-safe here",
   "NO GPU: skip peak_vram (report null); note CPU-only caveat in every perf table",
   "both: NaN in context = missing; all-NaN rows: timestral errors? -> record actual behavior in F23"
- ]
+ ],
+ "version": "2.3"
 }

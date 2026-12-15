@@ -75,6 +75,19 @@ cannot load — only Toto-Open-Base-1.0 (151M) runs, and it loses to Timestral-5
 which is 29× smaller. PatchTST-FM-r1 is excluded on size (258M — bigger than the
 reference).
 
+## Is the ranking real? — paired bootstrap (SML18–19)
+
+Per-item MASE vectors (`run_small_signif.py` → `results/significance/*.npz`), stratified
+paired bootstrap, B=20,000 (`analyze_signif.py` → `pairwise.json`):
+
+- **Timestral-5M's lead is statistically real** — significant over 11/12 rivals
+  (p≤0.037). The exception is **moirai-2.0-r-small** (p=0.19 — tied).
+- **c3tiny ≈ bolt pair** (p=0.18–0.46); the mid-pack {c3tiny, bolt×2, flowstate,
+  hirondel, timessm×2, fracast} is mutually indistinguishable at n=76 items.
+- **moirai > both bolts** (p=0.006/0.016).
+- Bottom: toto ≈ ttm (p=0.40); **nanoforecast definitively worst** (p<0.0001 vs all).
+- Honest ordering is tiered: **{t5m, moirai, c3tiny} > mid-pack > {toto, ttm} > nanoforecast**.
+
 ## Rolling-origin confirmation (SML02 — 3 origins/item, R01 protocol)
 
 The last-window ordering **holds** under 3 consecutive origins per item
