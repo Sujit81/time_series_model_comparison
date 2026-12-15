@@ -901,9 +901,10 @@
    "P6_text_llm": "TXA-TXE suites + 6 translator-LLM captures (done)",
    "P7_encoders": "SAT01-06 + TS01-05 (done)",
    "P8_small_models": "SML01 domain suite, 3 venvs (done)",
-   "P9_firmup": "SML02 rolling backtest, SML03 tiny text channel, SML04 RSS/throughput (in progress)"
+   "P9_firmup": "SML02/SML03/SML04/SML18-19 + capability matrix SML06-17 (done)",
+   "P10_report_coherence": "HTML report look&feel coherence pass: nav sections+reorder, brand/scope, exec small-wave KPI, stale numbers, card order, report map (done)"
   },
-  "run_order": "P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9",
+  "run_order": "P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9 -> P10",
   "results_layout": "benchmark/results/{test_id}/{model_key}/metrics.json + raw.jsonl",
   "artifacts": "benchmark/data/ (generated+cached series), benchmark/report/report.md"
  },
@@ -964,5 +965,5 @@
   "NO GPU: skip peak_vram (report null); note CPU-only caveat in every perf table",
   "both: NaN in context = missing; all-NaN rows: timestral errors? -> record actual behavior in F23"
  ],
- "version": "2.3"
+ "version": "2.4"
 }

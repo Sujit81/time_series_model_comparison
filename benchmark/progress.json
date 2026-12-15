@@ -3002,7 +3002,24 @@
     "metrics_file": "results/significance/pairwise.json",
     "notes": "pooled bootstrap; t5m lead significant except vs moirai"
    }
+  },
+  "P10_report_coherence": {
+   "scope": "report/index.html via /tmp/report_build/app.jsx",
+   "status": "done",
+   "tasks": {
+    "R1 nav sections+reorder": "done",
+    "R2 brand/v1.1": "done",
+    "R3 exec small-wave": "done",
+    "R4 page rename": "done",
+    "R5 smallpage card order": "done",
+    "R6 glossary+map": "done",
+    "R7 methodology staleness": "done",
+    "R8 decision small rows": "done",
+    "R9 cross-links": "done",
+    "R10 build+splice+verify+push": "done"
+   },
+   "notes": "nav sections+reorder, landscape brand, exec small-wave KPI, page rename, smallpage card order, glossary report-map, methodology counts, decision small rows, cross-links \u2014 browser-verified"
   }
  },
- "updated_at": "2026-12-15T03:24:00Z"
+ "updated_at": "2026-12-15T03:32:39Z"
 }
