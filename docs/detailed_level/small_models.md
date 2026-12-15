@@ -86,20 +86,44 @@ toto < nanoforecast.
 |---|---|---|---|---|---|
 | timestral-5m | 2.18 | 0.72 | 0.26 | 0.48 | 0.64 |
 | chronos-3-tiny | 2.20 | 0.74 | 0.26 | 0.46 | 0.68 |
+| chronos-bolt-tiny *(w2)* | 2.19 | 0.79 | 0.28 | 0.48 | 0.78 |
+| chronos-bolt-mini *(w2)* | 2.20 | 0.76 | 0.28 | 0.47 | 0.74 |
+| ttm-r2 *(w2)* | 2.24 | 0.86 | 0.56 | 0.72 | 0.84 |
+| flowstate-r1 *(w2)* | 2.26 | 0.75 | 0.28 | 0.49 | 0.73 |
 | timessm-10m | 2.29 | 0.78 | 0.27 | 0.47 | 0.70 |
+| moirai-2.0-r-small *(w2)* | 2.30 | 0.77 | 0.26 | 0.49 | 0.62 |
+| hirondel-7m *(w2)* | 2.32 | 0.77 | 0.27 | 0.47 | 0.69 |
 | fracast-0 | 2.35 | 0.84 | 0.30 | 0.58 | 0.79 |
 | toto-base-1.0 | 2.32 | 1.85 | 0.26 | 0.64 | 0.54 |
+| timessm-2.5m *(w2)* | 2.39 | 0.76 | 0.26 | 0.50 | 0.83 |
 | nanoforecast-v05 | 4.07 | 1.65 | 0.66 | 1.18 | 1.41 |
+
+Under rolling origins the bolt pair **improves into the top tier** (energy
+0.76–0.79 — the last-window ranking understated them); Moirai slips to the
+pack on stocks (2.30 — its 2.26 last-window edge was partly noise). TTM-r2
+stays stocks/energy-competitive (2.24/0.86) but can't close weather (0.56).
 
 ## Footprint & throughput (SML04 — steady-state, CPU)
 
 | model | RSS resident | ms/item | series/s |
 |---|---|---|---|
+| ttm-r2 *(w2)* | 274 MB | 5.2 | **190.9** |
+| chronos-bolt-tiny *(w2)* | 746 MB | 13.7 | 73.2 |
+| chronos-bolt-mini *(w2)* | 86 MB† | 20.6 | 48.6 |
 | timestral-5m | 456 MB | 42 | 23.8 |
+| moirai-2.0-r-small *(w2)* | 656 MB | 63 | 16.0 |
 | chronos-3-tiny | 362 MB | 112 | 8.9 |
 | fracast-0 | **60 MB** | 55 | 18.1 |
 | nanoforecast-v05 | **27 MB** | 63 | 15.8 |
+| hirondel-7m *(w2)* | 278 MB | 164 | 6.1 |
 | timessm-10m | 289 MB | 371 | 2.7 |
+| flowstate-r1 *(w2)* | 39 MB† | 428 | 2.3 |
+| timessm-2.5m *(w2)* | 9 MB† | 879 | 1.1 |
+
+† lazy weight loading understates RSS delta on these (weights resident but not
+counted in the delta); series/s is the reliable column. TTM-r2 at ~191 series/s
+is ~8× the previous throughput champion — but it's a point forecaster. Among
+quantile models, chronos-bolt-tiny's 73 series/s is the edge story.
 
 ## chronos-3-tiny inherits the full text channel (SML03)
 

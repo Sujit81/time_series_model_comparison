@@ -1,0 +1,9 @@
+{
+ "model": "ttm_r2",
+ "load_s": 5.0,
+ "rss_mb_loaded": 272,
+ "rss_mb_working": 274,
+ "forecast_s_per_item": 0.0052,
+ "series_per_s": 190.9,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}

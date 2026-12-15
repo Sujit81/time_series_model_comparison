@@ -1755,7 +1755,109 @@
     "error": "chronos-3-only feature (text conditioning)",
     "status": "skipped"
    }
+  },
+  "SML02W2_wave2_backtest": {
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/moirai2_small/metrics.json",
+    "notes": "MASE stocks=2.2951; energy=0.7679; weather=0.2646; transport=0.4866; retail=0.6227"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/chronos_bolt_tiny/metrics.json",
+    "notes": "MASE stocks=2.1857; energy=0.7889; weather=0.2778; transport=0.4823; retail=0.7808"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/chronos_bolt_mini/metrics.json",
+    "notes": "MASE stocks=2.1996; energy=0.7558; weather=0.2765; transport=0.4715; retail=0.7363"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/hirondel_7m/metrics.json",
+    "notes": "MASE stocks=2.318; energy=0.7683; weather=0.2693; transport=0.4716; retail=0.6902"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/ttm_r2/metrics.json",
+    "notes": "MASE stocks=2.2417; energy=0.857; weather=0.5615; transport=0.7215; retail=0.8421"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/flowstate_r1/metrics.json",
+    "notes": "MASE stocks=2.2569; energy=0.7532; weather=0.2774; transport=0.4854; retail=0.7349"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML02_rolling_backtest/timessm_2_5m/metrics.json",
+    "notes": "MASE stocks=2.3853; energy=0.7613; weather=0.2586; transport=0.4955; retail=0.8344"
+   }
+  },
+  "SML04W2_wave2_footprint": {
+   "moirai2_small": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/moirai2_small/metrics.json",
+    "notes": "rss_working=656MB; 16.0 ser/s; 0.0627s/item"
+   },
+   "chronos_bolt_tiny": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/chronos_bolt_tiny/metrics.json",
+    "notes": "rss_working=746MB; 73.2 ser/s; 0.0137s/item"
+   },
+   "chronos_bolt_mini": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/chronos_bolt_mini/metrics.json",
+    "notes": "rss_working=86MB; 48.6 ser/s; 0.0206s/item"
+   },
+   "hirondel_7m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/hirondel_7m/metrics.json",
+    "notes": "rss_working=278MB; 6.1 ser/s; 0.1637s/item"
+   },
+   "ttm_r2": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/ttm_r2/metrics.json",
+    "notes": "rss_working=274MB; 190.9 ser/s; 0.0052s/item"
+   },
+   "flowstate_r1": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/flowstate_r1/metrics.json",
+    "notes": "rss_working=39MB; 2.3 ser/s; 0.4277s/item"
+   },
+   "timessm_2_5m": {
+    "status": "passed",
+    "started_at": "2026-12-15T02:31:59",
+    "ended_at": "2026-12-15T02:38:28",
+    "metrics_file": "benchmark/results/SML04_rss_throughput/timessm_2_5m/metrics.json",
+    "notes": "rss_working=9MB; 1.1 ser/s; 0.8794s/item"
+   }
   }
  },
- "updated_at": "2026-12-15T02:23:49"
+ "updated_at": "2026-12-15T02:38:35"
 }

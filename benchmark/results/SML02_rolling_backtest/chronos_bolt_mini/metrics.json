@@ -1,0 +1,42 @@
+{
+ "stocks": {
+  "n_eval": 36,
+  "n_fail": 0,
+  "mase": 2.1996,
+  "mase_med": 1.6118,
+  "p90": 3.8248
+ },
+ "energy": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.7558,
+  "mase_med": 0.6184,
+  "p90": 1.375
+ },
+ "weather": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.2765,
+  "mase_med": 0.2256,
+  "p90": 0.4881
+ },
+ "transport": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.4715,
+  "mase_med": 0.5099,
+  "p90": 0.7192
+ },
+ "retail": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.7363,
+  "mase_med": 0.0978,
+  "p90": 2.0985
+ },
+ "meta": {
+  "model": "chronos_bolt_mini",
+  "origins": 3,
+  "protocol": "R01-identical (3 consecutive h-windows/item)"
+ }
+}

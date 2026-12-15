@@ -1,0 +1,42 @@
+{
+ "stocks": {
+  "n_eval": 36,
+  "n_fail": 0,
+  "mase": 2.318,
+  "mase_med": 1.7897,
+  "p90": 4.3341
+ },
+ "energy": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.7683,
+  "mase_med": 0.6302,
+  "p90": 1.3635
+ },
+ "weather": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.2693,
+  "mase_med": 0.2174,
+  "p90": 0.4899
+ },
+ "transport": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.4716,
+  "mase_med": 0.4963,
+  "p90": 0.7352
+ },
+ "retail": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.6902,
+  "mase_med": 0.0386,
+  "p90": 2.1282
+ },
+ "meta": {
+  "model": "hirondel_7m",
+  "origins": 3,
+  "protocol": "R01-identical (3 consecutive h-windows/item)"
+ }
+}

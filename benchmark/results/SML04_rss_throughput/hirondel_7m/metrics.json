@@ -1,0 +1,9 @@
+{
+ "model": "hirondel_7m",
+ "load_s": 2.0,
+ "rss_mb_loaded": 250,
+ "rss_mb_working": 278,
+ "forecast_s_per_item": 0.1637,
+ "series_per_s": 6.1,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}

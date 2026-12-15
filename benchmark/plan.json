@@ -1,10 +1,10 @@
 {
  "meta": {
   "name": "timestral_vs_chronos3_benchmark",
-  "version": "2.0",
+  "version": "2.1",
   "created": "2026-12-14",
   "branch": "timestral_vs_chronos3",
-  "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos. Extended Dec 14: + text-conditioning LLM suite, + encoder category (Saturn-1M, TSPulse-r1), + 6-model small-forecaster suite.",
+  "purpose": "Feature-complete functional + accuracy + performance test of the largest Timestral and Chronos-3 checkpoints. Single source of truth for the report builder \u2014 read this file instead of re-scanning the repos. Extended Dec 14: + text-conditioning LLM suite, + encoder category (Saturn-1M, TSPulse-r1), + 13-model small-forecaster suite (wave-2: moirai-2.0, chronos-bolt \u00d72, hirondel, ttm-r2, flowstate, timessm-2.5m).",
   "scope_out": [
    "Fine-tuning (unsupported by all models here)",
    "GPU measurements (CPU-only host)"
@@ -54,6 +54,9 @@
     "for": "toto-ts 0.2.0 only \u2014 exact pins transformers 4.52.1 / hub 0.36.2"
    },
    "data_bridge": "benchmark/dump_domain_cache.py writes results/domains_cache.npz \u2014 satellite venvs read it (no datasets dep needed)"
+  },
+  "venvs": {
+   ".venv-moirai": "uni2ts 2.0.0 + torch 2.4.1 + gluonts 0.14.4 + numpy<2 \u2014 moirai2_small only; benchmark/requirements-moirai.txt"
   }
  },
  "models": [
@@ -189,6 +192,64 @@
    "params": "4M",
    "venv": ".venv-toto",
    "note": "SKIPPED \u2014 Toto-2.0 arch unsupported by toto-ts 0.2.0"
+  },
+  {
+   "key": "moirai2_small",
+   "family": "Moirai",
+   "hub_id": "Salesforce/moirai-2.0-R-small",
+   "params": "11.4M",
+   "venv": ".venv-moirai",
+   "license": "CC-BY-NC-4.0"
+  },
+  {
+   "key": "chronos_bolt_tiny",
+   "family": "Chronos-Bolt",
+   "hub_id": "amazon/chronos-bolt-tiny",
+   "params": "8.7M",
+   "venv": ".venv",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "chronos_bolt_mini",
+   "family": "Chronos-Bolt",
+   "hub_id": "amazon/chronos-bolt-mini",
+   "params": "20M",
+   "venv": ".venv",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "hirondel_7m",
+   "family": "Hirondel",
+   "hub_id": "Tncrd/Hirondel-7M",
+   "params": "7M",
+   "venv": ".venv-small",
+   "license": "Apache-2.0",
+   "install": "git+https://github.com/tncrd/hirondel"
+  },
+  {
+   "key": "ttm_r2",
+   "family": "TinyTimeMixer",
+   "hub_id": "ibm-granite/granite-timeseries-ttm-r2",
+   "params": "0.8M",
+   "venv": ".venv-small",
+   "license": "Apache-2.0",
+   "note": "point forecast only"
+  },
+  {
+   "key": "flowstate_r1",
+   "family": "FlowState",
+   "hub_id": "ibm-granite/granite-timeseries-flowstate-r1",
+   "params": "9.1M",
+   "venv": ".venv-small",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "timessm_2_5m",
+   "family": "TimeSSM",
+   "hub_id": "IUseAMouse/timessm-2.5m",
+   "params": "2.5M",
+   "venv": ".venv-small",
+   "license": "Apache-2.0"
   }
  ],
  "datasets": [
@@ -681,31 +742,31 @@
   },
   {
    "id": "SML01_domain_forecast",
-   "models": "6 small forecasters",
+   "models": "13 small forecasters (waves 1+2)",
    "category": "small",
    "feature": "last-window domain benchmark (MASE/PICP/latency)",
    "status": "done"
   },
   {
    "id": "SML02_rolling_backtest",
-   "models": "6 small forecasters",
+   "models": "6 wave-1 small forecasters",
    "category": "small",
    "feature": "3 origins/domain \u2014 confirm last-window ordering",
-   "status": "next"
+   "status": "done"
   },
   {
    "id": "SML03_tiny_text_channel",
    "models": "chronos3_tiny",
    "category": "text",
    "feature": "does chronos-3-tiny inherit translate_df/predict_df(text=)?",
-   "status": "next"
+   "status": "done"
   },
   {
    "id": "SML04_rss_throughput",
-   "models": "6 small forecasters",
+   "models": "5 wave-1 small forecasters",
    "category": "perf",
    "feature": "memory footprint + series/s for edge story",
-   "status": "next"
+   "status": "done"
   },
   {
    "id": "SML05_timeh2o",
@@ -713,6 +774,20 @@
    "category": "small",
    "feature": "blocked on manual HF license acceptance",
    "status": "blocked"
+  },
+  {
+   "id": "SML02W2_wave2_backtest",
+   "models": "7 wave-2 forecasters",
+   "category": "small",
+   "feature": "3 origins/item \u2014 confirm wave-2 ordering",
+   "status": "done"
+  },
+  {
+   "id": "SML04W2_wave2_footprint",
+   "models": "7 wave-2 forecasters",
+   "category": "perf",
+   "feature": "RSS + series/s for wave-2 models",
+   "status": "done"
   }
  ],
  "execution": {

@@ -1,0 +1,9 @@
+{
+ "model": "chronos_bolt_tiny",
+ "load_s": 5.5,
+ "rss_mb_loaded": 704,
+ "rss_mb_working": 746,
+ "forecast_s_per_item": 0.0137,
+ "series_per_s": 73.2,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}

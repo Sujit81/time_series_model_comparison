@@ -1,0 +1,9 @@
+{
+ "model": "timessm_2_5m",
+ "load_s": 0.4,
+ "rss_mb_loaded": 5,
+ "rss_mb_working": 9,
+ "forecast_s_per_item": 0.8794,
+ "series_per_s": 1.1,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}

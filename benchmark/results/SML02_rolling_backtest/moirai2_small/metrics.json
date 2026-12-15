@@ -1,0 +1,42 @@
+{
+ "stocks": {
+  "n_eval": 36,
+  "n_fail": 0,
+  "mase": 2.2951,
+  "mase_med": 1.8448,
+  "p90": 4.1354
+ },
+ "energy": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.7679,
+  "mase_med": 0.637,
+  "p90": 1.2698
+ },
+ "weather": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.2646,
+  "mase_med": 0.2052,
+  "p90": 0.4868
+ },
+ "transport": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.4866,
+  "mase_med": 0.5524,
+  "p90": 0.7141
+ },
+ "retail": {
+  "n_eval": 48,
+  "n_fail": 0,
+  "mase": 0.6227,
+  "mase_med": 0.0343,
+  "p90": 1.8533
+ },
+ "meta": {
+  "model": "moirai2_small",
+  "origins": 3,
+  "protocol": "R01-identical (3 consecutive h-windows/item)"
+ }
+}

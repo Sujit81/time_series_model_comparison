@@ -1,0 +1,9 @@
+{
+ "model": "moirai2_small",
+ "load_s": 5.3,
+ "rss_mb_loaded": 646,
+ "rss_mb_working": 656,
+ "forecast_s_per_item": 0.0627,
+ "series_per_s": 16.0,
+ "protocol": "512 ctx, h=24, 5s timed loop, CPU"
+}
